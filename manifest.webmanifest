@@ -1,0 +1,14 @@
+{
+  "name": "EnglishPal 英语进阶伙伴",
+  "short_name": "EnglishPal",
+  "description": "背单词 + 场景对话练习的英语学习 App",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f6f8f7",
+  "theme_color": "#1b7a4b",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
