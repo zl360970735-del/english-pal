@@ -1,11 +1,11 @@
 {
-  "name": "EnglishPal 英语进阶伙伴",
+  "name": "EnglishPal 成人英语入门",
   "short_name": "EnglishPal",
-  "description": "背单词 + 场景对话练习的英语学习 App",
+  "description": "多邻国式成人英语学习：闯关背单词、句型练习、跟读评分，无每日任务压力",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f6f8f7",
-  "theme_color": "#1b7a4b",
+  "background_color": "#f7f9f8",
+  "theme_color": "#2e8b6d",
   "lang": "zh-CN",
   "icons": [
     { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

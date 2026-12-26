@@ -1,7 +1,10 @@
-/* EnglishPal Service Worker — 离线缓存 */
-const CACHE = "englishpal-v1";
+/* EnglishPal v2 Service Worker — 离线缓存 */
+const CACHE = "englishpal-v2";
 const ASSETS = [
-  ".", "index.html", "styles.css", "words.js", "chat.js", "app.js",
+  ".", "index.html", "styles.css",
+  "js/state.js", "js/speech.js", "js/session.js", "js/path.js",
+  "js/vocab.js", "js/stats.js", "js/main.js",
+  "data/courses.json",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-maskable.svg",
 ];
 
@@ -17,13 +20,16 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+/* 网络优先，失败回退缓存（保证课程更新能及时生效） */
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
+    fetch(e.request).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
       return res;
-    }).catch(() => caches.match("index.html")))
+    }).catch(() =>
+      caches.match(e.request).then((hit) => hit || (e.request.mode === "navigate" ? caches.match("index.html") : undefined))
+    )
   );
 });

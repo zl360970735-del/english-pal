@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#1b7a4b">
-<title>EnglishPal · 英语进阶伙伴</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e8b6d">
+<title>EnglishPal · 成人英语入门</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon.svg">
@@ -13,174 +13,156 @@
 <body>
 <div id="app">
 
-  <!-- ======= 顶部状态栏 ======= -->
+  <!-- 顶栏 -->
   <header id="topbar">
-    <div class="brand">
-      <img src="icons/icon.svg" alt="" class="brand-icon">
-      <span>EnglishPal</span>
-    </div>
+    <div class="brand"><img src="icons/icon.svg" alt="" class="brand-icon"><span>EnglishPal</span></div>
     <div class="top-stats">
-      <button class="chip" id="chip-streak" title="连续打卡">🔥 <b id="stat-streak">0</b></button>
-      <button class="chip" id="chip-xp" title="经验值">⭐ <b id="stat-xp">0</b></button>
-      <button class="chip" id="chip-due" title="待复习">📚 <b id="stat-due">0</b></button>
+      <span class="chip" title="总经验">⭐ <b id="top-xp">0</b></span>
+      <span class="chip" title="学习天数">📅 <b id="top-days">0</b></span>
+      <span class="chip" title="待复习">📚 <b id="top-due">0</b></span>
     </div>
   </header>
 
-  <!-- ======= 视图：背单词 ======= -->
-  <main id="view-learn" class="view active">
+  <!-- ===== 视图：学习路径 ===== -->
+  <main id="view-path" class="view active">
     <div class="view-scroll">
-      <section class="hero">
-        <h2>今日学习</h2>
-        <p class="hero-sub" id="learn-sub">加载中…</p>
-        <div class="progress-track"><div class="progress-fill" id="learn-progress"></div></div>
-        <button class="btn-primary" id="btn-start-session">开始今日任务</button>
-      </section>
+      <div id="review-banner" class="review-banner" hidden>
+        <span id="review-banner-text"></span>
+        <button class="btn-mini" id="review-banner-btn">去看看</button>
+      </div>
+      <div id="path-units"></div>
+      <div class="free-card">
+        <label class="switch-row">
+          <span><b>自由练习</b><small>打开后所有关卡直接开放，不被顺序锁死</small></span>
+          <input type="checkbox" id="free-toggle">
+        </label>
+      </div>
+      <p class="foot-note">没有每日任务，没有强制打卡 —— 想学多少，你说了算。</p>
+    </div>
+  </main>
 
+  <!-- ===== 视图：单词本 ===== -->
+  <main id="view-vocab" class="view">
+    <div class="view-scroll">
+      <div class="vocab-hero">
+        <h2>单词本</h2>
+        <p class="muted">答错的词自动进入复习队列：1 / 3 / 7 / 14 天后各复现一次，全部通过即毕业。也可以随时手动管理。</p>
+        <button class="btn-primary" id="btn-review-due">开始复习</button>
+      </div>
       <section class="panel">
-        <div class="panel-title">
-          <span>词库分类</span>
-          <span class="muted" id="cat-summary"></span>
-        </div>
-        <div class="cat-grid" id="cat-grid"></div>
+        <div class="panel-title">⏰ 待复习（<span id="vocab-due-count">0</span>）</div>
+        <ul class="vocab-list" id="vocab-due-list"></ul>
       </section>
-
       <section class="panel">
-        <div class="panel-title"><span>单词列表</span><input id="word-search" placeholder="搜索单词…"></div>
-        <ul class="word-list" id="word-list"></ul>
+        <div class="panel-title">🕑 排程中（<span id="vocab-upcoming-count">0</span>）</div>
+        <ul class="vocab-list" id="vocab-upcoming-list"></ul>
+      </section>
+      <section class="panel">
+        <div class="panel-title">🎓 已掌握（<span id="vocab-mastered-count">0</span>）</div>
+        <ul class="vocab-list" id="vocab-mastered-list"></ul>
       </section>
     </div>
   </main>
 
-  <!-- ======= 视图：AI 对话 ======= -->
-  <main id="view-chat" class="view">
-    <div class="view-scroll" id="chat-scenarios">
-      <section class="hero hero-chat">
-        <h2>场景对话</h2>
-        <p class="hero-sub">选择场景，和 AI 陪练开口练（当前为模拟对话模式）</p>
-      </section>
-      <div class="scenario-grid" id="scenario-grid"></div>
-    </div>
-    <div class="view-scroll chat-view" id="chat-room" hidden>
-      <div class="chat-header">
-        <button class="btn-back" id="btn-chat-back">‹</button>
-        <div>
-          <div class="chat-title" id="chat-title"></div>
-          <div class="chat-subtitle muted" id="chat-subtitle"></div>
+  <!-- ===== 视图：统计 ===== -->
+  <main id="view-stats" class="view">
+    <div class="view-scroll">
+      <section class="panel">
+        <div class="panel-title">📊 学习统计 <span class="muted">仅供回顾，没有目标线</span></div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="num" id="st-time">0</div><div class="lbl">累计时长</div></div>
+          <div class="stat-box"><div class="num" id="st-xp">0</div><div class="lbl">总 XP</div></div>
+          <div class="stat-box"><div class="num" id="st-mastered">0</div><div class="lbl">已掌握词</div></div>
+          <div class="stat-box"><div class="num" id="st-days">0</div><div class="lbl">学习天数</div></div>
+          <div class="stat-box"><div class="num" id="st-sessions">0</div><div class="lbl">完成关卡</div></div>
+          <div class="stat-box"><div class="num" id="st-learning">0</div><div class="lbl">复习中</div></div>
         </div>
-      </div>
-      <div class="chat-log" id="chat-log"></div>
-      <div class="chat-input-bar">
-        <div class="suggestions" id="chat-suggestions"></div>
-        <form id="chat-form" class="chat-form">
-          <input id="chat-input" placeholder="输入你的回答，或点上方提示句…" autocomplete="off">
-          <button class="btn-send" type="submit">发送</button>
-        </form>
-      </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">🗓️ 近 7 天投入（分钟）</div>
+        <div class="heatmap" id="st-heatmap"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">🔁 错词 Top 10</div>
+        <ul class="topwrong-list" id="st-topwrong"></ul>
+      </section>
     </div>
   </main>
 
-  <!-- ======= 视图：我的 ======= -->
-  <main id="view-me" class="view">
+  <!-- ===== 视图：设置 ===== -->
+  <main id="view-settings" class="view">
     <div class="view-scroll">
-      <section class="profile-card">
-        <div class="avatar" id="me-avatar">L3</div>
-        <div>
-          <div class="me-level" id="me-level">英语学徒</div>
-          <div class="muted" id="me-xp-text">0 XP</div>
-          <div class="progress-track slim"><div class="progress-fill" id="me-level-progress"></div></div>
-        </div>
-      </section>
-
       <section class="panel">
-        <div class="panel-title"><span>学习统计</span></div>
-        <div class="stats-grid" id="stats-grid"></div>
-      </section>
-
-      <section class="panel">
-        <div class="panel-title"><span>设置</span></div>
+        <div class="panel-title">⚙️ 设置</div>
         <div class="setting-row">
-          <label for="set-daily-new">每日新词数量</label>
-          <select id="set-daily-new">
-            <option value="5">5</option>
-            <option value="10" selected>10</option>
-            <option value="15">15</option>
-            <option value="20">20</option>
+          <label for="set-rate">朗读语速</label>
+          <select id="set-rate">
+            <option value="0.8">0.8 慢速</option>
+            <option value="1">1.0 正常</option>
+            <option value="1.2">1.2 稍快</option>
           </select>
         </div>
         <div class="setting-row">
-          <label>安装到手机</label>
-          <button class="btn-small" id="btn-install">安装 App</button>
-        </div>
-        <div class="setting-row danger">
-          <label>重置全部进度</label>
-          <button class="btn-small btn-danger" id="btn-reset">重置</button>
+          <label for="set-sound">音效（答对/答错提示音）</label>
+          <input type="checkbox" id="set-sound" class="big-check">
         </div>
       </section>
-      <p class="footer-note">EnglishPal v1.0 · 本地运行，数据保存在你的设备上</p>
+      <section class="panel">
+        <div class="panel-title">💾 数据</div>
+        <div class="setting-row">
+          <span>导出学习进度为 JSON 备份</span>
+          <button class="btn-mini" id="btn-export">导出</button>
+        </div>
+        <div class="setting-row">
+          <span>从备份恢复</span>
+          <button class="btn-mini" id="btn-import">导入</button>
+          <input type="file" id="import-file" accept=".json" hidden>
+        </div>
+        <div class="setting-row danger">
+          <span>清空全部进度</span>
+          <button class="btn-mini btn-danger" id="btn-reset-all">重置</button>
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">📱 安装到手机</div>
+        <p class="muted" style="font-size:13px">用手机浏览器打开本网址 → 菜单 ⋮ →「安装应用 / 添加到主屏幕」。安装后可离线使用。</p>
+      </section>
+      <p class="foot-note">EnglishPal v2 · 数据仅保存在你的设备本地</p>
     </div>
   </main>
 
-  <!-- ======= 学习会话（全屏弹层） ======= -->
+  <!-- ===== 答题弹层 ===== -->
   <div id="session-overlay" class="overlay" hidden>
-    <div class="session-top">
-      <button class="btn-back" id="btn-session-close">✕</button>
-      <div class="progress-track slim flex1"><div class="progress-fill" id="session-progress"></div></div>
-      <span class="session-count" id="session-count">1/10</span>
+    <div class="session-head">
+      <button class="btn-back" id="session-close">✕</button>
+      <div class="progress-track"><div class="progress-fill" id="session-progress"></div></div>
+      <span class="session-count" id="session-count"></span>
     </div>
     <div class="session-body">
-      <div class="flashcard" id="flashcard">
-        <div class="fc-word" id="fc-word"></div>
-        <div class="fc-phonetic" id="fc-phonetic"></div>
-        <div class="fc-divider"></div>
-        <div class="fc-back" id="fc-back" hidden>
-          <div class="fc-pos" id="fc-pos"></div>
-          <div class="fc-meaning" id="fc-meaning"></div>
-          <div class="fc-example" id="fc-example"></div>
-          <div class="fc-example-cn" id="fc-example-cn"></div>
-        </div>
-        <div class="fc-hint muted" id="fc-hint">点击卡片显示释义</div>
-      </div>
-    </div>
-    <div class="session-actions" id="session-actions" hidden>
-      <button class="rate-btn rate-hard" data-rate="0"><b>不认识</b><small>&lt;10分钟</small></button>
-      <button class="rate-btn rate-mid" data-rate="1"><b>模糊</b><small>1天</small></button>
-      <button class="rate-btn rate-easy" data-rate="2"><b>认识</b><small>更久</small></button>
-    </div>
-    <div class="session-done" id="session-done" hidden>
-      <div class="done-emoji">🎉</div>
-      <h2 id="done-title">今日任务完成！</h2>
-      <p id="done-detail"></p>
-      <button class="btn-primary" id="btn-done-close">返回</button>
+      <div class="q-card" id="q-card"></div>
+      <div id="q-fb"></div>
+      <div class="session-summary" id="session-summary" hidden></div>
     </div>
   </div>
 
-  <!-- ======= 分类词表弹层 ======= -->
-  <div id="cat-overlay" class="overlay overlay-sheet" hidden>
-    <div class="sheet">
-      <div class="sheet-head">
-        <b id="cat-title"></b>
-        <button class="btn-back" id="btn-cat-close">✕</button>
-      </div>
-      <ul class="word-list" id="cat-word-list"></ul>
-    </div>
-  </div>
+  <!-- 轻提示 -->
+  <div id="toast" class="toast"></div>
 
-  <!-- ======= 底部导航 ======= -->
+  <!-- 底部导航 -->
   <nav id="tabbar">
-    <button class="tab active" data-view="learn">
-      <span class="tab-icon">📖</span><span>背单词</span>
-    </button>
-    <button class="tab" data-view="chat">
-      <span class="tab-icon">💬</span><span>对话</span>
-    </button>
-    <button class="tab" data-view="me">
-      <span class="tab-icon">🏆</span><span>我的</span>
-    </button>
+    <button class="tab active" data-view="path"><span class="tab-icon">🗺️</span><span>路径</span></button>
+    <button class="tab" data-view="vocab"><span class="tab-icon">📚</span><span>单词本</span></button>
+    <button class="tab" data-view="stats"><span class="tab-icon">📊</span><span>统计</span></button>
+    <button class="tab" data-view="settings"><span class="tab-icon">⚙️</span><span>设置</span></button>
   </nav>
 </div>
 
-<script src="words.js"></script>
-<script src="chat.js"></script>
-<script src="app.js"></script>
+<script src="js/state.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/session.js"></script>
+<script src="js/path.js"></script>
+<script src="js/vocab.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
