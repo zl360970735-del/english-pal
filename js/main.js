@@ -138,4 +138,12 @@ async function init() {
   }
 }
 
+/* 全局错误兜底：任何 JS 错误都显示在屏幕上，方便定位 */
+window.addEventListener("error", (e) => {
+  try {
+    const el = document.getElementById("toast");
+    if (el) { el.textContent = "⚠️ 页面出错了：" + (e.message || "未知错误"); el.classList.add("show"); }
+  } catch (err) {}
+});
+
 document.addEventListener("DOMContentLoaded", init);

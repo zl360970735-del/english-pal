@@ -88,7 +88,8 @@ const Store = {
   /** 手动重置：放回待复习（立即到期） */
   srsReset(wordId) {
     this.data.mastered = this.data.mastered.filter((x) => x !== wordId);
-    this.data.srs[wordId] = { stage: 0, wrong: this.data.srs[wordId]?.wrong || 0, due: Date.now() };
+    const oldWrong = (this.data.srs[wordId] && this.data.srs[wordId].wrong) || 0;
+    this.data.srs[wordId] = { stage: 0, wrong: oldWrong, due: Date.now() };
     this.persist();
   },
 
@@ -118,8 +119,10 @@ const Store = {
   },
 };
 
-function todayKey(d = new Date()) {
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function todayKey(d) {
+  d = d || new Date();
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
 }
 
 function fmtDuration(sec) {

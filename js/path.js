@@ -59,7 +59,8 @@ const Path = {
       const stageName = unit.stage === 0 ? "阶段 0 · 起步" : unit.stage === 1 ? "阶段 1 · 入门" : "阶段 2 · 实用";
       let nodesHtml = "";
       for (const node of nodesForUnit(unit)) {
-        const st = free ? (Store.data.nodes[node.id]?.done ? "done" : "current") : nodeStatus(node);
+        const nDone = Store.data.nodes[node.id] && Store.data.nodes[node.id].done;
+        const st = free ? (nDone ? "done" : "current") : nodeStatus(node);
         const icon = st === "done" ? "✓" : st === "current" ? "▶" : "🔒";
         nodesHtml +=
           '<button class="node-row ' + st + '" data-unit="' + unit.id + '" data-node="' + node.id + '">' +

@@ -79,7 +79,8 @@ const Session = {
   },
 
   _distractorWords(unit, excludeId, n) {
-    const pool = unit.words.filter((w) => w.id !== excludeId && w.en !== unit.words.find((x) => x.id === excludeId)?.en);
+    const excludeWord = unit.words.find((x) => x.id === excludeId);
+    const pool = unit.words.filter((w) => w.id !== excludeId && (!excludeWord || w.en !== excludeWord.en));
     return shuffle(pool).slice(0, n).map((w) => w.en);
   },
 
@@ -158,7 +159,9 @@ const Session = {
     const s = q.sent;
     const tokens = s.en.split(" ");
     // 加 1 个干扰词块（从本单元其他句子里借一个词）
-    const decoyPool = q.unit.sentences.filter((x) => x.id !== s.id).flatMap((x) => x.en.split(" "))
+    const decoyWords = [];
+    q.unit.sentences.filter((x) => x.id !== s.id).forEach((x) => { x.en.split(" ").forEach((t) => decoyWords.push(t)); });
+    const decoyPool = decoyWords
       .filter((t) => !tokens.includes(t) && t.replace(/[^A-Za-z]/g, "").length > 2);
     const decoy = decoyPool.length ? decoyPool[Math.floor(Math.random() * decoyPool.length)] : null;
     const all = shuffle([...tokens, ...(decoy ? [decoy] : [])]);
@@ -332,7 +335,8 @@ const Session = {
       ? '<div class="sum-wrong"><b>本次错词（已进入复习队列）：</b><br>' +
         this.wrongWords.map((w) => esc(w.en + " · " + w.zh)).join("<br>") + "</div>"
       : '<div class="sum-wrong none">全部答对，太棒了！</div>';
-    const nextInfo = this.nodeId ? nextNodeAfter(this.node?.unitId || this.unit?.id, this.nodeId) : null;
+    const nextUnitId = (this.node && this.node.unitId) || (this.unit && this.unit.id);
+    const nextInfo = this.nodeId ? nextNodeAfter(nextUnitId, this.nodeId) : null;
     sum.innerHTML =
       '<div class="sum-emoji">🎉</div>' +
       "<h2>" + (this.nodeId ? "关卡完成！" : "复习完成！") + "</h2>" +
