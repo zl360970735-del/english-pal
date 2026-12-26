@@ -1,11 +1,12 @@
 /* EnglishPal v2 Service Worker — 离线缓存 */
-const CACHE = "englishpal-v2";
+const CACHE = "englishpal-v2.1";
 const ASSETS = [
   ".", "index.html", "styles.css",
   "js/state.js", "js/speech.js", "js/session.js", "js/path.js",
   "js/vocab.js", "js/stats.js", "js/main.js",
   "data/courses.json",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-maskable.svg",
+  "icons/icon-192.png", "icons/icon-512.png",
 ];
 
 self.addEventListener("install", (e) => {
