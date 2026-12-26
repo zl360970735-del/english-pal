@@ -23,18 +23,34 @@ https://zl360970735-del.github.io/english-pal/ （GitHub Pages，同一份代码
 ```
 index.html            应用外壳
 styles.css            视觉样式（移动端优先，桌面居中卡片）
-start.sh              一条命令启动
+start.sh              一条命令启动（本地网页版）
+build.sh              ES5 构建：src/js/ → js/（兼容旧浏览器）
+babel.config.json     转译配置（在 ../.toolchain/babelproj/）
+src/js/               ★ 源码（改代码改这里）
+  00-polyfill.js        旧浏览器 API 补丁
+  state.js             存档 / SRS（1/3/7/14 天）/ 统计
+  speech.js            Web Speech 朗读、跟读评分、音效合成
+  session.js           答题引擎（6 种题型、即时反馈、结算）
+  path.js              学习路径地图 + 解锁逻辑 + 自由练习
+  vocab.js             单词本 / 错词本管理
+  stats.js             学习统计（纯回顾）
+  main.js              内容加载 / 导航 / 设置 / 导入导出
+js/                   构建产物（ES5，线上部署的就是这份）
 data/courses.json     课程数据（4 单元，与代码分离）
 docs/SCHEMA.md        课程 JSON Schema + 示例
-js/state.js           存档 / SRS（1/3/7/14 天）/ 统计
-js/speech.js          Web Speech 朗读、跟读评分、音效合成
-js/session.js         答题引擎（6 种题型、即时反馈、结算）
-js/path.js            学习路径地图 + 解锁逻辑 + 自由练习
-js/vocab.js           单词本 / 错词本管理
-js/stats.js           学习统计（纯回顾）
-js/main.js            内容加载 / 导航 / 设置 / 导入导出
+android/              APK 构建（build-apk.sh，无需 Gradle）
+EnglishPal-v2.2.apk   安卓安装包（内置全部资源，离线可用）
 sw.js                 离线缓存（PWA）
 ```
+
+## 安卓安装包（APK）
+
+```bash
+./android/build-apk.sh    # 重新构建（需先有 .toolchain 工具链）
+```
+
+APK 内置全部课程与代码，**完全离线运行**，不依赖浏览器。
+安装：传到手机 → 点击安装 → 允许「安装未知应用」即可。
 
 ## 已实现
 

@@ -1,0 +1,76 @@
+/* ============ vocab.js — 单词本 / 错词本（SRS 排程） ============ */
+"use strict";
+
+const Vocab = {
+  render() {
+    const dueIds = Store.dueWords();
+    const dueList = $("#vocab-due-list");
+    dueList.innerHTML = "";
+    $("#vocab-due-count").textContent = dueIds.length;
+    $("#vocab-upcoming-count").textContent = Store.upcomingCount();
+    $("#vocab-mastered-count").textContent = Store.data.mastered.length;
+
+    const now = Date.now();
+    dueIds.forEach((id) => {
+      const w = Content.wordById(id);
+      if (w) dueList.appendChild(this._row(w, "due"));
+    });
+    if (dueIds.length === 0) {
+      dueList.innerHTML = '<li class="vocab-empty">暂无待复习的错词。答错的词会自动出现在这里，按 1 / 3 / 7 / 14 天复现。</li>';
+    }
+
+    // 未到期（按到期时间排序，最多显示 20 个）
+    const upList = $("#vocab-upcoming-list");
+    upList.innerHTML = "";
+    const upcoming = Object.entries(Store.data.srs)
+      .filter(([, s]) => s.due > now)
+      .sort((a, b) => a[1].due - b[1].due)
+      .slice(0, 20);
+    for (let i = 0; i < upcoming.length; i++) {
+      const w = Content.wordById(upcoming[i][0]);
+      if (w) upList.appendChild(this._row(w, "upcoming"));
+    }
+    if (upcoming.length === 0) upList.innerHTML = '<li class="vocab-empty">没有排程中的词。</li>';
+
+    // 已掌握
+    const mList = $("#vocab-mastered-list");
+    mList.innerHTML = "";
+    Store.data.mastered.forEach((id) => {
+      const w = Content.wordById(id);
+      if (w) mList.appendChild(this._row(w, "mastered"));
+    });
+    if (Store.data.mastered.length === 0) mList.innerHTML = '<li class="vocab-empty">还没有毕业的词，加油～</li>';
+
+    $("#btn-review-due").disabled = dueIds.length === 0;
+    $("#btn-review-due").textContent = dueIds.length ? "开始复习（" + dueIds.length + " 词）" : "暂无待复习";
+  },
+
+  _row(w, kind) {
+    const li = document.createElement("li");
+    li.className = "vocab-row";
+    let right = "";
+    if (kind === "mastered") {
+      right = '<button class="btn-mini" data-act="reset" data-id="' + w.id + '">重置</button>';
+    } else {
+      right = '<button class="btn-mini" data-act="master" data-id="' + w.id + '">已掌握</button>' +
+              '<button class="btn-mini" data-act="reset" data-id="' + w.id + '">重置</button>';
+    }
+    const s = Store.data.srs[w.id];
+    const stageInfo = s ? "· 第 " + (s.stage + 1) + "/4 轮" : "";
+    li.innerHTML =
+      '<div class="vocab-main"><b>' + esc(w.en) + "</b> <span class='phonetic'>" + esc(w.phonetic) + "</span>" +
+      '<div class="vocab-zh">' + esc(w.zh) + " " + stageInfo + "</div></div>" +
+      '<div class="vocab-actions"><button class="btn-mini" data-act="speak" data-id="' + w.id + '">🔊</button>' + right + "</div>";
+    li.querySelectorAll("button").forEach((b) => {
+      b.onclick = () => {
+        const id = b.dataset.id;
+        if (b.dataset.act === "speak") Speech.speak(Content.wordById(id).en);
+        else if (b.dataset.act === "master") { Store.srsMaster(id); toast("已标记掌握"); this.render(); }
+        else if (b.dataset.act === "reset") { Store.srsReset(id); toast("已放回待复习"); this.render(); }
+      };
+    });
+    return li;
+  },
+
+  open() { switchView("vocab"); },
+};

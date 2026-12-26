@@ -1,77 +1,86 @@
 /* ============ vocab.js — 单词本 / 错词本（SRS 排程） ============ */
 "use strict";
 
-const Vocab = {
-  render() {
-    const dueIds = Store.dueWords();
-    const dueList = $("#vocab-due-list");
+function _slicedToArray(r, e) { return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
+var Vocab = {
+  render: function render() {
+    var _this = this;
+    var dueIds = Store.dueWords();
+    var dueList = $("#vocab-due-list");
     dueList.innerHTML = "";
     $("#vocab-due-count").textContent = dueIds.length;
     $("#vocab-upcoming-count").textContent = Store.upcomingCount();
     $("#vocab-mastered-count").textContent = Store.data.mastered.length;
-
-    const now = Date.now();
-    for (const id of dueIds) {
-      const w = Content.wordById(id);
-      if (!w) continue;
-      dueList.appendChild(this._row(w, "due"));
-    }
+    var now = Date.now();
+    dueIds.forEach(function (id) {
+      var w = Content.wordById(id);
+      if (w) dueList.appendChild(_this._row(w, "due"));
+    });
     if (dueIds.length === 0) {
       dueList.innerHTML = '<li class="vocab-empty">暂无待复习的错词。答错的词会自动出现在这里，按 1 / 3 / 7 / 14 天复现。</li>';
     }
 
     // 未到期（按到期时间排序，最多显示 20 个）
-    const upList = $("#vocab-upcoming-list");
+    var upList = $("#vocab-upcoming-list");
     upList.innerHTML = "";
-    const upcoming = Object.entries(Store.data.srs)
-      .filter(([, s]) => s.due > now)
-      .sort((a, b) => a[1].due - b[1].due)
-      .slice(0, 20);
-    for (const [id] of upcoming) {
-      const w = Content.wordById(id);
+    var upcoming = Object.entries(Store.data.srs).filter(function (_ref) {
+      var _ref2 = _slicedToArray(_ref, 2),
+        s = _ref2[1];
+      return s.due > now;
+    }).sort(function (a, b) {
+      return a[1].due - b[1].due;
+    }).slice(0, 20);
+    for (var i = 0; i < upcoming.length; i++) {
+      var w = Content.wordById(upcoming[i][0]);
       if (w) upList.appendChild(this._row(w, "upcoming"));
     }
     if (upcoming.length === 0) upList.innerHTML = '<li class="vocab-empty">没有排程中的词。</li>';
 
     // 已掌握
-    const mList = $("#vocab-mastered-list");
+    var mList = $("#vocab-mastered-list");
     mList.innerHTML = "";
-    for (const id of Store.data.mastered) {
-      const w = Content.wordById(id);
-      if (w) mList.appendChild(this._row(w, "mastered"));
-    }
+    Store.data.mastered.forEach(function (id) {
+      var w = Content.wordById(id);
+      if (w) mList.appendChild(_this._row(w, "mastered"));
+    });
     if (Store.data.mastered.length === 0) mList.innerHTML = '<li class="vocab-empty">还没有毕业的词，加油～</li>';
-
     $("#btn-review-due").disabled = dueIds.length === 0;
     $("#btn-review-due").textContent = dueIds.length ? "开始复习（" + dueIds.length + " 词）" : "暂无待复习";
   },
-
-  _row(w, kind) {
-    const li = document.createElement("li");
+  _row: function _row(w, kind) {
+    var _this2 = this;
+    var li = document.createElement("li");
     li.className = "vocab-row";
-    let right = "";
+    var right = "";
     if (kind === "mastered") {
       right = '<button class="btn-mini" data-act="reset" data-id="' + w.id + '">重置</button>';
     } else {
-      right = '<button class="btn-mini" data-act="master" data-id="' + w.id + '">已掌握</button>' +
-              '<button class="btn-mini" data-act="reset" data-id="' + w.id + '">重置</button>';
+      right = '<button class="btn-mini" data-act="master" data-id="' + w.id + '">已掌握</button>' + '<button class="btn-mini" data-act="reset" data-id="' + w.id + '">重置</button>';
     }
-    const s = Store.data.srs[w.id];
-    const stageInfo = s ? "· 第 " + (s.stage + 1) + "/4 轮" : "";
-    li.innerHTML =
-      '<div class="vocab-main"><b>' + esc(w.en) + "</b> <span class='phonetic'>" + esc(w.phonetic) + "</span>" +
-      '<div class="vocab-zh">' + esc(w.zh) + " " + stageInfo + "</div></div>" +
-      '<div class="vocab-actions"><button class="btn-mini" data-act="speak" data-id="' + w.id + '">🔊</button>' + right + "</div>";
-    li.querySelectorAll("button").forEach((b) => {
-      b.onclick = () => {
-        const id = b.dataset.id;
-        if (b.dataset.act === "speak") Speech.speak(Content.wordById(id).en);
-        else if (b.dataset.act === "master") { Store.srsMaster(id); toast("已标记掌握"); this.render(); }
-        else if (b.dataset.act === "reset") { Store.srsReset(id); toast("已放回待复习"); this.render(); }
+    var s = Store.data.srs[w.id];
+    var stageInfo = s ? "· 第 " + (s.stage + 1) + "/4 轮" : "";
+    li.innerHTML = '<div class="vocab-main"><b>' + esc(w.en) + "</b> <span class='phonetic'>" + esc(w.phonetic) + "</span>" + '<div class="vocab-zh">' + esc(w.zh) + " " + stageInfo + "</div></div>" + '<div class="vocab-actions"><button class="btn-mini" data-act="speak" data-id="' + w.id + '">🔊</button>' + right + "</div>";
+    li.querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () {
+        var id = b.dataset.id;
+        if (b.dataset.act === "speak") Speech.speak(Content.wordById(id).en);else if (b.dataset.act === "master") {
+          Store.srsMaster(id);
+          toast("已标记掌握");
+          _this2.render();
+        } else if (b.dataset.act === "reset") {
+          Store.srsReset(id);
+          toast("已放回待复习");
+          _this2.render();
+        }
       };
     });
     return li;
   },
-
-  open() { switchView("vocab"); },
+  open: function open() {
+    switchView("vocab");
+  }
 };
