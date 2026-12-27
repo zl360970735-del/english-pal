@@ -714,6 +714,11 @@ var Session = {
     var gain = this._retried ? 1 : 2;
     this.xpEarned += gain;
     Store.addXP(gain);
+    if (Store.data.settings.vibrate && navigator.vibrate) {
+      try {
+        navigator.vibrate(25);
+      } catch (e) {}
+    }
     if (!this._retried) {
       this.firstTryCorrect++;
       this.combo++;
@@ -733,6 +738,11 @@ var Session = {
     Speech.beep("no");
     this.combo = 0; // 连击柔和重置（无惩罚）
     Store.markAnswer(false); // 计入自适应难度窗口
+    if (Store.data.settings.vibrate && navigator.vibrate) {
+      try {
+        navigator.vibrate([40, 30, 40]);
+      } catch (e) {}
+    }
     if (word && !this.wrongWords.some(function (w) {
       return w.id === word.id;
     })) {

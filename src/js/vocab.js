@@ -97,4 +97,40 @@ const Vocab = {
   },
 
   open() { switchView("vocab"); },
+
+  /* 全库搜索（带防抖，输入停止 250ms 后才过滤） */
+  _searchTimer: null,
+  bindSearch() {
+    const input = $("#vocab-search");
+    if (!input) return;
+    input.oninput = () => {
+      clearTimeout(this._searchTimer);
+      const self = this;
+      this._searchTimer = setTimeout(() => self._doSearch(input.value), 250);
+    };
+  },
+  _doSearch(q) {
+    const list = $("#vocab-search-list");
+    const query = (q || "").trim().toLowerCase();
+    if (!query) { list.hidden = true; list.innerHTML = ""; return; }
+    const matches = Content.allWords().filter((w) =>
+      w.en.toLowerCase().indexOf(query) >= 0 || w.zh.indexOf(query) >= 0
+    ).slice(0, 30);
+    list.hidden = false;
+    if (matches.length === 0) {
+      list.innerHTML = '<li class="vocab-empty">没有匹配的单词</li>';
+      return;
+    }
+    list.innerHTML = matches.map((w) => {
+      const st = Store.data.mastered.indexOf(w.id) >= 0 ? "已掌握"
+        : (Store.dueWords().indexOf(w.id) >= 0 ? "待复习" : "学习中");
+      return '<li class="vocab-row" data-speak="' + escAttr(w.en) + '">' +
+        '<div class="vocab-main"><b>' + esc(w.en) + "</b> <span class='phonetic'>" + esc(w.phonetic) + "</span>" +
+        '<div class="vocab-zh">' + esc(w.zh) + "</div></div>" +
+        '<span class="word-status ' + (st === "已掌握" ? "status-learned" : st === "待复习" ? "status-due" : "status-new") + '">' + st + "</span></li>";
+    }).join("");
+    list.querySelectorAll("[data-speak]").forEach((li) => {
+      li.onclick = () => Speech.speak(li.dataset.speak);
+    });
+  },
 };

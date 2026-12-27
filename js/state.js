@@ -47,7 +47,10 @@ var Store = {
       settings: {
         rate: 1.0,
         sound: true,
-        free: false
+        free: false,
+        vibrate: true,
+        fontSize: "md",
+        onboarded: false
       }
     };
   },

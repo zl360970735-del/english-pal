@@ -22,7 +22,7 @@ const Store = {
       reviewCount: 0,             // 完成的复习课次数
       studiedLateNight: false,    // 是否在深夜学过
       studiedEarlyMorning: false, // 是否在清晨学过
-      settings: { rate: 1.0, sound: true, free: false },
+      settings: { rate: 1.0, sound: true, free: false, vibrate: true, fontSize: "md", onboarded: false },
     };
   },
 

@@ -392,3 +392,46 @@ button { font-family: inherit; font-size: 16px; cursor: pointer; }
 .bm-item b { display: block; font-size: 15px; }
 .bm-item small { color: var(--muted); font-size: 12px; }
 .badge-modal-card .btn-primary { width: 100%; }
+
+/* ---- v5: 新手引导 ---- */
+.onboarding {
+  position: fixed; inset: 0; background: var(--bg); z-index: 130;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 30px 26px; text-align: center; max-width: 520px; margin: 0 auto;
+}
+.onboarding[hidden] { display: none; }
+.ob-slide { animation: fadeIn 0.3s; }
+.ob-emoji { font-size: 72px; margin-bottom: 18px; }
+.ob-slide h2 { font-size: 22px; margin-bottom: 12px; }
+.ob-slide p { font-size: 15px; line-height: 1.6; margin-bottom: 8px; }
+.ob-dots { display: flex; gap: 8px; margin: 26px 0 18px; }
+.ob-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); transition: all 0.2s; }
+.ob-dot.active { background: var(--green); width: 22px; border-radius: 99px; }
+.ob-btn { width: 100%; max-width: 300px; }
+.ob-skip { background: none; border: none; color: var(--muted); font-size: 14px; margin-top: 14px; text-decoration: underline; }
+
+/* ---- v5: 单词搜索 ---- */
+.vocab-search {
+  width: 100%; border: none; border-radius: 12px; padding: 11px 14px; font-size: 15px;
+  margin-top: 12px; background: rgba(255,255,255,0.95);
+}
+.vocab-search:focus { outline: 2px solid #ffd166; }
+#vocab-search-list { margin-top: 10px; background: rgba(255,255,255,0.95); border-radius: 12px; padding: 4px 12px; text-align: left; }
+#vocab-search-list .vocab-row { border-bottom: 1px solid var(--line); }
+#vocab-search-list .vocab-row:last-child { border-bottom: none; }
+
+/* ---- 单词状态徽章 ---- */
+.word-status { font-size: 11px; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+.status-new { background: #eef2ff; color: #4a5fd0; }
+.status-due { background: #fff3e0; color: #c77700; }
+.status-learned { background: var(--green-light); color: var(--green); }
+
+/* ---- v5: 字号调节 ---- */
+html[data-fs="lg"] body, html[data-fs="lg"] .option-btn, html[data-fs="lg"] .tile, html[data-fs="lg"] .match-card,
+html[data-fs="lg"] .type-input, html[data-fs="lg"] .q-word-zh, html[data-fs="lg"] .q-sentence, html[data-fs="lg"] .vocab-main b,
+html[data-fs="lg"] .vocab-zh, html[data-fs="lg"] .panel-title, html[data-fs="lg"] .setting-row, html[data-fs="lg"] .tab,
+html[data-fs="lg"] .btn-primary, html[data-fs="lg"] .btn-ghost, html[data-fs="lg"] .btn-mini, html[data-fs="lg"] .q-prompt { font-size: 18px; }
+html[data-fs="sm"] body, html[data-fs="sm"] .option-btn, html[data-fs="sm"] .tile, html[data-fs="sm"] .match-card,
+html[data-fs="sm"] .type-input, html[data-fs="sm"] .q-word-zh, html[data-fs="sm"] .q-sentence, html[data-fs="sm"] .vocab-main b,
+html[data-fs="sm"] .vocab-zh, html[data-fs="sm"] .panel-title, html[data-fs="sm"] .setting-row, html[data-fs="sm"] .tab,
+html[data-fs="sm"] .btn-primary, html[data-fs="sm"] .btn-ghost, html[data-fs="sm"] .btn-mini, html[data-fs="sm"] .q-prompt { font-size: 14px; }

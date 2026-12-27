@@ -126,6 +126,11 @@ function switchView(name) {
   if (name === "stats") Stats.render();
 }
 
+/* ---------- 字号 ---------- */
+function applyFontSize(size) {
+  document.documentElement.setAttribute("data-fs", size || "md");
+}
+
 /* ---------- 设置 ---------- */
 function bindSettings() {
   const s = Store.data.settings;
@@ -133,6 +138,12 @@ function bindSettings() {
   $("#set-rate").onchange = (e) => { s.rate = Number(e.target.value); Store.persist(); Speech.speak("This is a sample."); };
   $("#set-sound").checked = s.sound;
   $("#set-sound").onchange = (e) => { s.sound = e.target.checked; Store.persist(); };
+  $("#set-vibrate").checked = s.vibrate !== false;
+  $("#set-vibrate").onchange = (e) => { s.vibrate = e.target.checked; Store.persist(); };
+  $("#set-fontsize").value = s.fontSize || "md";
+  $("#set-fontsize").onchange = (e) => { s.fontSize = e.target.value; Store.persist(); applyFontSize(s.fontSize); };
+  $("#btn-show-onboarding").onclick = () => showOnboarding();
+  applyFontSize(s.fontSize);
   $("#free-toggle").onchange = (e) => { s.free = e.target.checked; Store.persist(); Path.render(); toast(e.target.checked ? "自由练习已开启：所有关卡开放" : "已回到顺序闯关模式"); };
 
   $("#btn-export").onclick = () => {
@@ -172,10 +183,48 @@ function bindSettings() {
   };
 }
 
+/* ---------- 新手引导 ---------- */
+let _obIndex = 0;
+function showOnboarding() {
+  _obIndex = 0;
+  const modal = $("#onboarding");
+  if (!modal) return;
+  modal.hidden = false;
+  _obRender();
+  // 绑定翻页按钮（每次打开重新绑定，避免重复）
+  $("#ob-next").onclick = () => {
+    const slides = modal.querySelectorAll(".ob-slide");
+    if (_obIndex < slides.length - 1) { _obIndex++; _obRender(); }
+    else _obFinish();
+  };
+  $("#ob-skip").onclick = _obFinish;
+}
+function _obRender() {
+  const modal = $("#onboarding");
+  const slides = modal.querySelectorAll(".ob-slide");
+  slides.forEach((s, i) => { s.hidden = (i !== _obIndex); });
+  // 圆点
+  const dots = $("#ob-dots");
+  dots.innerHTML = "";
+  slides.forEach((s, i) => {
+    const d = document.createElement("span");
+    d.className = "ob-dot" + (i === _obIndex ? " active" : "");
+    dots.appendChild(d);
+  });
+  $("#ob-next").textContent = (_obIndex === slides.length - 1) ? "开始学习 🚀" : "下一步";
+}
+function _obFinish() {
+  const modal = $("#onboarding");
+  if (modal) modal.hidden = true;
+  Store.data.settings.onboarded = true;
+  Store.persist();
+}
+
 /* ---------- 启动（不使用 async/await） ---------- */
 function init() {
   Store.load();
   bindSettings();
+  Vocab.bindSearch();
 
   document.querySelectorAll(".tab").forEach((t) => { t.onclick = () => switchView(t.dataset.view); });
   $("#btn-review-due").onclick = () => {
@@ -194,6 +243,11 @@ function init() {
     Vocab.render();
     Stats.render();
     Topbar.render();
+
+    // 首次启动 → 新手引导
+    if (!Store.data.settings.onboarded) {
+      setTimeout(showOnboarding, 400);
+    }
 
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
