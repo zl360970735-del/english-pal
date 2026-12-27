@@ -1,6 +1,10 @@
 /* ============ 00-polyfill.js — 旧浏览器最小兼容补丁 ============ */
 "use strict";
 
+/* 全局 DOM 快捷函数（所有模块都依赖它，必须最先定义） */
+var $ = function $(s) {
+  return document.querySelector(s);
+};
 if (!Object.entries) {
   Object.entries = function (obj) {
     return Object.keys(obj).map(function (k) {
