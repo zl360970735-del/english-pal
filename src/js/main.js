@@ -157,12 +157,24 @@ function init() {
   });
 }
 
-/* 全局错误兜底：任何 JS 错误都显示在屏幕上，方便定位 */
-window.addEventListener("error", (e) => {
+/* 全局错误兜底：任何 JS 错误都显示在屏幕上（含文件与行号），且不自动消失 */
+function showPersistentError(msg) {
   try {
     const el = document.getElementById("toast");
-    if (el) { el.textContent = "⚠️ 页面出错了：" + (e.message || "未知错误"); el.classList.add("show"); }
+    if (!el) return;
+    clearTimeout(_toastTimer);
+    el.textContent = msg;
+    el.classList.add("show");
   } catch (err) {}
+}
+window.addEventListener("error", (e) => {
+  let msg = "⚠️ 页面出错了：" + (e.message || "未知错误");
+  if (e.filename) msg += " @ " + String(e.filename).split("/").pop() + ":" + e.lineno;
+  showPersistentError(msg);
+});
+window.addEventListener("unhandledrejection", (e) => {
+  const r = e.reason;
+  showPersistentError("⚠️ 异步错误：" + (r && r.message ? r.message : String(r)));
 });
 
 document.addEventListener("DOMContentLoaded", init);

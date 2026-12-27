@@ -55,3 +55,9 @@ if (!Object.assign) {
     return target;
   };
 }
+
+if (typeof NodeList !== "undefined" && NodeList.prototype && !NodeList.prototype.forEach) {
+  NodeList.prototype.forEach = function (fn, ctx) {
+    for (var i = 0; i < this.length; i++) fn.call(ctx, this[i], i, this);
+  };
+}
