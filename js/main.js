@@ -74,6 +74,30 @@ function toast(msg) {
   }, 2200);
 }
 
+/* ---------- 彩带粒子（章节/结算庆祝） ---------- */
+function confettiBurst(count) {
+  try {
+    var layer = document.getElementById("confetti-layer");
+    if (!layer) return;
+    var colors = ["#2e8b6d", "#f5a623", "#3b82c4", "#e0533d", "#9b59b6", "#ffd166"];
+    var n = count || 30;
+    for (var i = 0; i < n; i++) {
+      var p = document.createElement("div");
+      p.className = "confetti-piece";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDuration = 1.6 + Math.random() * 1.2 + "s";
+      p.style.animationDelay = Math.random() * 0.3 + "s";
+      layer.appendChild(p);
+      (function (el) {
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3400);
+      })(p);
+    }
+  } catch (e) {}
+}
+
 /* ---------- 视图切换 ---------- */
 function switchView(name) {
   document.querySelectorAll(".view").forEach(function (v) {

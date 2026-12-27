@@ -129,14 +129,18 @@ var Speech = {
     o.start(c.currentTime + t0);
     o.stop(c.currentTime + t0 + dur + 0.05);
   },
-  beep: function beep(kind) {
+  /* 答对音效带「连击音阶」：连击越高音越高（多邻国式上瘾反馈） */
+  _SCALE: [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51],
+  beep: function beep(kind, comboStep) {
     if (!Store.data.settings.sound) return;
     try {
       if (!this._ctx) this._ctx = new (window.AudioContext || window.webkitAudioContext)();
       if (this._ctx.state === "suspended") this._ctx.resume();
       if (kind === "ok") {
-        this._tone(660, 0, 0.12);
-        this._tone(880, 0.1, 0.16);
+        var idx = Math.min(Math.max((comboStep || 1) - 1, 0), this._SCALE.length - 1);
+        var f = this._SCALE[idx];
+        this._tone(f, 0, 0.13);
+        this._tone(f * 1.5, 0.1, 0.17);
       } else if (kind === "no") {
         this._tone(220, 0, 0.2, 0.05);
       } else if (kind === "done") {

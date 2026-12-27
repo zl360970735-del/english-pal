@@ -1,4 +1,8 @@
-/* ============ session.js — 答题引擎（一屏一题 / 即时反馈 / 不阻断） ============ */
+/* ============ session.js — 答题引擎 v3 ============
+ * 一屏一题 / 即时反馈 / 不阻断 / 章节制 / 连击音阶
+ * 题型：看图选词、听音选词、中译英(词/句)、连词成句、填缺词、跟读、
+ *       配对、键盘输入、听写、对话补全
+ */
 "use strict";
 
 function _toConsumableArray(r) { var a = _iterableToArray(r); return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread(); }
@@ -17,11 +21,17 @@ var Session = {
   xpEarned: 0,
   firstTryCorrect: 0,
   wrongWords: [],
-  // 本次答错的词条对象（去重）
+  combo: 0,
+  // 连击（连续一次答对）
   _timer: null,
   _retried: false,
   _answered: false,
   _orderState: null,
+  _matchState: null,
+  _chunkSize: 4,
+  _chapterFirst: 0,
+  // 当前章节内一次答对数
+  _hintUsed: false,
   /* ---------- 入口 ---------- */startNode: function startNode(unit, node) {
     this.unit = unit;
     this.node = node;
@@ -38,7 +48,7 @@ var Session = {
     this.node = null;
     this.nodeId = null;
     this.questions = words.map(function (w) {
-      return _this._reviewQuestion(w);
+      return _this._wordQuestion(w, Content.unitOfWord(w.id));
     });
     this._begin();
   },
@@ -47,6 +57,8 @@ var Session = {
     this.xpEarned = 0;
     this.firstTryCorrect = 0;
     this.wrongWords = [];
+    this.combo = 0;
+    this._chapterFirst = 0;
     this.active = true;
     $("#session-overlay").hidden = false;
     $("#session-summary").hidden = true;
@@ -57,58 +69,83 @@ var Session = {
     this.renderQuestion();
   },
   /* ---------- 出题 ---------- */_buildForNode: function _buildForNode(unit, kind) {
-    var _this2 = this;
     var qs = [];
+    var words = shuffle(unit.words);
+    var sents = shuffle(unit.sentences);
     if (kind === "words") {
-      var words = shuffle(unit.words).slice(0, 10);
-      words.forEach(function (w) {
-        return qs.push(_this2._wordQuestion(w, unit));
-      });
+      // 8 道选择 + 1 配对 + 1 键盘输入
+      for (var i = 0; i < 8 && i < words.length; i++) qs.push(this._wordQuestion(words[i], unit));
+      qs.push(this._matchQuestion(unit, words.slice(8, 12).length >= 4 ? words.slice(8, 12) : words.slice(0, 4)));
+      qs.push(this._typeQuestion(unit, words[8] || words[0]));
     } else if (kind === "sentences") {
-      var sents = shuffle(unit.sentences);
-      var order = sents.slice(0, 4),
-        blank = sents.slice(4, 7),
-        zh = sents.slice(7, 10);
-      order.forEach(function (s) {
+      // 4 连词成句 + 2 填缺词 + 2 中译英句 + 2 对话补全
+      sents.slice(0, 4).forEach(function (s) {
         return qs.push({
           type: "order",
-          sent: s
+          sent: s,
+          unit: unit
         });
       });
-      blank.forEach(function (s) {
+      sents.slice(4, 6).forEach(function (s) {
         return qs.push({
           type: "blank",
-          sent: s
+          sent: s,
+          unit: unit
         });
       });
-      zh.forEach(function (s) {
+      sents.slice(6, 8).forEach(function (s) {
         return qs.push({
           type: "zh2en-s",
           sent: s,
           unit: unit
         });
       });
+      this._addDialogues(qs, unit, 2);
     } else {
-      // mixed
-      var _words = shuffle(unit.words).slice(0, 5);
-      var _sents = shuffle(unit.sentences);
-      _words.forEach(function (w) {
-        return qs.push(_this2._wordQuestion(w, unit));
-      });
-      _sents.slice(0, 3).forEach(function (s) {
+      // mixed：4 词 + 2 填缺 + 1 连词 + 1 对话 + 1 输入 + 1 跟读
+      for (var _i = 0; _i < 4 && _i < words.length; _i++) qs.push(this._wordQuestion(words[_i], unit));
+      sents.slice(0, 2).forEach(function (s) {
         return qs.push({
           type: "blank",
-          sent: s
+          sent: s,
+          unit: unit
         });
       });
-      _sents.slice(3, 5).forEach(function (s) {
-        return qs.push({
-          type: "read",
-          sent: s
-        });
+      if (sents[2]) qs.push({
+        type: "order",
+        sent: sents[2],
+        unit: unit
+      });
+      this._addDialogues(qs, unit, 1);
+      qs.push(this._typeQuestion(unit, words[4] || words[0]));
+      if (sents[3]) qs.push({
+        type: "read",
+        sent: sents[3],
+        unit: unit
       });
     }
     return shuffle(qs);
+  },
+  _addDialogues: function _addDialogues(qs, unit, n) {
+    var dlgs = unit.dialogues || [];
+    if (dlgs.length === 0) {
+      // 无对话数据时退化为填缺词
+      var sents = unit.sentences;
+      for (var i = 0; i < n && i < sents.length; i++) qs.push({
+        type: "blank",
+        sent: sents[i],
+        unit: unit
+      });
+      return;
+    }
+    var picked = shuffle(dlgs).slice(0, n);
+    picked.forEach(function (d) {
+      return qs.push({
+        type: "dialogue",
+        dlg: d,
+        unit: unit
+      });
+    });
   },
   _wordQuestion: function _wordQuestion(w, unit) {
     var types = ["zh2en", "listen"];
@@ -120,11 +157,20 @@ var Session = {
       unit: unit
     };
   },
-  _reviewQuestion: function _reviewQuestion(w) {
-    var unit = Content.unitOfWord(w.id);
-    var types = ["zh2en", "listen"];
-    if (w.emoji) types.push("pic");
-    return this._wordQuestion(w, unit);
+  _matchQuestion: function _matchQuestion(unit, candidates) {
+    var picked = (candidates && candidates.length >= 4 ? candidates : shuffle(unit.words)).slice(0, 4);
+    return {
+      type: "match",
+      words: picked,
+      unit: unit
+    };
+  },
+  _typeQuestion: function _typeQuestion(unit, w) {
+    return {
+      type: "type",
+      word: w,
+      unit: unit
+    };
   },
   _distractorWords: function _distractorWords(unit, excludeId, n) {
     var excludeWord = unit.words.find(function (x) {
@@ -139,15 +185,23 @@ var Session = {
   },
   /* ---------- 渲染 ---------- */renderQuestion: function renderQuestion() {
     var q = this.questions[this.index];
+    if (this.index % this._chunkSize === 0) this._chapterFirst = 0;
     this._retried = false;
     this._answered = false;
+    this._hintUsed = false;
     $("#session-summary").hidden = true;
     $("#q-fb").innerHTML = "";
-    $("#session-count").textContent = this.index + 1 + " / " + this.questions.length;
-    $("#session-progress").style.width = Math.round(this.index / this.questions.length * 100) + "%";
+    this._updateHeader();
     var card = $("#q-card");
     card.className = "q-card";
-    if (q.type === "pic") this._renderPic(card, q);else if (q.type === "listen") this._renderListen(card, q);else if (q.type === "zh2en") this._renderZh2en(card, q);else if (q.type === "order") this._renderOrder(card, q);else if (q.type === "blank") this._renderBlank(card, q);else if (q.type === "zh2en-s") this._renderZh2enS(card, q);else if (q.type === "read") this._renderRead(card, q);
+    if (q.type === "pic") this._renderPic(card, q);else if (q.type === "listen") this._renderListen(card, q);else if (q.type === "zh2en") this._renderZh2en(card, q);else if (q.type === "order") this._renderOrder(card, q);else if (q.type === "blank") this._renderBlank(card, q);else if (q.type === "zh2en-s") this._renderZh2enS(card, q);else if (q.type === "read") this._renderRead(card, q);else if (q.type === "match") this._renderMatch(card, q);else if (q.type === "type") this._renderType(card, q, false);else if (q.type === "dictation") this._renderType(card, q, true);else if (q.type === "dialogue") this._renderDialogue(card, q);
+  },
+  _updateHeader: function _updateHeader() {
+    var total = this.questions.length;
+    var html = this.index + 1 + " / " + total;
+    if (this.combo >= 2) html += ' <span class="combo-badge">🔥×' + this.combo + "</span>";
+    $("#session-count").innerHTML = html;
+    $("#session-progress").style.width = Math.round(this.index / total * 100) + "%";
   },
   _qTitle: function _qTitle(t) {
     return '<div class="q-title">' + t + "</div>";
@@ -204,10 +258,9 @@ var Session = {
     card.innerHTML = this._qTitle("填缺词") + '<div class="q-sentence">' + esc(display) + "</div>" + '<div class="q-prompt muted">选出缺少的词</div>' + this._optionRow(shuffle([pickOne.t].concat(_toConsumableArray(others))), pickOne.t, null, s);
   },
   _renderOrder: function _renderOrder(card, q) {
-    var _this3 = this;
+    var _this2 = this;
     var s = q.sent;
     var tokens = s.en.split(" ");
-    // 加 1 个干扰词块（从本单元其他句子里借一个词）
     var decoyWords = [];
     q.unit.sentences.filter(function (x) {
       return x.id !== s.id;
@@ -220,7 +273,7 @@ var Session = {
       return !tokens.includes(t) && t.replace(/[^A-Za-z]/g, "").length > 2;
     });
     var decoy = decoyPool.length ? decoyPool[Math.floor(Math.random() * decoyPool.length)] : null;
-    var all = shuffle([].concat(_toConsumableArray(tokens), _toConsumableArray(decoy ? [decoy] : [])));
+    var all = shuffle(tokens.concat(decoy ? [decoy] : []));
     this._orderState = {
       tokens: tokens,
       all: all,
@@ -229,27 +282,27 @@ var Session = {
     card.innerHTML = this._qTitle("连词成句") + '<div class="q-sentence-zh">' + esc(s.zh) + "</div>" + '<div class="order-answer" id="order-answer"><span class="muted">点下方词块，按顺序拼出句子</span></div>' + '<div class="order-pool" id="order-pool"></div>' + '<div class="order-actions"><button class="btn-primary" id="btn-order-check">检查</button></div>';
     this._renderOrderTiles();
     $("#btn-order-check").onclick = function () {
-      return _this3._checkOrder(s);
+      return _this2._checkOrder(s);
     };
   },
   _renderOrderTiles: function _renderOrderTiles() {
-    var _this4 = this;
+    var _this3 = this;
     var st = this._orderState;
     var pool = $("#order-pool"),
       ans = $("#order-answer");
     pool.innerHTML = "";
     ans.innerHTML = "";
     st.all.forEach(function (t, i) {
-      var inAns = st.answer.includes(i);
+      var inAns = st.answer.indexOf(i) >= 0;
       var b = document.createElement("button");
       b.className = "tile" + (inAns ? " used" : "");
       b.textContent = t;
       b.onclick = function () {
-        if (_this4._answered) return;
+        if (_this3._answered) return;
         if (inAns) st.answer = st.answer.filter(function (x) {
           return x !== i;
         });else st.answer.push(i);
-        _this4._renderOrderTiles();
+        _this3._renderOrderTiles();
       };
       (inAns ? ans : pool).appendChild(b);
     });
@@ -265,10 +318,10 @@ var Session = {
     var built = st.answer.map(function (i) {
       return st.all[i];
     }).join(" ");
-    if (built === s.en) this._succeed(null);else this._fail(null, "正确答案：" + s.en + " —— " + s.zh, s);
+    if (built.toLowerCase() === s.en.toLowerCase()) this._succeed(null);else this._fail(null, "正确答案：" + s.en + " —— " + s.zh, s);
   },
   _renderRead: function _renderRead(card, q) {
-    var _this5 = this;
+    var _this4 = this;
     var s = q.sent;
     var supported = Speech.canRecognize();
     card.innerHTML = this._qTitle("跟读评分") + '<div class="q-sentence">' + esc(s.en) + "</div>" + '<div class="q-sentence-zh">' + esc(s.zh) + "</div>" + '<div class="read-actions">' + '<button class="btn-audio" id="btn-read-demo">🔊 听示范</button>' + (supported ? '<button class="btn-primary" id="btn-read-go">🎙️ 开始跟读</button>' : '<button class="btn-ghost" id="btn-read-self">我读完了（自评通过）</button>') + "</div>" + '<div class="read-result muted" id="read-result"></div>';
@@ -293,29 +346,237 @@ var Session = {
       };
     } else {
       $("#btn-read-self").onclick = function () {
-        return _this5._succeed(null);
+        return _this4._succeed(null);
       };
     }
   },
-  _optionRow: function _optionRow(options, correctEn, word, sent) {
+  /* ---------- 新题型：配对 ---------- */_renderMatch: function _renderMatch(card, q) {
+    var pairs = q.words;
+    this._matchState = {
+      selL: -1,
+      matched: 0,
+      mismatches: 0,
+      total: pairs.length
+    };
+    var left = shuffle(pairs.map(function (w, i) {
+      return {
+        w: w,
+        i: i
+      };
+    }));
+    var right = shuffle(pairs.map(function (w, i) {
+      return {
+        w: w,
+        i: i
+      };
+    }));
+    card.innerHTML = this._qTitle("配对：词 ↔ 释义") + '<div class="q-prompt muted">点左边的词，再点它对应的意思</div>' + '<div class="match-grid">' + '<div class="match-col" id="match-left">' + left.map(function (x) {
+      return '<button class="match-card" data-side="l" data-i="' + x.i + '">' + esc(x.w.en) + "</button>";
+    }).join("") + "</div>" + '<div class="match-col" id="match-right">' + right.map(function (x) {
+      return '<button class="match-card" data-side="r" data-i="' + x.i + '">' + esc(x.w.zh) + "</button>";
+    }).join("") + "</div>" + "</div>";
+    var self = this;
+    card.querySelectorAll(".match-card").forEach(function (btn) {
+      btn.onclick = function () {
+        return self._onMatchTap(btn);
+      };
+    });
+  },
+  _onMatchTap: function _onMatchTap(btn) {
+    var _this5 = this;
+    if (this._answered) return;
+    var st = this._matchState;
+    var side = btn.dataset.side,
+      i = Number(btn.dataset.i);
+    if (btn.classList.contains("matched")) return;
+    if (side === "l") {
+      // 取消之前选中的
+      var prev = $("#q-card").querySelector(".match-card.sel");
+      if (prev) prev.classList.remove("sel");
+      btn.classList.add("sel");
+      st.selL = i;
+      return;
+    }
+    // 点了右边
+    if (st.selL < 0) {
+      toast("先点左边的单词");
+      return;
+    }
+    if (st.selL === i) {
+      // 配对了
+      st.matched++;
+      btn.classList.add("matched");
+      btn.classList.remove("sel");
+      var leftBtn = $("#q-card").querySelector('.match-card[data-side="l"][data-i="' + i + '"]');
+      if (leftBtn) {
+        leftBtn.classList.add("matched");
+        leftBtn.classList.remove("sel");
+      }
+      Speech.beep("ok", st.matched);
+      st.selL = -1;
+      if (st.matched >= st.total) {
+        this._retried = st.mismatches > 0;
+        setTimeout(function () {
+          return _this5._succeed(null);
+        }, 400);
+      }
+    } else {
+      // 配错了：抖动提示，不扣分
+      var prevL = st.selL;
+      st.mismatches++;
+      st.selL = -1;
+      btn.classList.add("shake");
+      var _leftBtn = $("#q-card").querySelector('.match-card[data-side="l"][data-i="' + prevL + '"]');
+      if (_leftBtn) _leftBtn.classList.add("shake");
+      var card = $("#q-card");
+      setTimeout(function () {
+        card.querySelectorAll(".shake").forEach(function (b) {
+          return b.classList.remove("shake", "sel");
+        });
+      }, 450);
+      Speech.beep("no");
+    }
+  },
+  /* ---------- 新题型：键盘输入 / 听写 ---------- */_renderType: function _renderType(card, q, isDictation) {
     var _this6 = this;
-    var id = "opts-" + Math.random().toString(36).slice(2);
-    var html = '<div class="option-grid" id="' + id + '">' + options.map(function (o) {
+    var w = q.word;
+    this._typeState = {
+      answer: w.en
+    };
+    var norm = function norm(s) {
+      return s.toLowerCase().replace(/['']/g, "'").replace(/\s+/g, " ").trim();
+    };
+    this._typeNorm = norm;
+    var head;
+    if (isDictation) {
+      head = '<button class="btn-audio" id="btn-dict-play">🔊 播放（可重复）</button>' + '<div class="q-prompt muted">听发音，把单词拼出来</div>';
+    } else {
+      head = '<div class="q-word-zh">' + esc(w.zh) + "</div>" + '<div class="q-prompt muted">把英文拼出来' + (w.phonetic ? "（" + esc(w.phonetic) + "）" : "") + "</div>";
+    }
+    card.innerHTML = this._qTitle(isDictation ? "听写拼词" : "键盘输入") + head + '<input class="type-input" id="type-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="在此输入…">' + '<div class="char-check" id="char-check"></div>' + '<div class="type-actions">' + '<button class="btn-ghost" id="btn-hint">💡 提示首字母</button>' + '<button class="btn-primary" id="btn-type-submit">提交</button>' + "</div>";
+    var input = $("#type-input");
+    var self = this;
+    this._renderCharCheck("");
+    input.oninput = function () {
+      _this6._renderCharCheck(input.value);
+      // 输够长度自动判定
+      if (norm(input.value).length >= norm(w.en).length) _this6._submitType();
+    };
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") _this6._submitType();
+    });
+    $("#btn-type-submit").onclick = function () {
+      return _this6._submitType();
+    };
+    $("#btn-hint").onclick = function () {
+      if (_this6._hintUsed) return;
+      _this6._hintUsed = true;
+      var cc = $("#char-check");
+      if (cc.firstChild) cc.firstChild.classList.add("hint");
+      input.focus();
+    };
+    if (isDictation) {
+      $("#btn-dict-play").onclick = function () {
+        return Speech.speak(w.en);
+      };
+      setTimeout(function () {
+        return Speech.speak(w.en);
+      }, 250);
+    }
+    setTimeout(function () {
+      return input.focus();
+    }, 300);
+    this._submitType = function () {
+      if (self._answered) return;
+      var val = input.value;
+      if (!val.trim()) {
+        toast("先输入答案");
+        return;
+      }
+      if (norm(val) === norm(w.en)) {
+        self._succeed(w);
+      } else {
+        self._fail(w, "正确答案：" + w.en + " " + w.phonetic + " —— " + w.zh + (self._hintUsed ? "" : "（试试点「提示首字母」）"), null);
+        // 允许修改后重交：保持输入内容
+        var retryBtn = $("#fb-retry");
+        if (retryBtn) {
+          var oldRetry = retryBtn.onclick;
+          retryBtn.onclick = function () {
+            oldRetry();
+            input.focus();
+          };
+        }
+      }
+    };
+  },
+  _renderCharCheck: function _renderCharCheck(value) {
+    var cc = $("#char-check");
+    if (!cc) return;
+    var answer = this._typeState.answer;
+    var norm = this._typeNorm;
+    var v = norm(value);
+    var html = "";
+    for (var i = 0; i < answer.length; i++) {
+      var ch = answer[i];
+      if (!/[A-Za-z0-9']/.test(ch)) {
+        html += '<span class="c-skip">' + esc(ch) + "</span>";
+        continue;
+      }
+      var typed = v[i];
+      var cls = "c-pending";
+      if (typed !== undefined) cls = typed.toLowerCase() === ch.toLowerCase() ? "c-right" : "c-wrong";
+      html += '<span class="' + cls + '">' + esc(ch) + "</span>";
+    }
+    cc.innerHTML = html;
+  },
+  /* ---------- 新题型：对话补全 ---------- */_renderDialogue: function _renderDialogue(card, q) {
+    var d = q.dlg;
+    // 干扰项：其他对话的回答 + 本单元句子
+    var pool = [];
+    (q.unit.dialogues || []).forEach(function (x) {
+      if (x !== d) pool.push(x.a.en);
+    });
+    q.unit.sentences.forEach(function (s) {
+      return pool.push(s.en);
+    });
+    var distractors = shuffle(pool.filter(function (x) {
+      return x !== d.a.en;
+    })).slice(0, 3);
+    var options = shuffle([d.a.en].concat(distractors));
+    card.innerHTML = this._qTitle("对话补全") + '<div class="dlg-q"><div class="dlg-label">对方说：</div><div class="dlg-en">' + esc(d.q.en) + "</div>" + '<div class="dlg-zh">' + esc(d.q.zh) + "</div></div>" + '<div class="q-prompt muted">最合适的回应是？</div>' + '<div class="option-grid" id="dlg-opts">' + options.map(function (o) {
       return '<button class="option-btn" data-v="' + escAttr(o) + '">' + esc(o) + "</button>";
     }).join("") + "</div>";
+    var self = this;
+    $("#dlg-opts").querySelectorAll(".option-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        if (self._answered) return;
+        if (btn.dataset.v === d.a.en) {
+          btn.classList.add("right");
+          self._succeed(null);
+        } else {
+          btn.classList.add("wrongbtn");
+          self._fail(null, "更自然的回应：" + d.a.en + " —— " + d.a.zh, null);
+        }
+      };
+    });
+  },
+  _optionRow: function _optionRow(options, correctEn, word, sent) {
+    var html = '<div class="option-grid">' + options.map(function (o) {
+      return '<button class="option-btn" data-v="' + escAttr(o) + '">' + esc(o) + "</button>";
+    }).join("") + "</div>";
+    var self = this;
     setTimeout(function () {
-      var grid = document.getElementById(id);
-      if (!grid) return;
-      grid.querySelectorAll(".option-btn").forEach(function (btn) {
+      document.querySelectorAll(".option-btn").forEach(function (btn) {
+        if (btn.dataset.wired) return;
+        btn.dataset.wired = "1";
         btn.onclick = function () {
-          if (_this6._answered) return;
+          if (self._answered) return;
           if (btn.dataset.v === correctEn) {
             btn.classList.add("right");
-            _this6._succeed(word);
+            self._succeed(word);
           } else {
             btn.classList.add("wrongbtn");
-            _this6._fail(word, null, sent);
-            btn.disabled = false;
+            self._fail(word, null, sent);
           }
         };
       });
@@ -325,13 +586,17 @@ var Session = {
   /* ---------- 反馈 ---------- */_succeed: function _succeed(word) {
     var _this7 = this;
     this._answered = true;
-    Speech.beep("ok");
     var gain = this._retried ? 1 : 2;
     this.xpEarned += gain;
     Store.addXP(gain);
-    if (!this._retried) this.firstTryCorrect++;
-    if (this.nodeId === null && word) Store.srsReview(word.id, true); // 复习会话
-    toast("+" + gain + " XP");
+    if (!this._retried) {
+      this.firstTryCorrect++;
+      this.combo++;
+      this._chapterFirst++;
+    }
+    Speech.beep("ok", this.combo);
+    if (this.nodeId === null && word) Store.srsReview(word.id, true);
+    if (this.combo >= 3) toast("🔥 连击 ×" + this.combo + "！+" + gain + " XP");else toast("+" + gain + " XP");
     this._showFb(true, null);
     setTimeout(function () {
       return _this7.next();
@@ -339,44 +604,61 @@ var Session = {
   },
   _fail: function _fail(word, customMsg, sent) {
     Speech.beep("no");
+    this.combo = 0; // 连击柔和重置（无惩罚）
     if (word && !this.wrongWords.some(function (w) {
       return w.id === word.id;
     })) {
       this.wrongWords.push(word);
-      if (this.nodeId !== null) Store.srsWrong(word.id); // 关卡会话：错词入 SRS 队列
+      if (this.nodeId !== null) Store.srsWrong(word.id);
     }
     var msg = customMsg;
     if (!msg) {
       if (word) msg = "正确答案：" + word.en + " " + word.phonetic + " —— " + word.zh;else if (sent) msg = "正确答案：" + sent.en + " —— " + sent.zh;
     }
+    this._updateHeader(); // 刷掉连击标记
     this._showFb(false, msg);
   },
   _showFb: function _showFb(ok, msg) {
-    var _this8 = this;
     var fb = $("#q-fb");
     if (ok) {
-      fb.innerHTML = '<div class="fb fb-ok">✓ 很好！</div>';
+      fb.innerHTML = '<div class="fb fb-ok">✓ ' + (this.combo >= 3 ? "状态火热！" : "很好！") + "</div>";
     } else {
       fb.innerHTML = '<div class="fb fb-bad"><div class="fb-msg">' + esc(msg || "") + "</div>" + '<div class="fb-actions">' + '<button class="btn-ghost" id="fb-retry">再试一次</button>' + '<button class="btn-ghost" id="fb-next">看答案，下一题</button>' + "</div></div>";
+      var self = this;
       $("#fb-retry").onclick = function () {
-        _this8._retried = true;
+        self._retried = true;
         fb.innerHTML = "";
-        // 重置按钮状态，允许重选
         $("#q-card").querySelectorAll(".option-btn").forEach(function (b) {
           return b.classList.remove("wrongbtn");
         });
-        if (_this8.questions[_this8.index].type === "order") {
-          // 保留词块，允许重新拼
-        }
       };
       $("#fb-next").onclick = function () {
-        return _this8.next();
+        return self.next();
       };
     }
   },
   next: function next() {
     this.index++;
+    // 章节边界 → 插入小庆祝
+    if (this.index > 0 && this.index % this._chunkSize === 0 && this.index < this.questions.length) {
+      this._showChapterBreak();
+      return;
+    }
     if (this.index >= this.questions.length) this.finish();else this.renderQuestion();
+  },
+  _showChapterBreak: function _showChapterBreak() {
+    var _this8 = this;
+    var chapterNo = Math.floor(this.index / this._chunkSize);
+    var chapterSize = Math.min(this._chunkSize, this.questions.length - (chapterNo - 1) * this._chunkSize);
+    Speech.beep("done");
+    if (typeof confettiBurst === "function") confettiBurst(24);
+    var card = $("#q-card");
+    card.innerHTML = '<div class="chapter-break">' + '<div class="cb-emoji">🎊</div>' + "<h3>第 " + chapterNo + " 章完成！</h3>" + '<p class="muted">本章一次答对 ' + this._chapterFirst + " / " + chapterSize + "</p>" + '<button class="btn-primary" id="cb-continue">继续 →</button>' + "</div>";
+    $("#q-fb").innerHTML = "";
+    $("#session-count").innerHTML = "章节 " + chapterNo + " ✓";
+    $("#cb-continue").onclick = function () {
+      return _this8.renderQuestion();
+    };
   },
   /* ---------- 结算 ---------- */finish: function finish() {
     var _this9 = this;
@@ -385,6 +667,7 @@ var Session = {
     this.active = false;
     Speech.stop();
     Speech.beep("done");
+    if (typeof confettiBurst === "function") confettiBurst(50);
     if (this.nodeId) {
       Store.data.nodes[this.nodeId] = {
         done: true,
@@ -399,12 +682,49 @@ var Session = {
     $("#session-progress").style.width = "100%";
     var sum = $("#session-summary");
     sum.hidden = false;
-    var wrongHtml = this.wrongWords.length ? '<div class="sum-wrong"><b>本次错词（已进入复习队列）：</b><br>' + this.wrongWords.map(function (w) {
-      return esc(w.en + " · " + w.zh);
-    }).join("<br>") + "</div>" : '<div class="sum-wrong none">全部答对，太棒了！</div>';
+    var total = this.questions.length;
+    var pct = total ? Math.round(this.firstTryCorrect / total * 100) : 0;
+    var ringColor = pct >= 90 ? "#2e8b6d" : pct >= 60 ? "#f5a623" : "#3b82c4";
+    var circ = 2 * Math.PI * 52;
+
+    // 错词卡片
+    var wrongHtml;
+    if (this.wrongWords.length) {
+      wrongHtml = '<div class="sum-section"><b>本次错词（已加入复习队列）：</b><div class="wrong-cards">' + this.wrongWords.map(function (w) {
+        return '<div class="wrong-card"><div><b>' + esc(w.en) + "</b> <span class='phonetic'>" + esc(w.phonetic) + "</span>" + '<div class="wc-zh">' + esc(w.zh) + "</div></div>" + '<button class="btn-mini" data-speak="' + escAttr(w.en) + '">🔊</button></div>';
+      }).join("") + "</div></div>";
+    } else {
+      wrongHtml = '<div class="sum-wrong none">🌟 全部一次答对，太棒了！</div>';
+    }
+
+    // 宝箱彩蛋（高正确率触发，纯娱乐）
+    var chestHtml = "";
+    if (total >= 8 && pct >= 80 && Math.random() < 0.5) {
+      chestHtml = '<div class="chest" id="sum-chest"><div class="chest-emoji">🎁</div><div>发现宝箱！点我打开</div></div>';
+    }
     var nextUnitId = this.node && this.node.unitId || this.unit && this.unit.id;
     var nextInfo = this.nodeId ? nextNodeAfter(nextUnitId, this.nodeId) : null;
-    sum.innerHTML = '<div class="sum-emoji">🎉</div>' + "<h2>" + (this.nodeId ? "关卡完成！" : "复习完成！") + "</h2>" + '<p class="muted">获得 ' + this.xpEarned + " XP · 一次答对 " + this.firstTryCorrect + " / " + this.questions.length + "</p>" + wrongHtml + '<div class="sum-actions">' + (nextInfo ? '<button class="btn-primary" id="sum-next">进入下一关 →</button>' : "") + (this.wrongWords.length ? '<button class="btn-ghost" id="sum-review">马上复习错词</button>' : "") + '<button class="btn-ghost" id="sum-back">返回地图</button>' + "</div>";
+    sum.innerHTML = '<div class="sum-ring-wrap">' + '<svg class="sum-ring" viewBox="0 0 120 120">' + '<circle cx="60" cy="60" r="52" fill="none" stroke="#e4eae7" stroke-width="10"/>' + '<circle cx="60" cy="60" r="52" fill="none" stroke="' + ringColor + '" stroke-width="10" stroke-linecap="round"' + ' stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ * (1 - pct / 100) + '" transform="rotate(-90 60 60)"/>' + '<text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="' + ringColor + '">' + pct + "%</text>" + "</svg>" + '<div class="sum-ring-label">一次答对率</div>' + "</div>" + "<h2>" + (this.nodeId ? "关卡完成！" : "复习完成！") + "</h2>" + '<p class="sum-xp-break">获得 <b>' + this.xpEarned + " XP</b> · 一次答对 " + this.firstTryCorrect + "/" + total + (this.combo >= 3 ? " · 最高连击 🔥" : "") + "</p>" + wrongHtml + chestHtml + '<div class="sum-actions">' + (nextInfo ? '<button class="btn-primary" id="sum-next">进入下一关 →</button>' : "") + (this.wrongWords.length ? '<button class="btn-ghost" id="sum-review">🔥 趁热打铁：复习错词</button>' : "") + '<button class="btn-ghost" id="sum-back">返回地图</button>' + "</div>";
+
+    // 宝箱打开
+    var chest = $("#sum-chest");
+    if (chest) {
+      chest.onclick = function () {
+        var msgs = ["状态满分！", "语感越来越好了！", "这个水平保持下去！", "你的坚持看得见！", "完美表现！"];
+        chest.innerHTML = '<div class="chest-emoji">✨</div><div>' + msgs[Math.floor(Math.random() * msgs.length)] + " +5 XP</div>";
+        Store.addXP(5);
+        _this9.xpEarned += 5;
+        Speech.beep("done");
+        if (typeof confettiBurst === "function") confettiBurst(30);
+        Topbar.render();
+      };
+    }
+    // 错词卡发音
+    sum.querySelectorAll("[data-speak]").forEach(function (b) {
+      b.onclick = function () {
+        return Speech.speak(b.dataset.speak);
+      };
+    });
     if (nextInfo) {
       $("#sum-next").onclick = function () {
         _this9.close();
@@ -444,9 +764,9 @@ function shuffle(arr) {
   var a = arr.slice();
   for (var i = a.length - 1; i > 0; i--) {
     var j = Math.floor(Math.random() * (i + 1));
-    var _ref = [a[j], a[i]];
-    a[i] = _ref[0];
-    a[j] = _ref[1];
+    var t = a[i];
+    a[i] = a[j];
+    a[j] = t;
   }
   return a;
 }

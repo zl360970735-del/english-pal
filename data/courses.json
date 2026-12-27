@@ -9,34 +9,321 @@
       "emoji": "🔤",
       "desc": "26 个字母的读音与常见例词，打开口第一步",
       "words": [
-        { "id": "u01w01", "en": "Aa", "zh": "字母 A", "phonetic": "/eɪ/", "emoji": "🍎", "example": "A is for apple.", "exampleZh": "A 代表 apple（苹果）。", "tags": ["字母"] },
-        { "id": "u01w02", "en": "Bb", "zh": "字母 B", "phonetic": "/biː/", "emoji": "📖", "example": "B is for book.", "exampleZh": "B 代表 book（书）。", "tags": ["字母"] },
-        { "id": "u01w03", "en": "Cc", "zh": "字母 C", "phonetic": "/siː/", "emoji": "🐱", "example": "C is for cat.", "exampleZh": "C 代表 cat（猫）。", "tags": ["字母"] },
-        { "id": "u01w04", "en": "Dd", "zh": "字母 D", "phonetic": "/diː/", "emoji": "🐶", "example": "D is for dog.", "exampleZh": "D 代表 dog（狗）。", "tags": ["字母"] },
-        { "id": "u01w05", "en": "Ee", "zh": "字母 E", "phonetic": "/iː/", "emoji": "🥚", "example": "E is for egg.", "exampleZh": "E 代表 egg（鸡蛋）。", "tags": ["字母"] },
-        { "id": "u01w06", "en": "Ff", "zh": "字母 F", "phonetic": "/ef/", "emoji": "🐟", "example": "F is for fish.", "exampleZh": "F 代表 fish（鱼）。", "tags": ["字母"] },
-        { "id": "u01w07", "en": "Gg", "zh": "字母 G", "phonetic": "/dʒiː/", "emoji": "🎁", "example": "G is for gift.", "exampleZh": "G 代表 gift（礼物）。", "tags": ["字母"] },
-        { "id": "u01w08", "en": "Hh", "zh": "字母 H", "phonetic": "/eɪtʃ/", "emoji": "🏠", "example": "H is for house.", "exampleZh": "H 代表 house（房子）。", "tags": ["字母"] },
-        { "id": "u01w09", "en": "Ii", "zh": "字母 I", "phonetic": "/aɪ/", "emoji": "🧊", "example": "I is for ice.", "exampleZh": "I 代表 ice（冰）。", "tags": ["字母"] },
-        { "id": "u01w10", "en": "Jj", "zh": "字母 J", "phonetic": "/dʒeɪ/", "emoji": "🧃", "example": "J is for juice.", "exampleZh": "J 代表 juice（果汁）。", "tags": ["字母"] },
-        { "id": "u01w11", "en": "Kk", "zh": "字母 K", "phonetic": "/keɪ/", "emoji": "🔑", "example": "K is for key.", "exampleZh": "K 代表 key（钥匙）。", "tags": ["字母"] },
-        { "id": "u01w12", "en": "Ll", "zh": "字母 L", "phonetic": "/el/", "emoji": "💡", "example": "L is for lamp.", "exampleZh": "L 代表 lamp（台灯）。", "tags": ["字母"] },
-        { "id": "u01w13", "en": "Mm", "zh": "字母 M", "phonetic": "/em/", "emoji": "🗺️", "example": "M is for map.", "exampleZh": "M 代表 map（地图）。", "tags": ["字母"] },
-        { "id": "u01w14", "en": "Nn", "zh": "字母 N", "phonetic": "/en/", "emoji": "📓", "example": "N is for notebook.", "exampleZh": "N 代表 notebook（笔记本）。", "tags": ["字母"] },
-        { "id": "u01w15", "en": "Oo", "zh": "字母 O", "phonetic": "/oʊ/", "emoji": "🍊", "example": "O is for orange.", "exampleZh": "O 代表 orange（橙子）。", "tags": ["字母"] },
-        { "id": "u01w16", "en": "Pp", "zh": "字母 P", "phonetic": "/piː/", "emoji": "🖊️", "example": "P is for pen.", "exampleZh": "P 代表 pen（钢笔）。", "tags": ["字母"] },
-        { "id": "u01w17", "en": "capital", "zh": "大写字母", "phonetic": "/ˈkæpɪtl/", "example": "Write your name with a capital letter.", "exampleZh": "用大写字母写你的名字。", "tags": ["字母", "课堂"] },
-        { "id": "u01w18", "en": "spell", "zh": "拼写", "phonetic": "/spel/", "example": "Can you spell your name?", "exampleZh": "你能拼一下你的名字吗？", "tags": ["字母", "课堂"] }
+        {
+          "id": "u01w01",
+          "en": "Aa",
+          "zh": "字母 A",
+          "phonetic": "/eɪ/",
+          "emoji": "🍎",
+          "example": "A is for apple.",
+          "exampleZh": "A 代表 apple（苹果）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w02",
+          "en": "Bb",
+          "zh": "字母 B",
+          "phonetic": "/biː/",
+          "emoji": "📖",
+          "example": "B is for book.",
+          "exampleZh": "B 代表 book（书）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w03",
+          "en": "Cc",
+          "zh": "字母 C",
+          "phonetic": "/siː/",
+          "emoji": "🐱",
+          "example": "C is for cat.",
+          "exampleZh": "C 代表 cat（猫）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w04",
+          "en": "Dd",
+          "zh": "字母 D",
+          "phonetic": "/diː/",
+          "emoji": "🐶",
+          "example": "D is for dog.",
+          "exampleZh": "D 代表 dog（狗）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w05",
+          "en": "Ee",
+          "zh": "字母 E",
+          "phonetic": "/iː/",
+          "emoji": "🥚",
+          "example": "E is for egg.",
+          "exampleZh": "E 代表 egg（鸡蛋）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w06",
+          "en": "Ff",
+          "zh": "字母 F",
+          "phonetic": "/ef/",
+          "emoji": "🐟",
+          "example": "F is for fish.",
+          "exampleZh": "F 代表 fish（鱼）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w07",
+          "en": "Gg",
+          "zh": "字母 G",
+          "phonetic": "/dʒiː/",
+          "emoji": "🎁",
+          "example": "G is for gift.",
+          "exampleZh": "G 代表 gift（礼物）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w08",
+          "en": "Hh",
+          "zh": "字母 H",
+          "phonetic": "/eɪtʃ/",
+          "emoji": "🏠",
+          "example": "H is for house.",
+          "exampleZh": "H 代表 house（房子）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w09",
+          "en": "Ii",
+          "zh": "字母 I",
+          "phonetic": "/aɪ/",
+          "emoji": "🧊",
+          "example": "I is for ice.",
+          "exampleZh": "I 代表 ice（冰）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w10",
+          "en": "Jj",
+          "zh": "字母 J",
+          "phonetic": "/dʒeɪ/",
+          "emoji": "🧃",
+          "example": "J is for juice.",
+          "exampleZh": "J 代表 juice（果汁）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w11",
+          "en": "Kk",
+          "zh": "字母 K",
+          "phonetic": "/keɪ/",
+          "emoji": "🔑",
+          "example": "K is for key.",
+          "exampleZh": "K 代表 key（钥匙）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w12",
+          "en": "Ll",
+          "zh": "字母 L",
+          "phonetic": "/el/",
+          "emoji": "💡",
+          "example": "L is for lamp.",
+          "exampleZh": "L 代表 lamp（台灯）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w13",
+          "en": "Mm",
+          "zh": "字母 M",
+          "phonetic": "/em/",
+          "emoji": "🗺️",
+          "example": "M is for map.",
+          "exampleZh": "M 代表 map（地图）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w14",
+          "en": "Nn",
+          "zh": "字母 N",
+          "phonetic": "/en/",
+          "emoji": "📓",
+          "example": "N is for notebook.",
+          "exampleZh": "N 代表 notebook（笔记本）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w15",
+          "en": "Oo",
+          "zh": "字母 O",
+          "phonetic": "/oʊ/",
+          "emoji": "🍊",
+          "example": "O is for orange.",
+          "exampleZh": "O 代表 orange（橙子）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w16",
+          "en": "Pp",
+          "zh": "字母 P",
+          "phonetic": "/piː/",
+          "emoji": "🖊️",
+          "example": "P is for pen.",
+          "exampleZh": "P 代表 pen（钢笔）。",
+          "tags": [
+            "字母"
+          ]
+        },
+        {
+          "id": "u01w17",
+          "en": "capital",
+          "zh": "大写字母",
+          "phonetic": "/ˈkæpɪtl/",
+          "example": "Write your name with a capital letter.",
+          "exampleZh": "用大写字母写你的名字。",
+          "tags": [
+            "字母",
+            "课堂"
+          ]
+        },
+        {
+          "id": "u01w18",
+          "en": "spell",
+          "zh": "拼写",
+          "phonetic": "/spel/",
+          "example": "Can you spell your name?",
+          "exampleZh": "你能拼一下你的名字吗？",
+          "tags": [
+            "字母",
+            "课堂"
+          ]
+        }
       ],
       "sentences": [
-        { "id": "u01s01", "en": "How do you spell your name?", "zh": "你的名字怎么拼？", "tags": ["拼写"] },
-        { "id": "u01s02", "en": "It's spelled L-I.", "zh": "拼法是 L-I。", "tags": ["拼写"] },
-        { "id": "u01s03", "en": "A, as in apple.", "zh": "A，像 apple 里的那个 A。", "tags": ["拼写"] },
-        { "id": "u01s04", "en": "Can you spell that, please?", "zh": "能请你拼写一下吗？", "tags": ["拼写", "礼貌"] },
-        { "id": "u01s05", "en": "Is that a capital letter?", "zh": "那是大写吗？", "tags": ["拼写"] },
-        { "id": "u01s06", "en": "I spell it with a capital A.", "zh": "我用大写 A 来拼它。", "tags": ["拼写"] },
-        { "id": "u01s07", "en": "Sorry, could you say it again?", "zh": "抱歉，能再说一遍吗？", "tags": ["礼貌"] },
-        { "id": "u01s08", "en": "Now I remember how to spell it.", "zh": "我现在想起怎么拼了。", "tags": ["拼写"] }
+        {
+          "id": "u01s01",
+          "en": "How do you spell your name?",
+          "zh": "你的名字怎么拼？",
+          "tags": [
+            "拼写"
+          ]
+        },
+        {
+          "id": "u01s02",
+          "en": "It's spelled L-I.",
+          "zh": "拼法是 L-I。",
+          "tags": [
+            "拼写"
+          ]
+        },
+        {
+          "id": "u01s03",
+          "en": "A, as in apple.",
+          "zh": "A，像 apple 里的那个 A。",
+          "tags": [
+            "拼写"
+          ]
+        },
+        {
+          "id": "u01s04",
+          "en": "Can you spell that, please?",
+          "zh": "能请你拼写一下吗？",
+          "tags": [
+            "拼写",
+            "礼貌"
+          ]
+        },
+        {
+          "id": "u01s05",
+          "en": "Is that a capital letter?",
+          "zh": "那是大写吗？",
+          "tags": [
+            "拼写"
+          ]
+        },
+        {
+          "id": "u01s06",
+          "en": "I spell it with a capital A.",
+          "zh": "我用大写 A 来拼它。",
+          "tags": [
+            "拼写"
+          ]
+        },
+        {
+          "id": "u01s07",
+          "en": "Sorry, could you say it again?",
+          "zh": "抱歉，能再说一遍吗？",
+          "tags": [
+            "礼貌"
+          ]
+        },
+        {
+          "id": "u01s08",
+          "en": "Now I remember how to spell it.",
+          "zh": "我现在想起怎么拼了。",
+          "tags": [
+            "拼写"
+          ]
+        }
+      ],
+      "dialogues": [
+        {
+          "q": {
+            "en": "How do you spell your name?",
+            "zh": "你的名字怎么拼？"
+          },
+          "a": {
+            "en": "It's spelled L-I.",
+            "zh": "拼法是 L-I。"
+          }
+        },
+        {
+          "q": {
+            "en": "Can you spell that, please?",
+            "zh": "能请你拼写一下吗？"
+          },
+          "a": {
+            "en": "Sure — K-E-Y.",
+            "zh": "当然——K-E-Y。"
+          }
+        },
+        {
+          "q": {
+            "en": "Is that a capital letter?",
+            "zh": "那是大写吗？"
+          },
+          "a": {
+            "en": "Yes, capital A.",
+            "zh": "是的，大写 A。"
+          }
+        }
       ]
     },
     {
@@ -46,38 +333,343 @@
       "emoji": "🕖",
       "desc": "数字、钟点、每天必说的问候语",
       "words": [
-        { "id": "u02w01", "en": "zero", "zh": "零", "phonetic": "/ˈzɪroʊ/", "example": "It's zero degrees outside.", "exampleZh": "外面是零度。", "tags": ["数字"] },
-        { "id": "u02w02", "en": "one", "zh": "一", "phonetic": "/wʌn/", "example": "I have one meeting today.", "exampleZh": "今天我有一个会。", "tags": ["数字"] },
-        { "id": "u02w03", "en": "two", "zh": "二", "phonetic": "/tuː/", "example": "Two coffees, please.", "exampleZh": "请来两杯咖啡。", "tags": ["数字"] },
-        { "id": "u02w04", "en": "three", "zh": "三", "phonetic": "/θriː/", "example": "We meet three times a week.", "exampleZh": "我们每周见三次。", "tags": ["数字"] },
-        { "id": "u02w05", "en": "four", "zh": "四", "phonetic": "/fɔːr/", "example": "There are four people on my team.", "exampleZh": "我团队有四个人。", "tags": ["数字"] },
-        { "id": "u02w06", "en": "five", "zh": "五", "phonetic": "/faɪv/", "example": "I'll be there in five minutes.", "exampleZh": "我五分钟后到。", "tags": ["数字"] },
-        { "id": "u02w07", "en": "six", "zh": "六", "phonetic": "/sɪks/", "example": "The gym opens at six.", "exampleZh": "健身房六点开门。", "tags": ["数字"] },
-        { "id": "u02w08", "en": "seven", "zh": "七", "phonetic": "/ˈsevn/", "example": "I wake up at seven every day.", "exampleZh": "我每天七点起床。", "tags": ["数字"] },
-        { "id": "u02w09", "en": "eight", "zh": "八", "phonetic": "/eɪt/", "example": "The meeting starts at eight.", "exampleZh": "会议八点开始。", "tags": ["数字"] },
-        { "id": "u02w10", "en": "nine", "zh": "九", "phonetic": "/naɪn/", "example": "I usually start work at nine.", "exampleZh": "我通常九点开始工作。", "tags": ["数字"] },
-        { "id": "u02w11", "en": "ten", "zh": "十", "phonetic": "/ten/", "example": "The break is ten minutes long.", "exampleZh": "休息有十分钟。", "tags": ["数字"] },
-        { "id": "u02w12", "en": "eleven", "zh": "十一", "phonetic": "/ɪˈlevn/", "example": "It's already eleven at night.", "exampleZh": "已经晚上十一点了。", "tags": ["数字"] },
-        { "id": "u02w13", "en": "twelve", "zh": "十二", "phonetic": "/twelv/", "example": "The store closes at twelve.", "exampleZh": "商店十二点关门。", "tags": ["数字"] },
-        { "id": "u02w14", "en": "time", "zh": "时间；时刻", "phonetic": "/taɪm/", "example": "What time is it?", "exampleZh": "现在几点？", "tags": ["时间"] },
-        { "id": "u02w15", "en": "o'clock", "zh": "……点整", "phonetic": "/əˈklɑːk/", "example": "It's seven o'clock.", "exampleZh": "七点了。", "tags": ["时间"] },
-        { "id": "u02w16", "en": "morning", "zh": "早上", "phonetic": "/ˈmɔːrnɪŋ/", "example": "Good morning, everyone.", "exampleZh": "大家早上好。", "tags": ["时间", "问候"] },
-        { "id": "u02w17", "en": "afternoon", "zh": "下午", "phonetic": "/ˌæftərˈnuːn/", "example": "See you this afternoon.", "exampleZh": "下午见。", "tags": ["时间"] },
-        { "id": "u02w18", "en": "evening", "zh": "傍晚；晚上", "phonetic": "/ˈiːvnɪŋ/", "example": "Good evening, ma'am.", "exampleZh": "晚上好，女士。", "tags": ["时间", "问候"] },
-        { "id": "u02w19", "en": "hello", "zh": "你好", "phonetic": "/həˈloʊ/", "example": "Hello, I'm Li Wei.", "exampleZh": "你好，我是李伟。", "tags": ["问候"] },
-        { "id": "u02w20", "en": "goodbye", "zh": "再见", "phonetic": "/ɡʊdˈbaɪ/", "example": "Goodbye! Have a nice day.", "exampleZh": "再见！祝你今天愉快。", "tags": ["问候"] }
+        {
+          "id": "u02w01",
+          "en": "zero",
+          "zh": "零",
+          "phonetic": "/ˈzɪroʊ/",
+          "example": "It's zero degrees outside.",
+          "exampleZh": "外面是零度。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w02",
+          "en": "one",
+          "zh": "一",
+          "phonetic": "/wʌn/",
+          "example": "I have one meeting today.",
+          "exampleZh": "今天我有一个会。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w03",
+          "en": "two",
+          "zh": "二",
+          "phonetic": "/tuː/",
+          "example": "Two coffees, please.",
+          "exampleZh": "请来两杯咖啡。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w04",
+          "en": "three",
+          "zh": "三",
+          "phonetic": "/θriː/",
+          "example": "We meet three times a week.",
+          "exampleZh": "我们每周见三次。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w05",
+          "en": "four",
+          "zh": "四",
+          "phonetic": "/fɔːr/",
+          "example": "There are four people on my team.",
+          "exampleZh": "我团队有四个人。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w06",
+          "en": "five",
+          "zh": "五",
+          "phonetic": "/faɪv/",
+          "example": "I'll be there in five minutes.",
+          "exampleZh": "我五分钟后到。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w07",
+          "en": "six",
+          "zh": "六",
+          "phonetic": "/sɪks/",
+          "example": "The gym opens at six.",
+          "exampleZh": "健身房六点开门。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w08",
+          "en": "seven",
+          "zh": "七",
+          "phonetic": "/ˈsevn/",
+          "example": "I wake up at seven every day.",
+          "exampleZh": "我每天七点起床。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w09",
+          "en": "eight",
+          "zh": "八",
+          "phonetic": "/eɪt/",
+          "example": "The meeting starts at eight.",
+          "exampleZh": "会议八点开始。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w10",
+          "en": "nine",
+          "zh": "九",
+          "phonetic": "/naɪn/",
+          "example": "I usually start work at nine.",
+          "exampleZh": "我通常九点开始工作。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w11",
+          "en": "ten",
+          "zh": "十",
+          "phonetic": "/ten/",
+          "example": "The break is ten minutes long.",
+          "exampleZh": "休息有十分钟。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w12",
+          "en": "eleven",
+          "zh": "十一",
+          "phonetic": "/ɪˈlevn/",
+          "example": "It's already eleven at night.",
+          "exampleZh": "已经晚上十一点了。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w13",
+          "en": "twelve",
+          "zh": "十二",
+          "phonetic": "/twelv/",
+          "example": "The store closes at twelve.",
+          "exampleZh": "商店十二点关门。",
+          "tags": [
+            "数字"
+          ]
+        },
+        {
+          "id": "u02w14",
+          "en": "time",
+          "zh": "时间；时刻",
+          "phonetic": "/taɪm/",
+          "example": "What time is it?",
+          "exampleZh": "现在几点？",
+          "tags": [
+            "时间"
+          ]
+        },
+        {
+          "id": "u02w15",
+          "en": "o'clock",
+          "zh": "……点整",
+          "phonetic": "/əˈklɑːk/",
+          "example": "It's seven o'clock.",
+          "exampleZh": "七点了。",
+          "tags": [
+            "时间"
+          ]
+        },
+        {
+          "id": "u02w16",
+          "en": "morning",
+          "zh": "早上",
+          "phonetic": "/ˈmɔːrnɪŋ/",
+          "example": "Good morning, everyone.",
+          "exampleZh": "大家早上好。",
+          "tags": [
+            "时间",
+            "问候"
+          ]
+        },
+        {
+          "id": "u02w17",
+          "en": "afternoon",
+          "zh": "下午",
+          "phonetic": "/ˌæftərˈnuːn/",
+          "example": "See you this afternoon.",
+          "exampleZh": "下午见。",
+          "tags": [
+            "时间"
+          ]
+        },
+        {
+          "id": "u02w18",
+          "en": "evening",
+          "zh": "傍晚；晚上",
+          "phonetic": "/ˈiːvnɪŋ/",
+          "example": "Good evening, ma'am.",
+          "exampleZh": "晚上好，女士。",
+          "tags": [
+            "时间",
+            "问候"
+          ]
+        },
+        {
+          "id": "u02w19",
+          "en": "hello",
+          "zh": "你好",
+          "phonetic": "/həˈloʊ/",
+          "example": "Hello, I'm Li Wei.",
+          "exampleZh": "你好，我是李伟。",
+          "tags": [
+            "问候"
+          ]
+        },
+        {
+          "id": "u02w20",
+          "en": "goodbye",
+          "zh": "再见",
+          "phonetic": "/ɡʊdˈbaɪ/",
+          "example": "Goodbye! Have a nice day.",
+          "exampleZh": "再见！祝你今天愉快。",
+          "tags": [
+            "问候"
+          ]
+        }
       ],
       "sentences": [
-        { "id": "u02s01", "en": "Hello, nice to meet you.", "zh": "你好，很高兴见到你。", "tags": ["问候"] },
-        { "id": "u02s02", "en": "How are you?", "zh": "你好吗？", "tags": ["问候"] },
-        { "id": "u02s03", "en": "I'm fine, thanks. And you?", "zh": "我很好，谢谢。你呢？", "tags": ["问候"] },
-        { "id": "u02s04", "en": "What time is it?", "zh": "现在几点？", "tags": ["时间"] },
-        { "id": "u02s05", "en": "It's half past six.", "zh": "六点半了。", "tags": ["时间"] },
-        { "id": "u02s06", "en": "My shift starts at nine o'clock.", "zh": "我九点上班。", "tags": ["时间", "工作"] },
-        { "id": "u02s07", "en": "Thank you for your help.", "zh": "谢谢你的帮助。", "tags": ["礼貌"] },
-        { "id": "u02s08", "en": "You're welcome.", "zh": "不客气。", "tags": ["礼貌"] },
-        { "id": "u02s09", "en": "See you tomorrow morning.", "zh": "明天早上见。", "tags": ["问候"] },
-        { "id": "u02s10", "en": "Sorry, I'm late.", "zh": "抱歉，我迟到了。", "tags": ["礼貌"] }
+        {
+          "id": "u02s01",
+          "en": "Hello, nice to meet you.",
+          "zh": "你好，很高兴见到你。",
+          "tags": [
+            "问候"
+          ]
+        },
+        {
+          "id": "u02s02",
+          "en": "How are you?",
+          "zh": "你好吗？",
+          "tags": [
+            "问候"
+          ]
+        },
+        {
+          "id": "u02s03",
+          "en": "I'm fine, thanks. And you?",
+          "zh": "我很好，谢谢。你呢？",
+          "tags": [
+            "问候"
+          ]
+        },
+        {
+          "id": "u02s04",
+          "en": "What time is it?",
+          "zh": "现在几点？",
+          "tags": [
+            "时间"
+          ]
+        },
+        {
+          "id": "u02s05",
+          "en": "It's half past six.",
+          "zh": "六点半了。",
+          "tags": [
+            "时间"
+          ]
+        },
+        {
+          "id": "u02s06",
+          "en": "My shift starts at nine o'clock.",
+          "zh": "我九点上班。",
+          "tags": [
+            "时间",
+            "工作"
+          ]
+        },
+        {
+          "id": "u02s07",
+          "en": "Thank you for your help.",
+          "zh": "谢谢你的帮助。",
+          "tags": [
+            "礼貌"
+          ]
+        },
+        {
+          "id": "u02s08",
+          "en": "You're welcome.",
+          "zh": "不客气。",
+          "tags": [
+            "礼貌"
+          ]
+        },
+        {
+          "id": "u02s09",
+          "en": "See you tomorrow morning.",
+          "zh": "明天早上见。",
+          "tags": [
+            "问候"
+          ]
+        },
+        {
+          "id": "u02s10",
+          "en": "Sorry, I'm late.",
+          "zh": "抱歉，我迟到了。",
+          "tags": [
+            "礼貌"
+          ]
+        }
+      ],
+      "dialogues": [
+        {
+          "q": {
+            "en": "What time is it?",
+            "zh": "现在几点？"
+          },
+          "a": {
+            "en": "It's half past six.",
+            "zh": "六点半了。"
+          }
+        },
+        {
+          "q": {
+            "en": "How are you?",
+            "zh": "你好吗？"
+          },
+          "a": {
+            "en": "I'm fine, thanks. And you?",
+            "zh": "我很好，谢谢。你呢？"
+          }
+        },
+        {
+          "q": {
+            "en": "Nice to meet you.",
+            "zh": "很高兴见到你。"
+          },
+          "a": {
+            "en": "Nice to meet you too.",
+            "zh": "我也很高兴见到你。"
+          }
+        }
       ]
     },
     {
@@ -87,37 +679,333 @@
       "emoji": "🧑",
       "desc": "人称代词、am/is/are，学会介绍自己和他人",
       "words": [
-        { "id": "u03w01", "en": "I", "zh": "我", "phonetic": "/aɪ/", "example": "I am a nurse.", "exampleZh": "我是一名护士。", "tags": ["代词"] },
-        { "id": "u03w02", "en": "you", "zh": "你；你们", "phonetic": "/juː/", "example": "Are you new here?", "exampleZh": "你是新来的吗？", "tags": ["代词"] },
-        { "id": "u03w03", "en": "he", "zh": "他", "phonetic": "/hiː/", "example": "He is my manager.", "exampleZh": "他是我的经理。", "tags": ["代词"] },
-        { "id": "u03w04", "en": "she", "zh": "她", "phonetic": "/ʃiː/", "example": "She works at the hospital.", "exampleZh": "她在医院工作。", "tags": ["代词"] },
-        { "id": "u03w05", "en": "we", "zh": "我们", "phonetic": "/wiː/", "example": "We are from the same team.", "exampleZh": "我们来自同一个团队。", "tags": ["代词"] },
-        { "id": "u03w06", "en": "they", "zh": "他们", "phonetic": "/ðeɪ/", "example": "They are my clients.", "exampleZh": "他们是我的客户。", "tags": ["代词"] },
-        { "id": "u03w07", "en": "am", "zh": "是（与 I 连用）", "phonetic": "/æm/", "example": "I am busy today.", "exampleZh": "我今天很忙。", "tags": ["be动词"] },
-        { "id": "u03w08", "en": "is", "zh": "是（第三人称单数）", "phonetic": "/ɪz/", "example": "This is my phone.", "exampleZh": "这是我的手机。", "tags": ["be动词"] },
-        { "id": "u03w09", "en": "are", "zh": "是（复数/you）", "phonetic": "/ɑːr/", "example": "You are right.", "exampleZh": "你说得对。", "tags": ["be动词"] },
-        { "id": "u03w10", "en": "my", "zh": "我的", "phonetic": "/maɪ/", "example": "My name is Chen.", "exampleZh": "我叫陈。", "tags": ["代词"] },
-        { "id": "u03w11", "en": "your", "zh": "你的", "phonetic": "/jʊr/", "example": "What's your name?", "exampleZh": "你叫什么名字？", "tags": ["代词"] },
-        { "id": "u03w12", "en": "this", "zh": "这个", "phonetic": "/ðɪs/", "emoji": "👉", "example": "This is my office.", "exampleZh": "这是我的办公室。", "tags": ["指示"] },
-        { "id": "u03w13", "en": "that", "zh": "那个", "phonetic": "/ðæt/", "example": "That is the meeting room.", "exampleZh": "那是会议室。", "tags": ["指示"] },
-        { "id": "u03w14", "en": "yes", "zh": "是的", "phonetic": "/jes/", "example": "Yes, I understand.", "exampleZh": "是的，我明白。", "tags": ["应答"] },
-        { "id": "u03w15", "en": "no", "zh": "不", "phonetic": "/noʊ/", "example": "No, thank you.", "exampleZh": "不用了，谢谢。", "tags": ["应答"] },
-        { "id": "u03w16", "en": "and", "zh": "和；并且", "phonetic": "/ænd/", "example": "Coffee and tea, please.", "exampleZh": "请来咖啡和茶。", "tags": ["连接词"] },
-        { "id": "u03w17", "en": "but", "zh": "但是", "phonetic": "/bʌt/", "example": "It's small but useful.", "exampleZh": "它小但很有用。", "tags": ["连接词"] },
-        { "id": "u03w18", "en": "not", "zh": "不；不是", "phonetic": "/nɑːt/", "example": "I'm not ready yet.", "exampleZh": "我还没准备好。", "tags": ["否定"] },
-        { "id": "u03w19", "en": "very", "zh": "非常", "phonetic": "/ˈveri/", "example": "Thank you very much.", "exampleZh": "非常感谢你。", "tags": ["程度"] },
-        { "id": "u03w20", "en": "okay", "zh": "好的；行", "phonetic": "/oʊˈkeɪ/", "example": "Okay, see you later.", "exampleZh": "好的，回头见。", "tags": ["应答"] }
+        {
+          "id": "u03w01",
+          "en": "I",
+          "zh": "我",
+          "phonetic": "/aɪ/",
+          "example": "I am a nurse.",
+          "exampleZh": "我是一名护士。",
+          "tags": [
+            "代词"
+          ]
+        },
+        {
+          "id": "u03w02",
+          "en": "you",
+          "zh": "你；你们",
+          "phonetic": "/juː/",
+          "example": "Are you new here?",
+          "exampleZh": "你是新来的吗？",
+          "tags": [
+            "代词"
+          ]
+        },
+        {
+          "id": "u03w03",
+          "en": "he",
+          "zh": "他",
+          "phonetic": "/hiː/",
+          "example": "He is my manager.",
+          "exampleZh": "他是我的经理。",
+          "tags": [
+            "代词"
+          ]
+        },
+        {
+          "id": "u03w04",
+          "en": "she",
+          "zh": "她",
+          "phonetic": "/ʃiː/",
+          "example": "She works at the hospital.",
+          "exampleZh": "她在医院工作。",
+          "tags": [
+            "代词"
+          ]
+        },
+        {
+          "id": "u03w05",
+          "en": "we",
+          "zh": "我们",
+          "phonetic": "/wiː/",
+          "example": "We are from the same team.",
+          "exampleZh": "我们来自同一个团队。",
+          "tags": [
+            "代词"
+          ]
+        },
+        {
+          "id": "u03w06",
+          "en": "they",
+          "zh": "他们",
+          "phonetic": "/ðeɪ/",
+          "example": "They are my clients.",
+          "exampleZh": "他们是我的客户。",
+          "tags": [
+            "代词"
+          ]
+        },
+        {
+          "id": "u03w07",
+          "en": "am",
+          "zh": "是（与 I 连用）",
+          "phonetic": "/æm/",
+          "example": "I am busy today.",
+          "exampleZh": "我今天很忙。",
+          "tags": [
+            "be动词"
+          ]
+        },
+        {
+          "id": "u03w08",
+          "en": "is",
+          "zh": "是（第三人称单数）",
+          "phonetic": "/ɪz/",
+          "example": "This is my phone.",
+          "exampleZh": "这是我的手机。",
+          "tags": [
+            "be动词"
+          ]
+        },
+        {
+          "id": "u03w09",
+          "en": "are",
+          "zh": "是（复数/you）",
+          "phonetic": "/ɑːr/",
+          "example": "You are right.",
+          "exampleZh": "你说得对。",
+          "tags": [
+            "be动词"
+          ]
+        },
+        {
+          "id": "u03w10",
+          "en": "my",
+          "zh": "我的",
+          "phonetic": "/maɪ/",
+          "example": "My name is Chen.",
+          "exampleZh": "我叫陈。",
+          "tags": [
+            "代词"
+          ]
+        },
+        {
+          "id": "u03w11",
+          "en": "your",
+          "zh": "你的",
+          "phonetic": "/jʊr/",
+          "example": "What's your name?",
+          "exampleZh": "你叫什么名字？",
+          "tags": [
+            "代词"
+          ]
+        },
+        {
+          "id": "u03w12",
+          "en": "this",
+          "zh": "这个",
+          "phonetic": "/ðɪs/",
+          "emoji": "👉",
+          "example": "This is my office.",
+          "exampleZh": "这是我的办公室。",
+          "tags": [
+            "指示"
+          ]
+        },
+        {
+          "id": "u03w13",
+          "en": "that",
+          "zh": "那个",
+          "phonetic": "/ðæt/",
+          "example": "That is the meeting room.",
+          "exampleZh": "那是会议室。",
+          "tags": [
+            "指示"
+          ]
+        },
+        {
+          "id": "u03w14",
+          "en": "yes",
+          "zh": "是的",
+          "phonetic": "/jes/",
+          "example": "Yes, I understand.",
+          "exampleZh": "是的，我明白。",
+          "tags": [
+            "应答"
+          ]
+        },
+        {
+          "id": "u03w15",
+          "en": "no",
+          "zh": "不",
+          "phonetic": "/noʊ/",
+          "example": "No, thank you.",
+          "exampleZh": "不用了，谢谢。",
+          "tags": [
+            "应答"
+          ]
+        },
+        {
+          "id": "u03w16",
+          "en": "and",
+          "zh": "和；并且",
+          "phonetic": "/ænd/",
+          "example": "Coffee and tea, please.",
+          "exampleZh": "请来咖啡和茶。",
+          "tags": [
+            "连接词"
+          ]
+        },
+        {
+          "id": "u03w17",
+          "en": "but",
+          "zh": "但是",
+          "phonetic": "/bʌt/",
+          "example": "It's small but useful.",
+          "exampleZh": "它小但很有用。",
+          "tags": [
+            "连接词"
+          ]
+        },
+        {
+          "id": "u03w18",
+          "en": "not",
+          "zh": "不；不是",
+          "phonetic": "/nɑːt/",
+          "example": "I'm not ready yet.",
+          "exampleZh": "我还没准备好。",
+          "tags": [
+            "否定"
+          ]
+        },
+        {
+          "id": "u03w19",
+          "en": "very",
+          "zh": "非常",
+          "phonetic": "/ˈveri/",
+          "example": "Thank you very much.",
+          "exampleZh": "非常感谢你。",
+          "tags": [
+            "程度"
+          ]
+        },
+        {
+          "id": "u03w20",
+          "en": "okay",
+          "zh": "好的；行",
+          "phonetic": "/oʊˈkeɪ/",
+          "example": "Okay, see you later.",
+          "exampleZh": "好的，回头见。",
+          "tags": [
+            "应答"
+          ]
+        }
       ],
       "sentences": [
-        { "id": "u03s01", "en": "I am an accountant.", "zh": "我是一名会计。", "tags": ["介绍"] },
-        { "id": "u03s02", "en": "She is my colleague.", "zh": "她是我的同事。", "tags": ["介绍"] },
-        { "id": "u03s03", "en": "We are ready now.", "zh": "我们现在准备好了。", "tags": ["be动词"] },
-        { "id": "u03s04", "en": "Are you from Shanghai?", "zh": "你是上海人吗？", "tags": ["问答"] },
-        { "id": "u03s05", "en": "This is not my bag.", "zh": "这不是我的包。", "tags": ["否定"] },
-        { "id": "u03s06", "en": "That is our new manager.", "zh": "那是我们的新经理。", "tags": ["介绍"] },
-        { "id": "u03s07", "en": "My phone is old, but it works.", "zh": "我的手机旧了，但还能用。", "tags": ["连接"] },
-        { "id": "u03s08", "en": "Is this your car?", "zh": "这是你的车吗？", "tags": ["问答"] },
-        { "id": "u03s09", "en": "They are very friendly.", "zh": "他们很友好。", "tags": ["描述"] }
+        {
+          "id": "u03s01",
+          "en": "I am an accountant.",
+          "zh": "我是一名会计。",
+          "tags": [
+            "介绍"
+          ]
+        },
+        {
+          "id": "u03s02",
+          "en": "She is my colleague.",
+          "zh": "她是我的同事。",
+          "tags": [
+            "介绍"
+          ]
+        },
+        {
+          "id": "u03s03",
+          "en": "We are ready now.",
+          "zh": "我们现在准备好了。",
+          "tags": [
+            "be动词"
+          ]
+        },
+        {
+          "id": "u03s04",
+          "en": "Are you from Shanghai?",
+          "zh": "你是上海人吗？",
+          "tags": [
+            "问答"
+          ]
+        },
+        {
+          "id": "u03s05",
+          "en": "This is not my bag.",
+          "zh": "这不是我的包。",
+          "tags": [
+            "否定"
+          ]
+        },
+        {
+          "id": "u03s06",
+          "en": "That is our new manager.",
+          "zh": "那是我们的新经理。",
+          "tags": [
+            "介绍"
+          ]
+        },
+        {
+          "id": "u03s07",
+          "en": "My phone is old, but it works.",
+          "zh": "我的手机旧了，但还能用。",
+          "tags": [
+            "连接"
+          ]
+        },
+        {
+          "id": "u03s08",
+          "en": "Is this your car?",
+          "zh": "这是你的车吗？",
+          "tags": [
+            "问答"
+          ]
+        },
+        {
+          "id": "u03s09",
+          "en": "They are very friendly.",
+          "zh": "他们很友好。",
+          "tags": [
+            "描述"
+          ]
+        }
+      ],
+      "dialogues": [
+        {
+          "q": {
+            "en": "Are you from Shanghai?",
+            "zh": "你是上海人吗？"
+          },
+          "a": {
+            "en": "No, but I live nearby.",
+            "zh": "不是，但我住在附近。"
+          }
+        },
+        {
+          "q": {
+            "en": "Is this your car?",
+            "zh": "这是你的车吗？"
+          },
+          "a": {
+            "en": "Yes, it is. Thank you.",
+            "zh": "是的，谢谢。"
+          }
+        },
+        {
+          "q": {
+            "en": "What's your name?",
+            "zh": "你叫什么名字？"
+          },
+          "a": {
+            "en": "My name is Chen.",
+            "zh": "我叫陈。"
+          }
+        }
       ]
     },
     {
@@ -127,38 +1015,350 @@
       "emoji": "🚶",
       "desc": "20 个高频动词 + 一般现在时的日常问答",
       "words": [
-        { "id": "u04w01", "en": "eat", "zh": "吃", "phonetic": "/iːt/", "example": "I eat lunch at noon.", "exampleZh": "我中午吃午饭。", "tags": ["动词", "生活"] },
-        { "id": "u04w02", "en": "drink", "zh": "喝", "phonetic": "/drɪŋk/", "example": "Do you drink coffee?", "exampleZh": "你喝咖啡吗？", "tags": ["动词", "生活"] },
-        { "id": "u04w03", "en": "go", "zh": "去", "phonetic": "/ɡoʊ/", "example": "I go to work by subway.", "exampleZh": "我坐地铁上班。", "tags": ["动词", "通勤"] },
-        { "id": "u04w04", "en": "work", "zh": "工作", "phonetic": "/wɜːrk/", "example": "I work from home on Fridays.", "exampleZh": "我周五在家办公。", "tags": ["动词", "工作"] },
-        { "id": "u04w05", "en": "live", "zh": "住；居住", "phonetic": "/lɪv/", "example": "I live near the office.", "exampleZh": "我住在办公室附近。", "tags": ["动词", "生活"] },
-        { "id": "u04w06", "en": "like", "zh": "喜欢", "phonetic": "/laɪk/", "example": "I like this city.", "exampleZh": "我喜欢这座城市。", "tags": ["动词"] },
-        { "id": "u04w07", "en": "want", "zh": "想要", "phonetic": "/wɑːnt/", "example": "I want a window seat.", "exampleZh": "我想要靠窗的座位。", "tags": ["动词"] },
-        { "id": "u04w08", "en": "need", "zh": "需要", "phonetic": "/niːd/", "example": "I need your help.", "exampleZh": "我需要你的帮助。", "tags": ["动词"] },
-        { "id": "u04w09", "en": "have", "zh": "有；吃", "phonetic": "/hæv/", "example": "I have two meetings.", "exampleZh": "我有两个会。", "tags": ["动词"] },
-        { "id": "u04w10", "en": "make", "zh": "做；制作", "phonetic": "/meɪk/", "example": "She makes good coffee.", "exampleZh": "她煮的咖啡很好喝。", "tags": ["动词"] },
-        { "id": "u04w11", "en": "take", "zh": "拿；乘坐", "phonetic": "/teɪk/", "example": "I take the bus to work.", "exampleZh": "我坐公交车上班。", "tags": ["动词", "通勤"] },
-        { "id": "u04w12", "en": "see", "zh": "看见", "phonetic": "/siː/", "example": "Did you see the email?", "exampleZh": "你看到那封邮件了吗？", "tags": ["动词"] },
-        { "id": "u04w13", "en": "listen", "zh": "听", "phonetic": "/ˈlɪsn/", "example": "I listen to music on the subway.", "exampleZh": "我在地铁上听音乐。", "tags": ["动词"] },
-        { "id": "u04w14", "en": "speak", "zh": "说；讲（语言）", "phonetic": "/spiːk/", "example": "Do you speak English?", "exampleZh": "你说英语吗？", "tags": ["动词"] },
-        { "id": "u04w15", "en": "understand", "zh": "理解；明白", "phonetic": "/ˌʌndərˈstænd/", "example": "I understand now, thanks.", "exampleZh": "我现在明白了，谢谢。", "tags": ["动词"] },
-        { "id": "u04w16", "en": "help", "zh": "帮助", "phonetic": "/help/", "example": "Can you help me, please?", "exampleZh": "能请你帮我一下吗？", "tags": ["动词"] },
-        { "id": "u04w17", "en": "open", "zh": "打开", "phonetic": "/ˈoʊpən/", "example": "Please open the window.", "exampleZh": "请打开窗户。", "tags": ["动词"] },
-        { "id": "u04w18", "en": "buy", "zh": "买", "phonetic": "/baɪ/", "example": "I need to buy a gift.", "exampleZh": "我需要买份礼物。", "tags": ["动词", "购物"] },
-        { "id": "u04w19", "en": "sleep", "zh": "睡觉", "phonetic": "/sliːp/", "example": "I sleep eight hours a night.", "exampleZh": "我每晚睡八个小时。", "tags": ["动词", "生活"] },
-        { "id": "u04w20", "en": "read", "zh": "读；阅读", "phonetic": "/riːd/", "example": "I read the news every morning.", "exampleZh": "我每天早上看新闻。", "tags": ["动词", "生活"] }
+        {
+          "id": "u04w01",
+          "en": "eat",
+          "zh": "吃",
+          "phonetic": "/iːt/",
+          "example": "I eat lunch at noon.",
+          "exampleZh": "我中午吃午饭。",
+          "tags": [
+            "动词",
+            "生活"
+          ]
+        },
+        {
+          "id": "u04w02",
+          "en": "drink",
+          "zh": "喝",
+          "phonetic": "/drɪŋk/",
+          "example": "Do you drink coffee?",
+          "exampleZh": "你喝咖啡吗？",
+          "tags": [
+            "动词",
+            "生活"
+          ]
+        },
+        {
+          "id": "u04w03",
+          "en": "go",
+          "zh": "去",
+          "phonetic": "/ɡoʊ/",
+          "example": "I go to work by subway.",
+          "exampleZh": "我坐地铁上班。",
+          "tags": [
+            "动词",
+            "通勤"
+          ]
+        },
+        {
+          "id": "u04w04",
+          "en": "work",
+          "zh": "工作",
+          "phonetic": "/wɜːrk/",
+          "example": "I work from home on Fridays.",
+          "exampleZh": "我周五在家办公。",
+          "tags": [
+            "动词",
+            "工作"
+          ]
+        },
+        {
+          "id": "u04w05",
+          "en": "live",
+          "zh": "住；居住",
+          "phonetic": "/lɪv/",
+          "example": "I live near the office.",
+          "exampleZh": "我住在办公室附近。",
+          "tags": [
+            "动词",
+            "生活"
+          ]
+        },
+        {
+          "id": "u04w06",
+          "en": "like",
+          "zh": "喜欢",
+          "phonetic": "/laɪk/",
+          "example": "I like this city.",
+          "exampleZh": "我喜欢这座城市。",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w07",
+          "en": "want",
+          "zh": "想要",
+          "phonetic": "/wɑːnt/",
+          "example": "I want a window seat.",
+          "exampleZh": "我想要靠窗的座位。",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w08",
+          "en": "need",
+          "zh": "需要",
+          "phonetic": "/niːd/",
+          "example": "I need your help.",
+          "exampleZh": "我需要你的帮助。",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w09",
+          "en": "have",
+          "zh": "有；吃",
+          "phonetic": "/hæv/",
+          "example": "I have two meetings.",
+          "exampleZh": "我有两个会。",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w10",
+          "en": "make",
+          "zh": "做；制作",
+          "phonetic": "/meɪk/",
+          "example": "She makes good coffee.",
+          "exampleZh": "她煮的咖啡很好喝。",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w11",
+          "en": "take",
+          "zh": "拿；乘坐",
+          "phonetic": "/teɪk/",
+          "example": "I take the bus to work.",
+          "exampleZh": "我坐公交车上班。",
+          "tags": [
+            "动词",
+            "通勤"
+          ]
+        },
+        {
+          "id": "u04w12",
+          "en": "see",
+          "zh": "看见",
+          "phonetic": "/siː/",
+          "example": "Did you see the email?",
+          "exampleZh": "你看到那封邮件了吗？",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w13",
+          "en": "listen",
+          "zh": "听",
+          "phonetic": "/ˈlɪsn/",
+          "example": "I listen to music on the subway.",
+          "exampleZh": "我在地铁上听音乐。",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w14",
+          "en": "speak",
+          "zh": "说；讲（语言）",
+          "phonetic": "/spiːk/",
+          "example": "Do you speak English?",
+          "exampleZh": "你说英语吗？",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w15",
+          "en": "understand",
+          "zh": "理解；明白",
+          "phonetic": "/ˌʌndərˈstænd/",
+          "example": "I understand now, thanks.",
+          "exampleZh": "我现在明白了，谢谢。",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w16",
+          "en": "help",
+          "zh": "帮助",
+          "phonetic": "/help/",
+          "example": "Can you help me, please?",
+          "exampleZh": "能请你帮我一下吗？",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w17",
+          "en": "open",
+          "zh": "打开",
+          "phonetic": "/ˈoʊpən/",
+          "example": "Please open the window.",
+          "exampleZh": "请打开窗户。",
+          "tags": [
+            "动词"
+          ]
+        },
+        {
+          "id": "u04w18",
+          "en": "buy",
+          "zh": "买",
+          "phonetic": "/baɪ/",
+          "example": "I need to buy a gift.",
+          "exampleZh": "我需要买份礼物。",
+          "tags": [
+            "动词",
+            "购物"
+          ]
+        },
+        {
+          "id": "u04w19",
+          "en": "sleep",
+          "zh": "睡觉",
+          "phonetic": "/sliːp/",
+          "example": "I sleep eight hours a night.",
+          "exampleZh": "我每晚睡八个小时。",
+          "tags": [
+            "动词",
+            "生活"
+          ]
+        },
+        {
+          "id": "u04w20",
+          "en": "read",
+          "zh": "读；阅读",
+          "phonetic": "/riːd/",
+          "example": "I read the news every morning.",
+          "exampleZh": "我每天早上看新闻。",
+          "tags": [
+            "动词",
+            "生活"
+          ]
+        }
       ],
       "sentences": [
-        { "id": "u04s01", "en": "What do you do?", "zh": "你是做什么工作的？", "tags": ["工作", "问答"] },
-        { "id": "u04s02", "en": "I work as an engineer.", "zh": "我做工程师的工作。", "tags": ["工作"] },
-        { "id": "u04s03", "en": "Where do you live?", "zh": "你住在哪里？", "tags": ["问答"] },
-        { "id": "u04s04", "en": "I live in Hangzhou now.", "zh": "我现在住在杭州。", "tags": ["生活"] },
-        { "id": "u04s05", "en": "Do you like your job?", "zh": "你喜欢你的工作吗？", "tags": ["问答"] },
-        { "id": "u04s06", "en": "Do you speak English?", "zh": "你说英语吗？", "tags": ["问答"] },
-        { "id": "u04s07", "en": "I don't understand. Can you repeat that?", "zh": "我没听懂，能重复一遍吗？", "tags": ["求助"] },
-        { "id": "u04s08", "en": "I want a table for two.", "zh": "我想要一张两人桌。", "tags": ["餐厅"] },
-        { "id": "u04s09", "en": "Can you help me with this?", "zh": "能帮我处理一下这个吗？", "tags": ["求助"] },
-        { "id": "u04s10", "en": "I need to buy some food.", "zh": "我需要买些食物。", "tags": ["购物"] }
+        {
+          "id": "u04s01",
+          "en": "What do you do?",
+          "zh": "你是做什么工作的？",
+          "tags": [
+            "工作",
+            "问答"
+          ]
+        },
+        {
+          "id": "u04s02",
+          "en": "I work as an engineer.",
+          "zh": "我做工程师的工作。",
+          "tags": [
+            "工作"
+          ]
+        },
+        {
+          "id": "u04s03",
+          "en": "Where do you live?",
+          "zh": "你住在哪里？",
+          "tags": [
+            "问答"
+          ]
+        },
+        {
+          "id": "u04s04",
+          "en": "I live in Hangzhou now.",
+          "zh": "我现在住在杭州。",
+          "tags": [
+            "生活"
+          ]
+        },
+        {
+          "id": "u04s05",
+          "en": "Do you like your job?",
+          "zh": "你喜欢你的工作吗？",
+          "tags": [
+            "问答"
+          ]
+        },
+        {
+          "id": "u04s06",
+          "en": "Do you speak English?",
+          "zh": "你说英语吗？",
+          "tags": [
+            "问答"
+          ]
+        },
+        {
+          "id": "u04s07",
+          "en": "I don't understand. Can you repeat that?",
+          "zh": "我没听懂，能重复一遍吗？",
+          "tags": [
+            "求助"
+          ]
+        },
+        {
+          "id": "u04s08",
+          "en": "I want a table for two.",
+          "zh": "我想要一张两人桌。",
+          "tags": [
+            "餐厅"
+          ]
+        },
+        {
+          "id": "u04s09",
+          "en": "Can you help me with this?",
+          "zh": "能帮我处理一下这个吗？",
+          "tags": [
+            "求助"
+          ]
+        },
+        {
+          "id": "u04s10",
+          "en": "I need to buy some food.",
+          "zh": "我需要买些食物。",
+          "tags": [
+            "购物"
+          ]
+        }
+      ],
+      "dialogues": [
+        {
+          "q": {
+            "en": "What do you do?",
+            "zh": "你是做什么工作的？"
+          },
+          "a": {
+            "en": "I work as an engineer.",
+            "zh": "我做工程师的工作。"
+          }
+        },
+        {
+          "q": {
+            "en": "Do you speak English?",
+            "zh": "你说英语吗？"
+          },
+          "a": {
+            "en": "A little. I'm learning.",
+            "zh": "会一点，正在学。"
+          }
+        },
+        {
+          "q": {
+            "en": "Where do you live?",
+            "zh": "你住在哪里？"
+          },
+          "a": {
+            "en": "I live in Hangzhou now.",
+            "zh": "我现在住在杭州。"
+          }
+        }
       ]
     }
   ]
