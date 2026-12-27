@@ -340,3 +340,55 @@ button { font-family: inherit; font-size: 16px; cursor: pointer; }
   padding: 4px 10px; font-size: 13px; font-weight: 600;
 }
 .btn-block { width: 100%; }
+
+/* ---- v4: 等级卡 / 徽章 / 成就墙 / 弹窗 ---- */
+.level-card {
+  display: flex; align-items: center; gap: 14px; background: linear-gradient(135deg, #2e8b6d, #1f6b52);
+  color: #fff; border-radius: var(--radius); padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+}
+.level-emoji { font-size: 40px; }
+.level-info { flex: 1; }
+.level-title { font-weight: 800; font-size: 18px; }
+.level-sub { font-size: 12px; color: rgba(255,255,255,0.85); margin: 3px 0 6px; }
+.level-info .progress-track { background: rgba(255,255,255,0.25); }
+.level-info .progress-fill { background: #ffd166; }
+
+.badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.badge-item {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 4px;
+  border-radius: 12px; background: var(--bg); text-align: center;
+}
+.badge-item .badge-emoji { font-size: 26px; }
+.badge-item .badge-name { font-size: 11px; color: var(--muted); line-height: 1.2; }
+.badge-item.unlocked { background: var(--accent-light); }
+.badge-item.unlocked .badge-name { color: #7a5b12; font-weight: 700; }
+.badge-item.locked { opacity: 0.55; filter: grayscale(0.8); }
+
+.wall-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.wall-chip {
+  background: var(--green-light); color: var(--green-dark); border-radius: 99px;
+  padding: 4px 10px; font-size: 13px; font-weight: 600; animation: pop 0.3s;
+}
+.wall-hint { font-size: 12px; margin-top: 4px; }
+
+.milestone-banner {
+  background: linear-gradient(135deg, #ffd166, #f5a623); color: #4a3200; font-weight: 800;
+  border-radius: 12px; padding: 10px 14px; margin: 10px 0; text-align: center; font-size: 15px;
+}
+
+.badge-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 120;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.badge-modal[hidden] { display: none; }
+.badge-modal-card {
+  background: var(--card); border-radius: 20px; padding: 26px 22px; max-width: 340px; width: 100%;
+  text-align: center; animation: pop 0.35s;
+}
+.bm-title { font-size: 19px; font-weight: 800; margin-bottom: 16px; }
+.bm-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; }
+.bm-item { display: flex; align-items: center; gap: 12px; text-align: left; background: var(--accent-light); border-radius: 12px; padding: 12px; }
+.bm-emoji { font-size: 32px; }
+.bm-item b { display: block; font-size: 15px; }
+.bm-item small { color: var(--muted); font-size: 12px; }
+.badge-modal-card .btn-primary { width: 100%; }

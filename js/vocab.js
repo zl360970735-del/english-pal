@@ -48,8 +48,29 @@ var Vocab = {
       if (w) mList.appendChild(_this._row(w, "mastered"));
     });
     if (Store.data.mastered.length === 0) mList.innerHTML = '<li class="vocab-empty">还没有毕业的词，加油～</li>';
+    this._renderWall();
     $("#btn-review-due").disabled = dueIds.length === 0;
     $("#btn-review-due").textContent = dueIds.length ? "开始复习（" + dueIds.length + " 词）" : "暂无待复习";
+  },
+  /* 成就墙：已掌握单词做成收集网格 */_renderWall: function _renderWall() {
+    var grid = $("#wall-grid");
+    if (!grid) return;
+    var mastered = Store.data.mastered;
+    $("#wall-count").textContent = "已掌握 " + mastered.length + " 词";
+    var total = Content.allWords().length;
+    if (mastered.length === 0) {
+      grid.innerHTML = '<p class="muted wall-hint">掌握一个词后，它会亮在这里。集齐所有词是你的专属成就。</p>';
+      $("#wall-hint").textContent = "";
+      return;
+    }
+    // 最多展示 120 个 chip，避免过长
+    var shown = mastered.slice(-120);
+    grid.innerHTML = shown.map(function (id) {
+      var w = Content.wordById(id);
+      return w ? '<span class="wall-chip" title="' + escAttr(w.zh) + '">' + esc(w.en) + "</span>" : "";
+    }).join("");
+    var pct = Math.round(mastered.length / total * 100);
+    $("#wall-hint").textContent = "已点亮 " + mastered.length + " / " + total + "（" + pct + "%）· 继续加油！";
   },
   _row: function _row(w, kind) {
     var _this2 = this;

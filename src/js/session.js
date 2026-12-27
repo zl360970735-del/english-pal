@@ -589,6 +589,7 @@ const Session = {
       this.combo++;
       this._chapterFirst++;
       Store.markAnswer(true); // 计入自适应难度窗口
+      if (this.combo > Store.data.maxCombo) Store.data.maxCombo = this.combo;
     }
     Speech.beep("ok", this.combo);
     if (this.nodeId === null && word) Store.srsReview(word.id, true);
@@ -674,8 +675,18 @@ const Session = {
     if (this.nodeId) {
       Store.data.nodes[this.nodeId] = { done: true, at: Date.now() };
       Store.data.sessions++;
-      Store.persist();
     }
+    // 记录本局指标
+    const total0 = this.questions.length;
+    if (total0 >= 8 && this.firstTryCorrect === total0) Store.data.bestPerfect = true;
+    if (this.nodeId === null) Store.data.reviewCount++; // 复习课
+    const hour = new Date().getHours();
+    if (hour >= 22 || hour < 5) Store.data.studiedLateNight = true;
+    if (hour >= 5 && hour < 7) Store.data.studiedEarlyMorning = true;
+    // 徽章检查
+    const newBadges = Store.checkBadges();
+    Store.persist();
+
     $("#q-card").innerHTML = "";
     $("#q-fb").innerHTML = "";
     $("#session-count").textContent = "";
@@ -687,6 +698,12 @@ const Session = {
     const pct = total ? Math.round((this.firstTryCorrect / total) * 100) : 0;
     const ringColor = pct >= 90 ? "#2e8b6d" : pct >= 60 ? "#f5a623" : "#3b82c4";
     const circ = 2 * Math.PI * 52;
+
+    // 里程碑横幅（10/50/100/200/500 关）
+    const MILESTONES = [10, 50, 100, 200, 500];
+    const milestone = MILESTONES.indexOf(Store.data.sessions) >= 0
+      ? '<div class="milestone-banner">🏆 里程碑达成：已完成 ' + Store.data.sessions + " 个关卡！</div>"
+      : "";
 
     // 错词卡片
     let wrongHtml;
@@ -721,6 +738,7 @@ const Session = {
         '<div class="sum-ring-label">一次答对率</div>' +
       "</div>" +
       "<h2>" + (this.nodeId ? "关卡完成！" : "复习完成！") + "</h2>" +
+      milestone +
       '<p class="sum-xp-break">获得 <b>' + this.xpEarned + " XP</b> · 一次答对 " + this.firstTryCorrect + "/" + total +
         (this.combo >= 3 ? " · 最高连击 🔥" : "") + "</p>" +
       wrongHtml + chestHtml +
@@ -729,6 +747,11 @@ const Session = {
         (this.wrongWords.length ? '<button class="btn-ghost" id="sum-review">🔥 趁热打铁：复习错词</button>' : "") +
         '<button class="btn-ghost" id="sum-back">返回地图</button>' +
       "</div>";
+
+    // 新徽章解锁弹窗
+    if (newBadges.length) {
+      setTimeout(() => showBadgeModal(newBadges), 900);
+    }
 
     // 宝箱打开
     const chest = $("#sum-chest");

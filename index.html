@@ -61,6 +61,11 @@
         <button class="btn-primary" id="btn-review-due">开始复习</button>
       </div>
       <section class="panel">
+        <div class="panel-title">🏆 我的成就墙 <span class="muted" id="wall-count">已掌握 0 词</span></div>
+        <div class="wall-grid" id="wall-grid"></div>
+        <p class="muted wall-hint" id="wall-hint"></p>
+      </section>
+      <section class="panel">
         <div class="panel-title">⏰ 待复习（<span id="vocab-due-count">0</span>）</div>
         <ul class="vocab-list" id="vocab-due-list"></ul>
       </section>
@@ -78,6 +83,14 @@
   <!-- ===== 视图：统计 ===== -->
   <main id="view-stats" class="view">
     <div class="view-scroll">
+      <section class="level-card" id="level-card">
+        <div class="level-emoji" id="lv-emoji">🌱</div>
+        <div class="level-info">
+          <div class="level-title" id="lv-title">英语新手</div>
+          <div class="level-sub muted" id="lv-sub">Lv.1 · 0 XP</div>
+          <div class="progress-track slim"><div class="progress-fill" id="lv-progress"></div></div>
+        </div>
+      </section>
       <section class="panel">
         <div class="panel-title">📊 学习统计 <span class="muted">仅供回顾，没有目标线</span></div>
         <div class="stats-grid">
@@ -88,6 +101,10 @@
           <div class="stat-box"><div class="num" id="st-sessions">0</div><div class="lbl">完成关卡</div></div>
           <div class="stat-box"><div class="num" id="st-learning">0</div><div class="lbl">复习中</div></div>
         </div>
+      </section>
+      <section class="panel">
+        <div class="panel-title">🏅 成就徽章 <span class="muted" id="badge-count">0/11</span></div>
+        <div class="badge-grid" id="badge-grid"></div>
       </section>
       <section class="panel">
         <div class="panel-title">🗓️ 近 7 天投入（分钟）</div>
@@ -166,6 +183,15 @@
     <button class="tab" data-view="stats"><span class="tab-icon">📊</span><span>统计</span></button>
     <button class="tab" data-view="settings"><span class="tab-icon">⚙️</span><span>设置</span></button>
   </nav>
+</div>
+
+<!-- 徽章解锁弹窗 -->
+<div id="badge-modal" class="badge-modal" hidden>
+  <div class="badge-modal-card">
+    <div class="bm-title">🎉 解锁新徽章！</div>
+    <div class="bm-list" id="bm-list"></div>
+    <button class="btn-primary" id="bm-close">太棒了！</button>
+  </div>
 </div>
 
 <!-- 彩带粒子层 -->

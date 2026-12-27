@@ -719,6 +719,7 @@ var Session = {
       this.combo++;
       this._chapterFirst++;
       Store.markAnswer(true); // 计入自适应难度窗口
+      if (this.combo > Store.data.maxCombo) Store.data.maxCombo = this.combo;
     }
     Speech.beep("ok", this.combo);
     if (this.nodeId === null && word) Store.srsReview(word.id, true);
@@ -801,8 +802,17 @@ var Session = {
         at: Date.now()
       };
       Store.data.sessions++;
-      Store.persist();
     }
+    // 记录本局指标
+    var total0 = this.questions.length;
+    if (total0 >= 8 && this.firstTryCorrect === total0) Store.data.bestPerfect = true;
+    if (this.nodeId === null) Store.data.reviewCount++; // 复习课
+    var hour = new Date().getHours();
+    if (hour >= 22 || hour < 5) Store.data.studiedLateNight = true;
+    if (hour >= 5 && hour < 7) Store.data.studiedEarlyMorning = true;
+    // 徽章检查
+    var newBadges = Store.checkBadges();
+    Store.persist();
     $("#q-card").innerHTML = "";
     $("#q-fb").innerHTML = "";
     $("#session-count").textContent = "";
@@ -813,6 +823,10 @@ var Session = {
     var pct = total ? Math.round(this.firstTryCorrect / total * 100) : 0;
     var ringColor = pct >= 90 ? "#2e8b6d" : pct >= 60 ? "#f5a623" : "#3b82c4";
     var circ = 2 * Math.PI * 52;
+
+    // 里程碑横幅（10/50/100/200/500 关）
+    var MILESTONES = [10, 50, 100, 200, 500];
+    var milestone = MILESTONES.indexOf(Store.data.sessions) >= 0 ? '<div class="milestone-banner">🏆 里程碑达成：已完成 ' + Store.data.sessions + " 个关卡！</div>" : "";
 
     // 错词卡片
     var wrongHtml;
@@ -831,7 +845,14 @@ var Session = {
     }
     var nextUnitId = this.node && this.node.unitId || this.unit && this.unit.id;
     var nextInfo = this.nodeId ? nextNodeAfter(nextUnitId, this.nodeId) : null;
-    sum.innerHTML = '<div class="sum-ring-wrap">' + '<svg class="sum-ring" viewBox="0 0 120 120">' + '<circle cx="60" cy="60" r="52" fill="none" stroke="#e4eae7" stroke-width="10"/>' + '<circle cx="60" cy="60" r="52" fill="none" stroke="' + ringColor + '" stroke-width="10" stroke-linecap="round"' + ' stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ * (1 - pct / 100) + '" transform="rotate(-90 60 60)"/>' + '<text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="' + ringColor + '">' + pct + "%</text>" + "</svg>" + '<div class="sum-ring-label">一次答对率</div>' + "</div>" + "<h2>" + (this.nodeId ? "关卡完成！" : "复习完成！") + "</h2>" + '<p class="sum-xp-break">获得 <b>' + this.xpEarned + " XP</b> · 一次答对 " + this.firstTryCorrect + "/" + total + (this.combo >= 3 ? " · 最高连击 🔥" : "") + "</p>" + wrongHtml + chestHtml + '<div class="sum-actions">' + (nextInfo ? '<button class="btn-primary" id="sum-next">进入下一关 →</button>' : "") + (this.wrongWords.length ? '<button class="btn-ghost" id="sum-review">🔥 趁热打铁：复习错词</button>' : "") + '<button class="btn-ghost" id="sum-back">返回地图</button>' + "</div>";
+    sum.innerHTML = '<div class="sum-ring-wrap">' + '<svg class="sum-ring" viewBox="0 0 120 120">' + '<circle cx="60" cy="60" r="52" fill="none" stroke="#e4eae7" stroke-width="10"/>' + '<circle cx="60" cy="60" r="52" fill="none" stroke="' + ringColor + '" stroke-width="10" stroke-linecap="round"' + ' stroke-dasharray="' + circ + '" stroke-dashoffset="' + circ * (1 - pct / 100) + '" transform="rotate(-90 60 60)"/>' + '<text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="' + ringColor + '">' + pct + "%</text>" + "</svg>" + '<div class="sum-ring-label">一次答对率</div>' + "</div>" + "<h2>" + (this.nodeId ? "关卡完成！" : "复习完成！") + "</h2>" + milestone + '<p class="sum-xp-break">获得 <b>' + this.xpEarned + " XP</b> · 一次答对 " + this.firstTryCorrect + "/" + total + (this.combo >= 3 ? " · 最高连击 🔥" : "") + "</p>" + wrongHtml + chestHtml + '<div class="sum-actions">' + (nextInfo ? '<button class="btn-primary" id="sum-next">进入下一关 →</button>' : "") + (this.wrongWords.length ? '<button class="btn-ghost" id="sum-review">🔥 趁热打铁：复习错词</button>' : "") + '<button class="btn-ghost" id="sum-back">返回地图</button>' + "</div>";
+
+    // 新徽章解锁弹窗
+    if (newBadges.length) {
+      setTimeout(function () {
+        return showBadgeModal(newBadges);
+      }, 900);
+    }
 
     // 宝箱打开
     var chest = $("#sum-chest");

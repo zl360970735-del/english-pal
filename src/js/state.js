@@ -16,6 +16,12 @@ const Store = {
       mastered: [],               // 已掌握的 wordId
       sessions: 0,                // 完成的关卡次数
       recent: { c: 0, t: 0 },     // 滚动正确率窗口（自适应难度用）
+      badges: {},                 // { badgeId: 解锁时间戳 }
+      maxCombo: 0,                // 历史最高连击
+      bestPerfect: false,         // 是否达成过全对关卡
+      reviewCount: 0,             // 完成的复习课次数
+      studiedLateNight: false,    // 是否在深夜学过
+      studiedEarlyMorning: false, // 是否在清晨学过
       settings: { rate: 1.0, sound: true, free: false },
     };
   },
@@ -147,7 +153,84 @@ const Store = {
     localStorage.removeItem(this.KEY);
     this.data = this.defaults();
   },
+
+  /* ---- 徽章系统（收集向，无压力） ---- */
+  _badgeSnapshot() {
+    const d = this.data;
+    // 是否有单元单词全部掌握
+    let completedUnit = false;
+    try {
+      Content.units.forEach((u) => {
+        const all = u.words.every((w) => d.mastered.indexOf(w.id) >= 0);
+        if (all && u.words.length > 0) completedUnit = true;
+      });
+    } catch (e) {}
+    return {
+      sessions: d.sessions,
+      masteredCount: d.mastered.length,
+      daysCount: Object.keys(d.days).length,
+      seconds: d.seconds,
+      maxCombo: d.maxCombo,
+      bestPerfect: d.bestPerfect,
+      reviewCount: d.reviewCount,
+      studiedLateNight: d.studiedLateNight,
+      studiedEarlyMorning: d.studiedEarlyMorning,
+      completedUnit: completedUnit,
+    };
+  },
+
+  /** 检查并解锁新徽章，返回新解锁的徽章数组 */
+  checkBadges() {
+    const snap = this._badgeSnapshot();
+    const newly = [];
+    BADGES.forEach((b) => {
+      if (!this.data.badges[b.id]) {
+        let ok = false;
+        try { ok = b.check(snap); } catch (e) {}
+        if (ok) { this.data.badges[b.id] = Date.now(); newly.push(b); }
+      }
+    });
+    if (newly.length) this.persist();
+    return newly;
+  },
 };
+
+/* 徽章定义：check(snap) 返回是否达成 */
+const BADGES = [
+  { id: "first",     name: "迈出第一步", emoji: "👣", desc: "完成第一个关卡",       check: (s) => s.sessions >= 1 },
+  { id: "perfect",   name: "完美主义",   emoji: "💯", desc: "某一关全部一次答对",   check: (s) => s.bestPerfect },
+  { id: "combo10",   name: "连击高手",   emoji: "⚡", desc: "达成 10 连击",         check: (s) => s.maxCombo >= 10 },
+  { id: "days7",     name: "细水长流",   emoji: "📅", desc: "累计学习 7 天",        check: (s) => s.daysCount >= 7 },
+  { id: "master50",  name: "词汇收集者", emoji: "📚", desc: "掌握 50 个单词",       check: (s) => s.masteredCount >= 50 },
+  { id: "night",     name: "夜猫子",     emoji: "🌙", desc: "在深夜学习",           check: (s) => s.studiedLateNight },
+  { id: "early",     name: "早起鸟",     emoji: "🌅", desc: "在清晨学习",           check: (s) => s.studiedEarlyMorning },
+  { id: "sessions100", name: "百关斩将", emoji: "🏯", desc: "完成 100 个关卡",      check: (s) => s.sessions >= 100 },
+  { id: "review50",  name: "复习达人",   emoji: "🔁", desc: "完成 50 次复习",       check: (s) => s.reviewCount >= 50 },
+  { id: "hour1",     name: "专注一小时", emoji: "⏰", desc: "累计学习 1 小时",      check: (s) => s.seconds >= 3600 },
+  { id: "unitclear", name: "单元通关",   emoji: "🎖️", desc: "学完一个单元的全部单词", check: (s) => s.completedUnit },
+];
+
+/* 等级称号（XP 驱动，仅展示不设目标） */
+const LEVELS = [
+  { xp: 0,    title: "英语新手",   emoji: "🌱" },
+  { xp: 100,  title: "初级学习者", emoji: "📗" },
+  { xp: 300,  title: "进阶学习者", emoji: "📘" },
+  { xp: 600,  title: "口语新秀",   emoji: "🗣️" },
+  { xp: 1000, title: "词汇达人",   emoji: "📚" },
+  { xp: 1500, title: "英语好手",   emoji: "⭐" },
+  { xp: 2500, title: "英语精英",   emoji: "💎" },
+  { xp: 4000, title: "英语大师",   emoji: "👑" },
+];
+
+function levelInfo(xp) {
+  let cur = LEVELS[0], idx = 0;
+  for (let i = 0; i < LEVELS.length; i++) {
+    if (xp >= LEVELS[i].xp) { cur = LEVELS[i]; idx = i; }
+  }
+  const next = LEVELS[idx + 1] || null;
+  const pct = next ? Math.round(((xp - cur.xp) / (next.xp - cur.xp)) * 100) : 100;
+  return { index: idx + 1, title: cur.title, emoji: cur.emoji, next, pct };
+}
 
 function pad2(n) { return (n < 10 ? "0" : "") + n; }
 function todayKey(d) {

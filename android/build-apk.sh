@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============ EnglishPal APK 构建脚本（无需 Gradle） ============
-# 产物: EnglishPal-v4.1.apk（项目根目录），内置全部网页资源，离线可用
+# 产物: EnglishPal-v4.2.apk（项目根目录），内置全部网页资源，离线可用
 set -e
 cd "$(dirname "$0")/.."   # 回到项目根目录
 PROJ="$(pwd)"
@@ -53,7 +53,7 @@ if [ ! -f "$KS" ]; then
     -dname "CN=EnglishPal Debug, OU=Dev, O=EnglishPal, C=CN" 2>/dev/null
 fi
 "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
-  --ks-key-alias androiddebugkey --out "$PROJ/EnglishPal-v4.1.apk" app.aligned.apk
-"$BT/apksigner" verify "$PROJ/EnglishPal-v4.1.apk" && echo ""
-echo "✅ APK 构建完成: $PROJ/EnglishPal-v4.1.apk"
-ls -lh "$PROJ/EnglishPal-v4.1.apk" | awk '{print "   大小:", $5}'
+  --ks-key-alias androiddebugkey --out "$PROJ/EnglishPal-v4.2.apk" app.aligned.apk
+"$BT/apksigner" verify "$PROJ/EnglishPal-v4.2.apk" && echo ""
+echo "✅ APK 构建完成: $PROJ/EnglishPal-v4.2.apk"
+ls -lh "$PROJ/EnglishPal-v4.2.apk" | awk '{print "   大小:", $5}'

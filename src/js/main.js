@@ -80,6 +80,19 @@ function toast(msg) {
   _toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
+/* ---------- 徽章解锁弹窗 ---------- */
+function showBadgeModal(badges) {
+  const modal = $("#badge-modal");
+  if (!modal) return;
+  $("#bm-list").innerHTML = badges.map((b) =>
+    '<div class="bm-item"><span class="bm-emoji">' + b.emoji + "</span>" +
+    "<div><b>" + esc(b.name) + "</b><small>" + esc(b.desc) + "</small></div></div>"
+  ).join("");
+  modal.hidden = false;
+  Speech.beep("done");
+  if (typeof confettiBurst === "function") confettiBurst(40);
+}
+
 /* ---------- 彩带粒子（章节/结算庆祝） ---------- */
 function confettiBurst(count) {
   try {
@@ -174,6 +187,7 @@ function init() {
     if (Session.active && !confirm("退出本次学习？已获得的 XP 会保留。")) return;
     Session.close();
   };
+  $("#bm-close").onclick = () => { $("#badge-modal").hidden = true; };
 
   Content.load().then(() => {
     switchView("path");
