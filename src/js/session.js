@@ -35,8 +35,19 @@ const Session = {
   startReview(wordIds) {
     const words = wordIds.map((id) => Content.wordById(id)).filter(Boolean);
     this.unit = null; this.node = null; this.nodeId = null;
-    this.questions = words.map((w) => this._wordQuestion(w, Content.unitOfWord(w.id)));
+    // 智能复习：混合题型（含拼写/听写，强化输出）
+    this.questions = shuffle(words).map((w) => this._reviewQuestion(w));
     this._begin();
+  },
+
+  /** 复习专用题型：比新学关卡更侧重「输出」（拼写/听写） */
+  _reviewQuestion(w) {
+    const unit = Content.unitOfWord(w.id);
+    const types = ["zh2en", "listen", "type"];
+    if (w.emoji) types.push("pic");
+    if (Math.random() < 0.4) types.push("dictation");
+    const type = types[Math.floor(Math.random() * types.length)];
+    return { type, word: w, unit };
   },
 
   _begin() {
@@ -132,10 +143,35 @@ const Session = {
     return { type: "type", word: w, unit };
   },
 
+  /* 自适应难度干扰项：
+   * 正确率高 → 同场景标签的相近词（更难分辨）
+   * 正确率中等 → 本单元词
+   * 正确率低/新手 → 跨单元随机词（更容易排除） */
   _distractorWords(unit, excludeId, n) {
-    const excludeWord = unit.words.find((x) => x.id === excludeId);
-    const pool = unit.words.filter((w) => w.id !== excludeId && (!excludeWord || w.en !== excludeWord.en));
-    return shuffle(pool).slice(0, n).map((w) => w.en);
+    const target = unit.words.find((x) => x.id === excludeId);
+    const acc = Store.recentAccuracy();
+    let pool;
+    if (acc !== null && acc >= 0.85) {
+      // 困难：同标签词优先
+      pool = Content.allWords().filter((w) => w.id !== excludeId && target && target.tags && w.tags &&
+        w.tags.some((t) => target.tags.indexOf(t) >= 0));
+      if (pool.length < n) {
+        const extra = Content.allWords().filter((w) => w.id !== excludeId && (!target || w.en !== target.en) && pool.indexOf(w) < 0);
+        pool = pool.concat(extra);
+      }
+    } else if (acc !== null && acc < 0.6) {
+      // 简单：跨单元随机，干扰弱
+      pool = Content.allWords().filter((w) => w.id !== excludeId && (!target || w.en !== target.en));
+    } else {
+      // 中等：本单元
+      pool = unit.words.filter((w) => w.id !== excludeId && (!target || w.en !== target.en));
+    }
+    const seen = {};
+    const out = [];
+    shuffle(pool).forEach((w) => {
+      if (!seen[w.en] && out.length < n) { seen[w.en] = 1; out.push(w.en); }
+    });
+    return out;
   },
 
   /* ---------- 渲染 ---------- */
@@ -552,6 +588,7 @@ const Session = {
       this.firstTryCorrect++;
       this.combo++;
       this._chapterFirst++;
+      Store.markAnswer(true); // 计入自适应难度窗口
     }
     Speech.beep("ok", this.combo);
     if (this.nodeId === null && word) Store.srsReview(word.id, true);
@@ -564,6 +601,7 @@ const Session = {
   _fail(word, customMsg, sent) {
     Speech.beep("no");
     this.combo = 0; // 连击柔和重置（无惩罚）
+    Store.markAnswer(false); // 计入自适应难度窗口
     if (word && !this.wrongWords.some((w) => w.id === word.id)) {
       this.wrongWords.push(word);
       if (this.nodeId !== null) Store.srsWrong(word.id);

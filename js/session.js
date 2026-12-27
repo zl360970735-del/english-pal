@@ -47,10 +47,23 @@ var Session = {
     this.unit = null;
     this.node = null;
     this.nodeId = null;
-    this.questions = words.map(function (w) {
-      return _this._wordQuestion(w, Content.unitOfWord(w.id));
+    // 智能复习：混合题型（含拼写/听写，强化输出）
+    this.questions = shuffle(words).map(function (w) {
+      return _this._reviewQuestion(w);
     });
     this._begin();
+  },
+  /** 复习专用题型：比新学关卡更侧重「输出」（拼写/听写） */_reviewQuestion: function _reviewQuestion(w) {
+    var unit = Content.unitOfWord(w.id);
+    var types = ["zh2en", "listen", "type"];
+    if (w.emoji) types.push("pic");
+    if (Math.random() < 0.4) types.push("dictation");
+    var type = types[Math.floor(Math.random() * types.length)];
+    return {
+      type: type,
+      word: w,
+      unit: unit
+    };
   },
   _begin: function _begin() {
     this.index = 0;
@@ -219,16 +232,49 @@ var Session = {
       unit: unit
     };
   },
+  /* 自适应难度干扰项：
+   * 正确率高 → 同场景标签的相近词（更难分辨）
+   * 正确率中等 → 本单元词
+   * 正确率低/新手 → 跨单元随机词（更容易排除） */
   _distractorWords: function _distractorWords(unit, excludeId, n) {
-    var excludeWord = unit.words.find(function (x) {
+    var target = unit.words.find(function (x) {
       return x.id === excludeId;
     });
-    var pool = unit.words.filter(function (w) {
-      return w.id !== excludeId && (!excludeWord || w.en !== excludeWord.en);
+    var acc = Store.recentAccuracy();
+    var pool;
+    if (acc !== null && acc >= 0.85) {
+      // 困难：同标签词优先
+      pool = Content.allWords().filter(function (w) {
+        return w.id !== excludeId && target && target.tags && w.tags && w.tags.some(function (t) {
+          return target.tags.indexOf(t) >= 0;
+        });
+      });
+      if (pool.length < n) {
+        var extra = Content.allWords().filter(function (w) {
+          return w.id !== excludeId && (!target || w.en !== target.en) && pool.indexOf(w) < 0;
+        });
+        pool = pool.concat(extra);
+      }
+    } else if (acc !== null && acc < 0.6) {
+      // 简单：跨单元随机，干扰弱
+      pool = Content.allWords().filter(function (w) {
+        return w.id !== excludeId && (!target || w.en !== target.en);
+      });
+    } else {
+      // 中等：本单元
+      pool = unit.words.filter(function (w) {
+        return w.id !== excludeId && (!target || w.en !== target.en);
+      });
+    }
+    var seen = {};
+    var out = [];
+    shuffle(pool).forEach(function (w) {
+      if (!seen[w.en] && out.length < n) {
+        seen[w.en] = 1;
+        out.push(w.en);
+      }
     });
-    return shuffle(pool).slice(0, n).map(function (w) {
-      return w.en;
-    });
+    return out;
   },
   /* ---------- 渲染 ---------- */renderQuestion: function renderQuestion() {
     var q = this.questions[this.index];
@@ -672,6 +718,7 @@ var Session = {
       this.firstTryCorrect++;
       this.combo++;
       this._chapterFirst++;
+      Store.markAnswer(true); // 计入自适应难度窗口
     }
     Speech.beep("ok", this.combo);
     if (this.nodeId === null && word) Store.srsReview(word.id, true);
@@ -684,6 +731,7 @@ var Session = {
   _fail: function _fail(word, customMsg, sent) {
     Speech.beep("no");
     this.combo = 0; // 连击柔和重置（无惩罚）
+    Store.markAnswer(false); // 计入自适应难度窗口
     if (word && !this.wrongWords.some(function (w) {
       return w.id === word.id;
     })) {

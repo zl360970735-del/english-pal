@@ -131,7 +131,8 @@ var Path = {
     });
 
     // 复习软提示（不强制）
-    var due = Store.dueWords().length;
+    var dueIds = Store.dueWords();
+    var due = dueIds.length;
     var banner = $("#review-banner");
     if (due >= 8) {
       banner.hidden = false;
@@ -141,6 +142,38 @@ var Path = {
       };
     } else {
       banner.hidden = true;
+    }
+
+    // 智能复习课：有到期词即可一键组课（混合题型）
+    var smartCard = $("#smart-review-card");
+    if (due > 0) {
+      smartCard.hidden = false;
+      $("#smart-review-desc").textContent = due + " 个到期词 · 拼写+听力+选择混合";
+      $("#btn-smart-review").onclick = function () {
+        return Session.startReview(dueIds);
+      };
+    } else {
+      smartCard.hidden = true;
+    }
+
+    // 薄弱词专项：累计答错 ≥2 次的词
+    var weakIds = Store.weakWords(6);
+    var weakCard = $("#weak-card");
+    var weakReal = weakIds.filter(function (id) {
+      return (Store.data.wrongCount[id] || 0) >= 2;
+    });
+    if (weakReal.length >= 2) {
+      weakCard.hidden = false;
+      $("#weak-desc").textContent = "这些词你错过 " + weakReal.length + " 次以上";
+      $("#weak-words").innerHTML = weakReal.map(function (id) {
+        var w = Content.wordById(id);
+        return w ? '<span class="weak-chip">' + esc(w.en) + "</span>" : "";
+      }).join("");
+      $("#btn-weak-review").onclick = function () {
+        return Session.startReview(weakReal);
+      };
+    } else {
+      weakCard.hidden = true;
     }
     $("#free-toggle").checked = Store.data.settings.free;
     Topbar.render();

@@ -27,12 +27,53 @@ var Store = {
       // 已掌握的 wordId
       sessions: 0,
       // 完成的关卡次数
+      recent: {
+        c: 0,
+        t: 0
+      },
+      // 滚动正确率窗口（自适应难度用）
       settings: {
         rate: 1.0,
         sound: true,
         free: false
       }
     };
+  },
+  /* ---- 自适应难度：滚动正确率 ---- */markAnswer: function markAnswer(correct) {
+    if (!this.data.recent) this.data.recent = {
+      c: 0,
+      t: 0
+    };
+    this.data.recent.t++;
+    if (correct) this.data.recent.c++;
+    // 滚动窗口：超过 30 题折半，保持灵敏度
+    if (this.data.recent.t > 30) {
+      this.data.recent = {
+        c: Math.floor(this.data.recent.c / 2),
+        t: 15
+      };
+    }
+    this.persist();
+  },
+  /** 返回 0~1；样本不足 5 题返回 null（视为中等难度起步） */recentAccuracy: function recentAccuracy() {
+    var r = this.data.recent;
+    if (!r || r.t < 5) return null;
+    return r.c / r.t;
+  },
+  /** 薄弱词 Top N（按累计答错次数，排除已掌握） */weakWords: function weakWords(n) {
+    var _this = this;
+    var count = n || 5;
+    return Object.entries(this.data.wrongCount).filter(function (_ref) {
+      var _ref2 = _slicedToArray(_ref, 1),
+        id = _ref2[0];
+      return !_this.data.mastered.includes(id);
+    }).sort(function (a, b) {
+      return b[1] - a[1];
+    }).slice(0, count).map(function (_ref3) {
+      var _ref4 = _slicedToArray(_ref3, 1),
+        id = _ref4[0];
+      return id;
+    });
   },
   load: function load() {
     try {
@@ -119,13 +160,13 @@ var Store = {
   },
   dueWords: function dueWords() {
     var now = Date.now();
-    return Object.entries(this.data.srs).filter(function (_ref) {
-      var _ref2 = _slicedToArray(_ref, 2),
-        s = _ref2[1];
+    return Object.entries(this.data.srs).filter(function (_ref5) {
+      var _ref6 = _slicedToArray(_ref5, 2),
+        s = _ref6[1];
       return s.due <= now;
-    }).map(function (_ref3) {
-      var _ref4 = _slicedToArray(_ref3, 1),
-        id = _ref4[0];
+    }).map(function (_ref7) {
+      var _ref8 = _slicedToArray(_ref7, 1),
+        id = _ref8[0];
       return id;
     });
   },

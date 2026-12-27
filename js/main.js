@@ -50,6 +50,15 @@ var Content = {
       })) return u;
     }
     return this.units[0];
+  },
+  /** 全部词条（自适应干扰项用），带缓存 */allWords: function allWords() {
+    if (!this._allWords) {
+      this._allWords = [];
+      for (var i = 0; i < this.units.length; i++) {
+        this._allWords = this._allWords.concat(this.units[i].words);
+      }
+    }
+    return this._allWords;
   }
 };
 

@@ -15,8 +15,38 @@ const Store = {
       wrongCount: {},             // { wordId: 累计答错次数 }
       mastered: [],               // 已掌握的 wordId
       sessions: 0,                // 完成的关卡次数
+      recent: { c: 0, t: 0 },     // 滚动正确率窗口（自适应难度用）
       settings: { rate: 1.0, sound: true, free: false },
     };
+  },
+
+  /* ---- 自适应难度：滚动正确率 ---- */
+  markAnswer(correct) {
+    if (!this.data.recent) this.data.recent = { c: 0, t: 0 };
+    this.data.recent.t++;
+    if (correct) this.data.recent.c++;
+    // 滚动窗口：超过 30 题折半，保持灵敏度
+    if (this.data.recent.t > 30) {
+      this.data.recent = { c: Math.floor(this.data.recent.c / 2), t: 15 };
+    }
+    this.persist();
+  },
+
+  /** 返回 0~1；样本不足 5 题返回 null（视为中等难度起步） */
+  recentAccuracy() {
+    const r = this.data.recent;
+    if (!r || r.t < 5) return null;
+    return r.c / r.t;
+  },
+
+  /** 薄弱词 Top N（按累计答错次数，排除已掌握） */
+  weakWords(n) {
+    const count = n || 5;
+    return Object.entries(this.data.wrongCount)
+      .filter(([id]) => !this.data.mastered.includes(id))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, count)
+      .map(([id]) => id);
   },
 
   load() {
