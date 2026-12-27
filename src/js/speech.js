@@ -5,14 +5,25 @@ const Speech = {
   synth: window.speechSynthesis || null,
   _voice: null,
 
-  /** 朗读英文，语速取设置（0.8 / 1.0 / 1.2） */
+  /** APK 原生 TTS 桥接是否可用 */
+  _native() {
+    return !!(window.AndroidTTS && typeof window.AndroidTTS.speak === "function");
+  },
+
+  /** 朗读英文，语速取设置（0.8 / 1.0 / 1.2）。APK 走原生桥接，网页走 speechSynthesis */
   speak(text, rateOverride) {
+    const rate = rateOverride || Store.data.settings.rate || 1.0;
+    // 1) APK：原生 TextToSpeech 桥接（WebView 不支持浏览器 speechSynthesis）
+    if (this._native()) {
+      try { window.AndroidTTS.speak(text, rate); return; } catch (e) { /* fallthrough */ }
+    }
+    // 2) 网页：浏览器 speechSynthesis
     if (!this.synth) return;
     try {
       this.synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-US";
-      u.rate = rateOverride || Store.data.settings.rate || 1.0;
+      u.rate = rate;
       if (!this._voice) {
         const pick = () => {
           this._voice = this.synth.getVoices().find((v) => v.lang.startsWith("en")) || null;
@@ -25,7 +36,15 @@ const Speech = {
     } catch (e) { /* 静默降级 */ }
   },
 
-  stop() { if (this.synth) this.synth.cancel(); },
+  stop() {
+    if (this._native()) { try { window.AndroidTTS.stop(); } catch (e) {} }
+    if (this.synth) this.synth.cancel();
+  },
+
+  /** TTS 是否可用（原生桥接或浏览器合成） */
+  canSpeak() {
+    return this._native() || !!this.synth;
+  },
 
   /** 浏览器是否支持语音识别（跟读评分） */
   canRecognize() {
