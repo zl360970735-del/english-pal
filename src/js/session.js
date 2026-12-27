@@ -69,6 +69,30 @@ const Session = {
       sents.slice(4, 6).forEach((s) => qs.push({ type: "blank", sent: s, unit }));
       sents.slice(6, 8).forEach((s) => qs.push({ type: "zh2en-s", sent: s, unit }));
       this._addDialogues(qs, unit, 2);
+    } else if (kind === "dialogue") {
+      // 每段对话：1 道选回应 + 1 道把回应连词成句；不足 8 题用填缺词补
+      const dlgs = shuffle(unit.dialogues || []);
+      dlgs.forEach((d) => {
+        qs.push({ type: "dialogue", dlg: d, unit });
+        qs.push({ type: "order", sent: { id: "dlg-a-" + d.q.en, en: d.a.en, zh: d.a.zh }, unit });
+      });
+      const spare = shuffle(unit.sentences);
+      let si = 0;
+      while (qs.length < 8 && si < spare.length) {
+        qs.push({ type: "blank", sent: spare[si], unit });
+        si++;
+      }
+    } else if (kind === "reading") {
+      // 每篇短文的理解题；不足用词题补
+      (unit.readings || []).forEach((r) => {
+        (r.questions || []).forEach((qq) => qs.push({ type: "readq", passage: r, question: qq, unit }));
+      });
+      const spare = shuffle(unit.words);
+      let wi = 0;
+      while (qs.length < 8 && wi < spare.length) {
+        qs.push(this._wordQuestion(spare[wi], unit));
+        wi++;
+      }
     } else { // mixed：4 词 + 2 填缺 + 1 连词 + 1 对话 + 1 输入 + 1 跟读
       for (let i = 0; i < 4 && i < words.length; i++) qs.push(this._wordQuestion(words[i], unit));
       sents.slice(0, 2).forEach((s) => qs.push({ type: "blank", sent: s, unit }));
@@ -136,6 +160,7 @@ const Session = {
     else if (q.type === "type") this._renderType(card, q, false);
     else if (q.type === "dictation") this._renderType(card, q, true);
     else if (q.type === "dialogue") this._renderDialogue(card, q);
+    else if (q.type === "readq") this._renderReadQ(card, q);
   },
 
   _updateHeader() {
@@ -456,6 +481,43 @@ const Session = {
         } else {
           btn.classList.add("wrongbtn");
           self._fail(null, "更自然的回应：" + d.a.en + " —— " + d.a.zh, null);
+        }
+      };
+    });
+  },
+
+  /* ---------- 新题型：阅读理解 ---------- */
+  _renderReadQ(card, q) {
+    const r = q.passage;
+    const question = q.question;
+    const answerIdx = question.answer;
+    const options = shuffle(question.options.map((o, i) => ({ o, i })));
+    card.innerHTML = this._qTitle("阅读理解") +
+      '<div class="passage-box">' +
+        '<div class="passage-title">' + esc(r.title) + "</div>" +
+        '<div class="passage-text">' + esc(r.text) + "</div>" +
+        '<button class="btn-mini" id="btn-passage-zh">查看中文</button>' +
+        '<div class="passage-zh" id="passage-zh" hidden>' + esc(r.zh) + "</div>" +
+      "</div>" +
+      '<div class="readq-q">' + esc(question.q) + "</div>" +
+      '<div class="option-grid" id="readq-opts">' +
+        options.map((x) => '<button class="option-btn" data-i="' + x.i + '">' + esc(x.o) + "</button>").join("") +
+      "</div>";
+    $("#btn-passage-zh").onclick = () => {
+      const z = $("#passage-zh");
+      z.hidden = !z.hidden;
+      $("#btn-passage-zh").textContent = z.hidden ? "查看中文" : "隐藏中文";
+    };
+    const self = this;
+    $("#readq-opts").querySelectorAll(".option-btn").forEach((btn) => {
+      btn.onclick = () => {
+        if (self._answered) return;
+        if (Number(btn.dataset.i) === answerIdx) {
+          btn.classList.add("right");
+          self._succeed(null);
+        } else {
+          btn.classList.add("wrongbtn");
+          self._fail(null, "正确答案：" + question.options[answerIdx], null);
         }
       };
     });

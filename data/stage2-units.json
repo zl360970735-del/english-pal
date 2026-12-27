@@ -1,0 +1,2155 @@
+[
+  {
+    "id": "u05",
+    "stage": 2,
+    "title": "餐厅点餐",
+    "emoji": "🍽️",
+    "desc": "从进门点餐到结账反馈，掌握餐厅里最实用的英语表达。",
+    "words": [
+      {
+        "id": "u05w01",
+        "en": "menu",
+        "zh": "菜单",
+        "phonetic": "/ˈmenjuː/",
+        "emoji": "📋",
+        "example": "Could we see the menu, please?",
+        "exampleZh": "我们能看看菜单吗？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w02",
+        "en": "order",
+        "zh": "点餐；订单",
+        "phonetic": "/ˈɔːrdər/",
+        "example": "Are you ready to order?",
+        "exampleZh": "您准备好点餐了吗？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w03",
+        "en": "appetizer",
+        "zh": "开胃菜",
+        "phonetic": "/ˈæpɪtaɪzər/",
+        "emoji": "🥗",
+        "example": "Shall we order an appetizer to share?",
+        "exampleZh": "我们要不要点份开胃菜分着吃？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w04",
+        "en": "main course",
+        "zh": "主菜",
+        "phonetic": "/ˈmeɪn ˌkɔːrs/",
+        "emoji": "🍝",
+        "example": "The main course is grilled salmon with vegetables.",
+        "exampleZh": "主菜是烤三文鱼配蔬菜。",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w05",
+        "en": "dessert",
+        "zh": "甜点",
+        "phonetic": "/dɪˈzɜːrt/",
+        "emoji": "🍰",
+        "example": "What would you like for dessert?",
+        "exampleZh": "甜点你想吃点什么？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w06",
+        "en": "bill",
+        "zh": "账单",
+        "phonetic": "/bɪl/",
+        "emoji": "🧾",
+        "example": "Could we get the bill, please?",
+        "exampleZh": "请给我们结账好吗？",
+        "tags": [
+          "结账"
+        ]
+      },
+      {
+        "id": "u05w07",
+        "en": "tip",
+        "zh": "小费",
+        "phonetic": "/tɪp/",
+        "example": "Should we leave a tip at this restaurant?",
+        "exampleZh": "这家餐厅需要给小费吗？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w08",
+        "en": "takeout",
+        "zh": "外带；打包",
+        "phonetic": "/ˈteɪkaʊt/",
+        "emoji": "🥡",
+        "example": "I'd like a large coffee for takeout.",
+        "exampleZh": "我要一杯大杯咖啡打包带走。",
+        "tags": [
+          "外卖"
+        ]
+      },
+      {
+        "id": "u05w09",
+        "en": "dine in",
+        "zh": "堂食",
+        "phonetic": "/daɪn ˈɪn/",
+        "example": "Are you dining in or taking out?",
+        "exampleZh": "您在这儿吃还是打包带走？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w10",
+        "en": "recipe",
+        "zh": "食谱；配方",
+        "phonetic": "/ˈresəpiː/",
+        "emoji": "📖",
+        "example": "This soup has a special family recipe.",
+        "exampleZh": "这个汤有独特的家传食谱。",
+        "tags": [
+          "烹饪"
+        ]
+      },
+      {
+        "id": "u05w11",
+        "en": "ingredient",
+        "zh": "原料；食材",
+        "phonetic": "/ɪnˈɡriːdiənt/",
+        "example": "What fresh ingredients are in this dish?",
+        "exampleZh": "这道菜用了什么新鲜食材？",
+        "tags": [
+          "烹饪"
+        ]
+      },
+      {
+        "id": "u05w12",
+        "en": "taste",
+        "zh": "品尝；味道",
+        "phonetic": "/teɪst/",
+        "example": "The sauce tastes a little too sweet.",
+        "exampleZh": "这酱汁尝起来有点太甜了。",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w13",
+        "en": "spicy",
+        "zh": "辣的",
+        "phonetic": "/ˈspaɪsi/",
+        "emoji": "🌶️",
+        "example": "Is this curry very spicy?",
+        "exampleZh": "这个咖喱很辣吗？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w14",
+        "en": "recommend",
+        "zh": "推荐",
+        "phonetic": "/ˌrekəˈmend/",
+        "example": "What do you recommend for a first visit?",
+        "exampleZh": "第一次来的话，你推荐点什么？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w15",
+        "en": "reservation",
+        "zh": "预订",
+        "phonetic": "/ˌrezərˈveɪʃn/",
+        "example": "I have a reservation for two at 7.",
+        "exampleZh": "我订了7点两位的位子。",
+        "tags": [
+          "订位"
+        ]
+      },
+      {
+        "id": "u05w16",
+        "en": "refill",
+        "zh": "续杯",
+        "phonetic": "/ˈriːfɪl/",
+        "example": "Could I get a refill of water, please?",
+        "exampleZh": "能帮我续点水吗？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w17",
+        "en": "delivery",
+        "zh": "配送；外卖",
+        "phonetic": "/dɪˈlɪveri/",
+        "example": "The food delivery usually takes 30 minutes.",
+        "exampleZh": "外卖通常30分钟送到。",
+        "tags": [
+          "外卖"
+        ]
+      },
+      {
+        "id": "u05w18",
+        "en": "chef",
+        "zh": "厨师",
+        "phonetic": "/ʃef/",
+        "emoji": "👨‍🍳",
+        "example": "The chef made this dish especially for us.",
+        "exampleZh": "这道菜是厨师为我们特别做的。",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w19",
+        "en": "cuisine",
+        "zh": "菜系；烹饪风格",
+        "phonetic": "/kwɪˈziːn/",
+        "example": "I really love Italian cuisine.",
+        "exampleZh": "我很喜欢意大利菜。",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05w20",
+        "en": "appetite",
+        "zh": "胃口；食欲",
+        "phonetic": "/ˈæpɪtaɪt/",
+        "example": "A long walk always gives me a good appetite.",
+        "exampleZh": "多走走路总能让我胃口大开。",
+        "tags": [
+          "生活"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "id": "u05s01",
+        "en": "Could I see the menu, please?",
+        "zh": "能给我看一下菜单吗？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05s02",
+        "en": "Are you ready to order?",
+        "zh": "您准备好点餐了吗？",
+        "tags": [
+          "点餐"
+        ]
+      },
+      {
+        "id": "u05s03",
+        "en": "I'd like the grilled chicken, please.",
+        "zh": "我想要烤鸡，谢谢。",
+        "tags": [
+          "点餐"
+        ]
+      },
+      {
+        "id": "u05s04",
+        "en": "What do you recommend?",
+        "zh": "你推荐什么菜？",
+        "tags": [
+          "点餐"
+        ]
+      },
+      {
+        "id": "u05s05",
+        "en": "I have a reservation for two.",
+        "zh": "我订了两位的位子。",
+        "tags": [
+          "订位"
+        ]
+      },
+      {
+        "id": "u05s06",
+        "en": "Could we have the bill, please?",
+        "zh": "请给我们结账好吗？",
+        "tags": [
+          "结账"
+        ]
+      },
+      {
+        "id": "u05s07",
+        "en": "Can I get this dish to go?",
+        "zh": "这道菜可以打包吗？",
+        "tags": [
+          "外卖"
+        ]
+      },
+      {
+        "id": "u05s08",
+        "en": "Could I get a refill, please?",
+        "zh": "能帮我续杯吗？",
+        "tags": [
+          "餐厅"
+        ]
+      },
+      {
+        "id": "u05s09",
+        "en": "This dish is a little too spicy for me.",
+        "zh": "这道菜对我来说有点辣。",
+        "tags": [
+          "反馈"
+        ]
+      },
+      {
+        "id": "u05s10",
+        "en": "The delivery usually takes about 30 minutes.",
+        "zh": "外卖通常大约30分钟送到。",
+        "tags": [
+          "外卖"
+        ]
+      }
+    ],
+    "dialogues": [
+      {
+        "q": {
+          "en": "Good evening! Are you ready to order?",
+          "zh": "晚上好！准备好点餐了吗？"
+        },
+        "a": {
+          "en": "Yes. I'd like the soup first, and then the grilled salmon, please.",
+          "zh": "准备好了。先来一份汤，然后是烤三文鱼，谢谢。"
+        }
+      },
+      {
+        "q": {
+          "en": "How would you like your steak?",
+          "zh": "牛排您要几分熟？"
+        },
+        "a": {
+          "en": "Medium, please. And could you keep the sauce on the side?",
+          "zh": "中等熟度就好。酱汁能另外放吗？"
+        }
+      },
+      {
+        "q": {
+          "en": "Here is your check. How would you like to pay?",
+          "zh": "这是您的账单，请问怎么支付？"
+        },
+        "a": {
+          "en": "By card, please. Could we split the bill into two?",
+          "zh": "刷卡吧。我们能分开付吗？"
+        }
+      },
+      {
+        "q": {
+          "en": "How is everything tasting today?",
+          "zh": "今天菜还合口味吗？"
+        },
+        "a": {
+          "en": "The pasta is delicious, but the soup is a little salty. Could you also bring us more water?",
+          "zh": "意面很好吃，就是汤有点咸。能再给我们加点水吗？"
+        }
+      }
+    ],
+    "readings": [
+      {
+        "title": "A Family Dinner Out",
+        "text": "Last Saturday, Mr. and Mrs. Lee took their parents to an Italian restaurant. They made a reservation online two days earlier. When they arrived, the waiter gave them the menu and recommended the seafood pasta. Mrs. Lee asked for the spaghetti with less salt because her father has high blood pressure. For dessert, they shared a tiramisu. The total bill was 180 dollars, and they left a good tip. Mrs. Lee said the food was delicious, and they would come again.",
+        "zh": "上周六，李先生夫妇带着父母去了一家意大利餐厅。他们提前两天在网上订了位子。到店后，服务员递上菜单，还推荐了海鲜意面。李太太要求意面少放盐，因为她父亲血压偏高。甜点他们一起分享了一份提拉米苏。账单一共180美元，他们给了不少小费。李太太说菜很好吃，下次还要来。",
+        "questions": [
+          {
+            "q": "这家人是什么时候订的位子？",
+            "options": [
+              "当天早上",
+              "提前两天",
+              "提前一周",
+              "提前一个月"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "为什么要求意面少放盐？",
+            "options": [
+              "他们不喜欢吃咸的",
+              "这是厨师的建议",
+              "她的父亲血压偏高",
+              "孩子需要吃清淡些"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "关于这顿饭，下面哪项是正确的？",
+            "options": [
+              "他们提前两周订的位子",
+              "服务员推荐了海鲜意面",
+              "他们没有给小费",
+              "他们觉得菜太咸了"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "title": "Ordering Takeout",
+        "text": "Anna is busy with work this week, so she orders dinner online twice a week. Yesterday, she ordered fried chicken and vegetables from a restaurant near her office. The app showed the delivery time: 30 minutes. The food arrived hot and fresh. Anna gave the delivery person a good rating because he was friendly. She thinks ordering takeout saves her a lot of time, but she misses dining in with friends sometimes.",
+        "zh": "Anna这周工作很忙，所以每周点两次外卖。昨天，她在公司附近的餐厅点了炸鸡和蔬菜。App上显示配送需要30分钟。食物送到时又热又新鲜。外卖员很友好，Anna给了他很棒的评价。她觉得点外卖省了不少时间，但有时也会怀念和朋友一起堂食的感觉。",
+        "questions": [
+          {
+            "q": "Anna为什么经常点外卖？",
+            "options": [
+              "那家餐厅在打折",
+              "她不会做饭",
+              "天气太热不想出门",
+              "她工作太忙了"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "这次外卖配送用了多长时间？",
+            "options": [
+              "20分钟",
+              "30分钟",
+              "40分钟",
+              "一个小时"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Anna对外卖的感觉是什么？",
+            "options": [
+              "她决定以后再也不点了",
+              "外卖又贵又慢",
+              "很省时，但有时怀念和朋友堂食",
+              "送来的食物总是冷的"
+            ],
+            "answer": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u06",
+    "stage": 2,
+    "title": "问路与交通指引",
+    "emoji": "🗺️",
+    "desc": "学会问路、指路和确认方向，出行再也不怕迷路。",
+    "words": [
+      {
+        "id": "u06w01",
+        "en": "direction",
+        "zh": "方向",
+        "phonetic": "/dəˈrekʃn/",
+        "example": "Could you give me directions to the train station?",
+        "exampleZh": "能告诉我去火车站怎么走吗？",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06w02",
+        "en": "street",
+        "zh": "街道",
+        "phonetic": "/striːt/",
+        "example": "The pharmacy is on Center Street.",
+        "exampleZh": "药店在中央街。",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06w03",
+        "en": "block",
+        "zh": "街区",
+        "phonetic": "/blɑːk/",
+        "example": "Go straight for two blocks.",
+        "exampleZh": "直走两个街区。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w04",
+        "en": "intersection",
+        "zh": "十字路口",
+        "phonetic": "/ˌɪntərˈsekʃn/",
+        "example": "Turn left at the next intersection.",
+        "exampleZh": "在下一个十字路口左转。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w05",
+        "en": "traffic light",
+        "zh": "红绿灯",
+        "phonetic": "/ˈtræfɪk laɪt/",
+        "emoji": "🚦",
+        "example": "The post office is near the traffic light.",
+        "exampleZh": "邮局在红绿灯附近。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w06",
+        "en": "corner",
+        "zh": "拐角",
+        "phonetic": "/ˈkɔːrnər/",
+        "example": "There's a café on the corner.",
+        "exampleZh": "拐角处有一家咖啡馆。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w07",
+        "en": "map",
+        "zh": "地图",
+        "phonetic": "/mæp/",
+        "emoji": "🗺️",
+        "example": "Let me check the map on my phone.",
+        "exampleZh": "我看看手机上的地图。",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06w08",
+        "en": "lost",
+        "zh": "迷路的",
+        "phonetic": "/lɔːst/",
+        "example": "I'm lost. Could you help me?",
+        "exampleZh": "我迷路了，能帮帮我吗？",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06w09",
+        "en": "left",
+        "zh": "左边",
+        "phonetic": "/left/",
+        "example": "The bank is on your left.",
+        "exampleZh": "银行在你的左手边。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w10",
+        "en": "right",
+        "zh": "右边",
+        "phonetic": "/raɪt/",
+        "example": "Turn right at the second corner.",
+        "exampleZh": "在第二个拐角处右转。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w11",
+        "en": "straight",
+        "zh": "笔直地；一直",
+        "phonetic": "/streɪt/",
+        "example": "Go straight ahead for about 100 meters.",
+        "exampleZh": "一直往前走大约100米。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w12",
+        "en": "across from",
+        "zh": "在……对面",
+        "phonetic": "/əˈkrɔːs frəm/",
+        "example": "The hotel is across from the subway station.",
+        "exampleZh": "酒店在地铁站对面。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w13",
+        "en": "next to",
+        "zh": "在……旁边",
+        "phonetic": "/ˈnekst tə/",
+        "example": "The bank is next to the supermarket.",
+        "exampleZh": "银行在超市旁边。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w14",
+        "en": "between",
+        "zh": "在……之间",
+        "phonetic": "/bɪˈtwiːn/",
+        "example": "It's between the library and the post office.",
+        "exampleZh": "它在图书馆和邮局之间。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w15",
+        "en": "turn",
+        "zh": "转弯",
+        "phonetic": "/tɜːrn/",
+        "example": "Turn right when you see the big park.",
+        "exampleZh": "看到大公园的时候右转。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06w16",
+        "en": "subway station",
+        "zh": "地铁站",
+        "phonetic": "/ˈsʌbweɪ ˌsteɪʃn/",
+        "emoji": "🚇",
+        "example": "Where is the nearest subway station?",
+        "exampleZh": "最近的地铁站在哪里？",
+        "tags": [
+          "交通"
+        ]
+      },
+      {
+        "id": "u06w17",
+        "en": "bus stop",
+        "zh": "公交车站",
+        "phonetic": "/ˈbʌs stɑːp/",
+        "emoji": "🚌",
+        "example": "The bus stop is just around the corner.",
+        "exampleZh": "公交车站就在拐角处。",
+        "tags": [
+          "交通"
+        ]
+      },
+      {
+        "id": "u06w18",
+        "en": "landmark",
+        "zh": "地标",
+        "phonetic": "/ˈlændmɑːrk/",
+        "example": "Use the tall tower as a landmark.",
+        "exampleZh": "把那座高塔当作地标。",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06w19",
+        "en": "distance",
+        "zh": "距离",
+        "phonetic": "/ˈdɪstəns/",
+        "example": "The two museums are within walking distance.",
+        "exampleZh": "两个博物馆步行就能到。",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06w20",
+        "en": "nearby",
+        "zh": "在附近",
+        "phonetic": "/ˈnɪrbaɪ/",
+        "example": "Is there a bank nearby?",
+        "exampleZh": "这附近有银行吗？",
+        "tags": [
+          "问路"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "id": "u06s01",
+        "en": "Excuse me, how do I get to the subway station?",
+        "zh": "打扰一下，地铁站怎么走？",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06s02",
+        "en": "Could you give me directions to the museum?",
+        "zh": "能告诉我去博物馆怎么走吗？",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06s03",
+        "en": "Go straight ahead for two blocks.",
+        "zh": "直走两个街区。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06s04",
+        "en": "Turn left at the traffic light.",
+        "zh": "在红绿灯处左转。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06s05",
+        "en": "It's across from the bank, next to the pharmacy.",
+        "zh": "它在银行对面，药店旁边。",
+        "tags": [
+          "指路"
+        ]
+      },
+      {
+        "id": "u06s06",
+        "en": "I'm lost. Could you help me?",
+        "zh": "我迷路了，能帮帮我吗？",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06s07",
+        "en": "Is it far from here?",
+        "zh": "离这儿远吗？",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06s08",
+        "en": "It's about a ten-minute walk.",
+        "zh": "走路大约十分钟。",
+        "tags": [
+          "问路"
+        ]
+      },
+      {
+        "id": "u06s09",
+        "en": "Which bus goes to Central Station?",
+        "zh": "哪路公交去中央车站？",
+        "tags": [
+          "公交"
+        ]
+      },
+      {
+        "id": "u06s10",
+        "en": "You can't miss it—it's a big red building.",
+        "zh": "你不会错过的——它就是一栋醒目的红色大楼。",
+        "tags": [
+          "指路"
+        ]
+      }
+    ],
+    "dialogues": [
+      {
+        "q": {
+          "en": "Excuse me, how do I get to the subway station?",
+          "zh": "打扰一下，地铁站怎么走？"
+        },
+        "a": {
+          "en": "Go straight for two blocks, then turn left at the traffic light. You can't miss it.",
+          "zh": "直走两个街区，然后在红绿灯处左转。你不会错过的。"
+        }
+      },
+      {
+        "q": {
+          "en": "Sorry, you're going a bit fast. Could you say that again?",
+          "zh": "抱歉，你有点快，能再说一遍吗？"
+        },
+        "a": {
+          "en": "Sure. Walk straight, turn right at the corner, and the station is on your left.",
+          "zh": "当然。直走，在拐角处右转，车站就在你左手边。"
+        }
+      },
+      {
+        "q": {
+          "en": "Which bus goes to the city hall?",
+          "zh": "哪路公交车去市政厅？"
+        },
+        "a": {
+          "en": "Take the No. 15 bus and get off at the third stop. It's right next to the bank.",
+          "zh": "坐15路公交车，在第三站下车，就在银行旁边。"
+        }
+      },
+      {
+        "q": {
+          "en": "I'm lost. Could you help me find the museum?",
+          "zh": "我迷路了，能帮我找一下博物馆吗？"
+        },
+        "a": {
+          "en": "Of course. It's near the park, across from the library—about a ten-minute walk.",
+          "zh": "当然。它在公园附近，图书馆对面，走路大约十分钟。"
+        }
+      }
+    ],
+    "readings": [
+      {
+        "title": "Finding the Museum",
+        "text": "Tom is new in the city. He wants to visit the science museum, but he doesn't know the way. He stops a woman on the street and asks for directions. She tells him to take the subway to Center Street, then walk for five minutes. The museum is across from a big park, next to the city library. Tom looks at the map and thanks her. He finds the museum easily and arrives before it closes at 5 p.m.",
+        "zh": "Tom刚到这个城市。他想参观科学博物馆，但不认识路。他在街上向一位女士问路。她告诉他先坐地铁到中央街，再走五分钟。博物馆在一个大公园对面，市图书馆旁边。Tom看了看地图，向她道谢。他很快就找到了博物馆，在下午5点闭馆前赶到了。",
+        "questions": [
+          {
+            "q": "Tom为什么要向那位女士问路？",
+            "options": [
+              "他的手机没电了",
+              "他是新来的，不认识路",
+              "博物馆当天闭馆",
+              "地铁临时停运了"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "科学博物馆在哪里？",
+            "options": [
+              "在地铁站里面",
+              "在图书馆对面",
+              "在公园对面、图书馆旁边",
+              "在银行后面"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "博物馆下午几点关门？",
+            "options": [
+              "4点",
+              "5点",
+              "6点",
+              "7点"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "title": "A Weekend Walk",
+        "text": "It's Sunday, and Lily wants to walk around the old town. She asks the hotel front desk for help. The clerk gives her a free map and draws a simple route on it. Lily will start at the clock tower, walk down Main Street, and turn right at the intersection. She can see the old church on her left. On Main Street, there are many small cafes. If she gets tired, the No. 5 bus goes back to the hotel. Lily puts the map in her bag and starts her walk happily.",
+        "zh": "今天是周日，Lily想逛逛老城区。她向酒店前台求助。前台职员给了她一张免费地图，还在上面标了简单的路线。Lily从钟楼出发，沿着主街往前走，在十字路口右转。老教堂就在她的左手边。主街上有很多小咖啡馆。如果走累了，可以坐5路公交回酒店。Lily把地图放进包里，开心地出发了。",
+        "questions": [
+          {
+            "q": "Lily的步行路线从哪里开始？",
+            "options": [
+              "酒店门口",
+              "老教堂",
+              "钟楼",
+              "主街的咖啡馆"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "主街上有什么？",
+            "options": [
+              "很多小咖啡馆",
+              "很多博物馆",
+              "一个大公园",
+              "一个地铁站"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "如果走累了，Lily可以怎么做？",
+            "options": [
+              "打车回酒店",
+              "坐5路公交回酒店",
+              "坐地铁回酒店",
+              "请酒店前台送她回去"
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u07",
+    "stage": 2,
+    "title": "购物",
+    "emoji": "🛍️",
+    "desc": "从询价、试穿到退换货，轻松应对各种购物场景。",
+    "words": [
+      {
+        "id": "u07w01",
+        "en": "size",
+        "zh": "尺寸；尺码",
+        "phonetic": "/saɪz/",
+        "example": "Do you have this shirt in a medium?",
+        "exampleZh": "这件衬衫有中号的吗？",
+        "tags": [
+          "购物"
+        ]
+      },
+      {
+        "id": "u07w02",
+        "en": "color",
+        "zh": "颜色",
+        "phonetic": "/ˈkʌlər/",
+        "example": "I'd like this bag in black, please.",
+        "exampleZh": "我想要黑色的这个包。",
+        "tags": [
+          "购物"
+        ]
+      },
+      {
+        "id": "u07w03",
+        "en": "price",
+        "zh": "价格",
+        "phonetic": "/praɪs/",
+        "example": "What's the price of this coat?",
+        "exampleZh": "这件外套多少钱？",
+        "tags": [
+          "购物"
+        ]
+      },
+      {
+        "id": "u07w04",
+        "en": "discount",
+        "zh": "折扣",
+        "phonetic": "/ˈdɪskaʊnt/",
+        "example": "Is there a discount for students?",
+        "exampleZh": "学生有折扣吗？",
+        "tags": [
+          "折扣"
+        ]
+      },
+      {
+        "id": "u07w05",
+        "en": "sale",
+        "zh": "特卖；促销",
+        "phonetic": "/seɪl/",
+        "example": "These shoes are on sale this week.",
+        "exampleZh": "这双鞋这周打折。",
+        "tags": [
+          "折扣"
+        ]
+      },
+      {
+        "id": "u07w06",
+        "en": "receipt",
+        "zh": "收据；小票",
+        "phonetic": "/rɪˈsiːt/",
+        "emoji": "🧾",
+        "example": "Could I have the receipt, please?",
+        "exampleZh": "请给我收据好吗？",
+        "tags": [
+          "结账"
+        ]
+      },
+      {
+        "id": "u07w07",
+        "en": "exchange",
+        "zh": "交换；换货",
+        "phonetic": "/ɪksˈtʃeɪndʒ/",
+        "example": "I'd like to exchange this for a larger size.",
+        "exampleZh": "我想换一件大号的。",
+        "tags": [
+          "退换货"
+        ]
+      },
+      {
+        "id": "u07w08",
+        "en": "refund",
+        "zh": "退款",
+        "phonetic": "/ˈriːfʌnd/",
+        "example": "Can I get a refund without the receipt?",
+        "exampleZh": "没有收据可以退款吗？",
+        "tags": [
+          "退换货"
+        ]
+      },
+      {
+        "id": "u07w09",
+        "en": "cash",
+        "zh": "现金",
+        "phonetic": "/kæʃ/",
+        "example": "I'll pay in cash, thank you.",
+        "exampleZh": "我用现金付，谢谢。",
+        "tags": [
+          "支付"
+        ]
+      },
+      {
+        "id": "u07w10",
+        "en": "credit card",
+        "zh": "信用卡",
+        "phonetic": "/ˈkredɪt kɑːrd/",
+        "emoji": "💳",
+        "example": "Can I pay by credit card?",
+        "exampleZh": "可以用信用卡支付吗？",
+        "tags": [
+          "支付"
+        ]
+      },
+      {
+        "id": "u07w11",
+        "en": "fit",
+        "zh": "合身；适合",
+        "phonetic": "/fɪt/",
+        "example": "These jeans fit me perfectly.",
+        "exampleZh": "这条牛仔裤非常合身。",
+        "tags": [
+          "试穿"
+        ]
+      },
+      {
+        "id": "u07w12",
+        "en": "expensive",
+        "zh": "昂贵的",
+        "phonetic": "/ɪkˈspensɪv/",
+        "example": "That laptop is too expensive for me.",
+        "exampleZh": "那台笔记本电脑太贵了。",
+        "tags": [
+          "购物"
+        ]
+      },
+      {
+        "id": "u07w13",
+        "en": "cheap",
+        "zh": "便宜的",
+        "phonetic": "/tʃiːp/",
+        "example": "I found a cheap phone case online.",
+        "exampleZh": "我在网上买了个便宜的手机壳。",
+        "tags": [
+          "网购"
+        ]
+      },
+      {
+        "id": "u07w14",
+        "en": "bargain",
+        "zh": "便宜货；划算的东西",
+        "phonetic": "/ˈbɑːrɡən/",
+        "example": "This jacket was a real bargain. It was only 20 dollars!",
+        "exampleZh": "这件夹克真划算，才20美元！",
+        "tags": [
+          "折扣"
+        ]
+      },
+      {
+        "id": "u07w15",
+        "en": "try on",
+        "zh": "试穿",
+        "phonetic": "/ˈtraɪ ɑːn/",
+        "example": "Can I try these shoes on?",
+        "exampleZh": "我能试穿这双鞋吗？",
+        "tags": [
+          "试穿"
+        ]
+      },
+      {
+        "id": "u07w16",
+        "en": "department store",
+        "zh": "百货商店",
+        "phonetic": "/dɪˈpɑːrtmənt stɔːr/",
+        "emoji": "🏬",
+        "example": "There's a big department store near my office.",
+        "exampleZh": "我办公室附近有大型百货商场。",
+        "tags": [
+          "购物"
+        ]
+      },
+      {
+        "id": "u07w17",
+        "en": "online shopping",
+        "zh": "网购",
+        "phonetic": "/ˈɔːnlaɪn ˌʃɑːpɪŋ/",
+        "example": "I do most of my online shopping at night.",
+        "exampleZh": "我大部分网购都在晚上。",
+        "tags": [
+          "网购"
+        ]
+      },
+      {
+        "id": "u07w18",
+        "en": "warranty",
+        "zh": "保修；质保",
+        "phonetic": "/ˈwɔːrənti/",
+        "example": "The phone comes with a one-year warranty.",
+        "exampleZh": "这款手机有一年保修。",
+        "tags": [
+          "售后"
+        ]
+      },
+      {
+        "id": "u07w19",
+        "en": "sell out",
+        "zh": "卖光；售罄",
+        "phonetic": "/ˈsel aʊt/",
+        "example": "Sorry, this size is sold out right now.",
+        "exampleZh": "抱歉，这个尺码现在卖完了。",
+        "tags": [
+          "购物"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "id": "u07s01",
+        "en": "How much is this?",
+        "zh": "这个多少钱？",
+        "tags": [
+          "购物"
+        ]
+      },
+      {
+        "id": "u07s02",
+        "en": "Do you have this in a larger size?",
+        "zh": "这款有大一号的吗？",
+        "tags": [
+          "购物"
+        ]
+      },
+      {
+        "id": "u07s03",
+        "en": "Can I try it on?",
+        "zh": "我能试穿一下吗？",
+        "tags": [
+          "试穿"
+        ]
+      },
+      {
+        "id": "u07s04",
+        "en": "It fits perfectly. I'll take it.",
+        "zh": "非常合身，我要了。",
+        "tags": [
+          "试穿"
+        ]
+      },
+      {
+        "id": "u07s05",
+        "en": "Is this on sale?",
+        "zh": "这个在打折吗？",
+        "tags": [
+          "折扣"
+        ]
+      },
+      {
+        "id": "u07s06",
+        "en": "I'd like to exchange this for a different color.",
+        "zh": "我想换个别的颜色。",
+        "tags": [
+          "退换货"
+        ]
+      },
+      {
+        "id": "u07s07",
+        "en": "Can I pay by credit card?",
+        "zh": "可以刷信用卡吗？",
+        "tags": [
+          "支付"
+        ]
+      },
+      {
+        "id": "u07s08",
+        "en": "Does it come with a warranty?",
+        "zh": "这个有保修吗？",
+        "tags": [
+          "售后"
+        ]
+      },
+      {
+        "id": "u07s09",
+        "en": "This one is too expensive. Do you have anything cheaper?",
+        "zh": "这件太贵了，有便宜一点的吗？",
+        "tags": [
+          "购物"
+        ]
+      },
+      {
+        "id": "u07s10",
+        "en": "Sorry, that color is sold out.",
+        "zh": "抱歉，那个颜色卖完了。",
+        "tags": [
+          "购物"
+        ]
+      }
+    ],
+    "dialogues": [
+      {
+        "q": {
+          "en": "Hi! Are you looking for anything special?",
+          "zh": "你好！想找点什么特别的吗？"
+        },
+        "a": {
+          "en": "Yes, I'm looking for a jacket. Do you have this style in a large?",
+          "zh": "想找件夹克。这款有大号的吗？"
+        }
+      },
+      {
+        "q": {
+          "en": "How does it fit?",
+          "zh": "穿着怎么样？"
+        },
+        "a": {
+          "en": "It fits well, but do you have it in black? I don't like the red one.",
+          "zh": "很合身，但有黑色的吗？我不喜欢红色的。"
+        }
+      },
+      {
+        "q": {
+          "en": "Will you be paying by cash or card?",
+          "zh": "您用现金还是刷卡？"
+        },
+        "a": {
+          "en": "By card, please. And could I get the receipt?",
+          "zh": "刷卡吧。另外能给我收据吗？"
+        }
+      },
+      {
+        "q": {
+          "en": "Are you returning this item?",
+          "zh": "您是要退货吗？"
+        },
+        "a": {
+          "en": "Actually, I'd like to exchange it for a larger size. Here's the receipt.",
+          "zh": "其实我想换大一号的。这是收据。"
+        }
+      }
+    ],
+    "readings": [
+      {
+        "title": "Online Shopping",
+        "text": "Kevin needs a new backpack for work, so he shops online. He compares prices on three websites and reads customer reviews. He finds a nice backpack for 45 dollars, cheaper than the one in the store. The delivery takes three days, and he has to pay a little for shipping. Kevin doesn't mind because he isn't in a hurry. When the backpack arrives, the color is just like the picture, and the quality is good. Kevin is very happy with his purchase.",
+        "zh": "Kevin需要一个新的工作背包，所以他在网上买。他在三家网站比较价格，还看了顾客评价。他找到一个不错的背包，只要45美元，比店里便宜。不过配送要三天，还得付一点运费。Kevin不在乎，因为他不着急用。背包送到后，颜色和照片一模一样，质量也很好。Kevin对自己的这次购物非常满意。",
+        "questions": [
+          {
+            "q": "Kevin为什么选择网购？",
+            "options": [
+              "他的旧背包丢了",
+              "实体店不卖背包",
+              "朋友请他帮忙代购",
+              "他想买个更便宜的工作背包"
+            ],
+            "answer": 3
+          },
+          {
+            "q": "关于这次网购，下面哪项是正确的？",
+            "options": [
+              "背包第二天就到了",
+              "完全没有花运费",
+              "要等三天，还要付一点运费",
+              "背包颜色和照片不一样"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Kevin对这次购物满意吗？",
+            "options": [
+              "满意，颜色和质量都很好",
+              "不满意，已经退货了",
+              "满意，但足足等了一个月",
+              "他还在考虑要不要退掉"
+            ],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "title": "At the Department Store",
+        "text": "Maria goes to the department store to buy a dress for her sister's wedding. She tries on a red dress, but it's too expensive: it costs 200 dollars. A kind saleswoman shows her a blue one on sale for 120 dollars. Maria tries it on, and it fits perfectly. She pays by credit card and asks for the receipt. The saleswoman tells her the dress can be exchanged within 30 days if it doesn't fit. Maria leaves the store happily with her purchase.",
+        "zh": "Maria去百货商场，想给妹妹的婚礼买一条裙子。她试了一条红色的，但太贵了，要200美元。一位友好的售货员给她推荐了一条打折的蓝色裙子，只要120美元。Maria试穿后非常合身。她用信用卡付了款，还要了收据。售货员告诉她，如果裙子不合身，30天内可以更换。Maria开心地拿着裙子离开了商场。",
+        "questions": [
+          {
+            "q": "Maria去百货商场是为了什么？",
+            "options": [
+              "给自己的婚礼买裙子",
+              "给妹妹的婚礼买裙子",
+              "帮妹妹退一条裙子",
+              "参加商场的促销活动"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Maria最后买了哪条裙子？",
+            "options": [
+              "200美元的红色裙子",
+              "她两条都没买",
+              "120美元的蓝色裙子",
+              "一条绿色的裙子"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "如果裙子不合身，多久之内可以更换？",
+            "options": [
+              "7天",
+              "15天",
+              "60天",
+              "30天"
+            ],
+            "answer": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u08",
+    "stage": 2,
+    "title": "乘坐交通工具",
+    "emoji": "🚇",
+    "desc": "地铁、火车、公交、自驾，出行交通表达全涵盖。",
+    "words": [
+      {
+        "id": "u08w01",
+        "en": "platform",
+        "zh": "站台",
+        "phonetic": "/ˈplætfɔːrm/",
+        "example": "The train to Chicago leaves from Platform 3.",
+        "exampleZh": "去芝加哥的火车从3站台出发。",
+        "tags": [
+          "火车"
+        ]
+      },
+      {
+        "id": "u08w02",
+        "en": "ticket",
+        "zh": "票；车票",
+        "phonetic": "/ˈtɪkɪt/",
+        "emoji": "🎫",
+        "example": "I'd like two tickets to New York, please.",
+        "exampleZh": "请给我两张去纽约的票。",
+        "tags": [
+          "购票"
+        ]
+      },
+      {
+        "id": "u08w03",
+        "en": "transfer",
+        "zh": "换乘",
+        "phonetic": "/ˈtrænsfɜːr/",
+        "example": "You need to transfer at Central Station.",
+        "exampleZh": "你需要在中央站换乘。",
+        "tags": [
+          "换乘"
+        ]
+      },
+      {
+        "id": "u08w04",
+        "en": "schedule",
+        "zh": "时刻表；日程",
+        "phonetic": "/ˈskedʒuːl/",
+        "example": "Let me check the train schedule online.",
+        "exampleZh": "我上网查一下列车时刻表。",
+        "tags": [
+          "出行"
+        ]
+      },
+      {
+        "id": "u08w05",
+        "en": "departure",
+        "zh": "出发；发车",
+        "phonetic": "/dɪˈpɑːrtʃər/",
+        "example": "What's the departure time of Train 204?",
+        "exampleZh": "204次列车几点出发？",
+        "tags": [
+          "火车"
+        ]
+      },
+      {
+        "id": "u08w06",
+        "en": "arrival",
+        "zh": "到达",
+        "phonetic": "/əˈraɪvl/",
+        "example": "The arrival time is 9:15 in the morning.",
+        "exampleZh": "到达时间是上午9点15。",
+        "tags": [
+          "火车"
+        ]
+      },
+      {
+        "id": "u08w07",
+        "en": "crowded",
+        "zh": "拥挤的",
+        "phonetic": "/ˈkraʊdɪd/",
+        "example": "The morning train is always crowded.",
+        "exampleZh": "早高峰的火车总是很挤。",
+        "tags": [
+          "交通"
+        ]
+      },
+      {
+        "id": "u08w08",
+        "en": "express",
+        "zh": "快车；特快",
+        "phonetic": "/ɪkˈspres/",
+        "example": "Take the express train—it stops at fewer stations.",
+        "exampleZh": "坐快车吧，它停的站比较少。",
+        "tags": [
+          "火车"
+        ]
+      },
+      {
+        "id": "u08w09",
+        "en": "local",
+        "zh": "慢车；当地的",
+        "phonetic": "/ˈloʊkl/",
+        "example": "The local train stops at every station.",
+        "exampleZh": "慢车每站都停。",
+        "tags": [
+          "火车"
+        ]
+      },
+      {
+        "id": "u08w10",
+        "en": "bike",
+        "zh": "自行车",
+        "phonetic": "/baɪk/",
+        "emoji": "🚲",
+        "example": "Can I bring my bike on the train?",
+        "exampleZh": "我可以带自行车上火车吗？",
+        "tags": [
+          "交通"
+        ]
+      },
+      {
+        "id": "u08w11",
+        "en": "drive",
+        "zh": "开车；驾驶",
+        "phonetic": "/draɪv/",
+        "example": "It takes about 30 minutes to drive to the airport.",
+        "exampleZh": "开车去机场大约要30分钟。",
+        "tags": [
+          "驾车"
+        ]
+      },
+      {
+        "id": "u08w12",
+        "en": "parking",
+        "zh": "停车",
+        "phonetic": "/ˈpɑːrkɪŋ/",
+        "example": "Is there parking near the stadium?",
+        "exampleZh": "体育场附近有停车场吗？",
+        "tags": [
+          "驾车"
+        ]
+      },
+      {
+        "id": "u08w13",
+        "en": "gas station",
+        "zh": "加油站",
+        "phonetic": "/ˈɡæs ˌsteɪʃn/",
+        "emoji": "⛽",
+        "example": "We should stop at a gas station before the highway.",
+        "exampleZh": "上高速前我们应该在加油站停一下。",
+        "tags": [
+          "驾车"
+        ]
+      },
+      {
+        "id": "u08w14",
+        "en": "highway",
+        "zh": "公路；高速路",
+        "phonetic": "/ˈhaɪweɪ/",
+        "example": "Take the highway to avoid the small-town traffic.",
+        "exampleZh": "走高速可以避开小镇的堵车。",
+        "tags": [
+          "驾车"
+        ]
+      },
+      {
+        "id": "u08w15",
+        "en": "seat belt",
+        "zh": "安全带",
+        "phonetic": "/ˈsiːt belt/",
+        "example": "Please fasten your seat belt.",
+        "exampleZh": "请系好安全带。",
+        "tags": [
+          "驾车"
+        ]
+      },
+      {
+        "id": "u08w16",
+        "en": "commute",
+        "zh": "通勤",
+        "phonetic": "/kəˈmjuːt/",
+        "example": "I commute to work by train every day.",
+        "exampleZh": "我每天坐火车上班。",
+        "tags": [
+          "通勤"
+        ]
+      },
+      {
+        "id": "u08w17",
+        "en": "rush hour",
+        "zh": "高峰时间",
+        "phonetic": "/ˈrʌʃ aʊər/",
+        "example": "Try not to drive during rush hour.",
+        "exampleZh": "尽量不要在高峰期开车。",
+        "tags": [
+          "通勤"
+        ]
+      },
+      {
+        "id": "u08w18",
+        "en": "delay",
+        "zh": "延误；耽搁",
+        "phonetic": "/dɪˈleɪ/",
+        "example": "Our train was delayed by two hours.",
+        "exampleZh": "我们的火车延误了两小时。",
+        "tags": [
+          "延误"
+        ]
+      },
+      {
+        "id": "u08w19",
+        "en": "route",
+        "zh": "路线",
+        "phonetic": "/ruːt/",
+        "example": "The bus takes a different route today.",
+        "exampleZh": "今天公交车走另一条路线。",
+        "tags": [
+          "公交"
+        ]
+      },
+      {
+        "id": "u08w20",
+        "en": "fare",
+        "zh": "车费；票价",
+        "phonetic": "/fer/",
+        "example": "How much is the fare to downtown?",
+        "exampleZh": "去市中心车费多少钱？",
+        "tags": [
+          "公交"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "id": "u08s01",
+        "en": "Which platform does the train to Boston leave from?",
+        "zh": "去波士顿的火车从哪个站台出发？",
+        "tags": [
+          "火车"
+        ]
+      },
+      {
+        "id": "u08s02",
+        "en": "How much is a one-way ticket?",
+        "zh": "单程票多少钱？",
+        "tags": [
+          "购票"
+        ]
+      },
+      {
+        "id": "u08s03",
+        "en": "Do I need to transfer at the next station?",
+        "zh": "我需要下一站换乘吗？",
+        "tags": [
+          "换乘"
+        ]
+      },
+      {
+        "id": "u08s04",
+        "en": "When is the next train to the airport?",
+        "zh": "下一班去机场的火车什么时候出发？",
+        "tags": [
+          "火车"
+        ]
+      },
+      {
+        "id": "u08s05",
+        "en": "Excuse me, is this seat taken?",
+        "zh": "打扰一下，这个座位有人吗？",
+        "tags": [
+          "乘车"
+        ]
+      },
+      {
+        "id": "u08s06",
+        "en": "Please fasten your seat belt.",
+        "zh": "请系好安全带。",
+        "tags": [
+          "乘车"
+        ]
+      },
+      {
+        "id": "u08s07",
+        "en": "The train is delayed by ten minutes.",
+        "zh": "火车延误了十分钟。",
+        "tags": [
+          "延误"
+        ]
+      },
+      {
+        "id": "u08s08",
+        "en": "Does this bus go to Central Station?",
+        "zh": "这班公交车去中央车站吗？",
+        "tags": [
+          "公交"
+        ]
+      },
+      {
+        "id": "u08s09",
+        "en": "Is there an express train to the airport?",
+        "zh": "有去机场的快车吗？",
+        "tags": [
+          "火车"
+        ]
+      },
+      {
+        "id": "u08s10",
+        "en": "Try to avoid the highway during rush hour.",
+        "zh": "高峰期尽量避开高速路。",
+        "tags": [
+          "驾车"
+        ]
+      }
+    ],
+    "dialogues": [
+      {
+        "q": {
+          "en": "Where can I buy a ticket?",
+          "zh": "在哪里可以买票？"
+        },
+        "a": {
+          "en": "From the machine near the entrance. Would you like a one-way or a round-trip ticket?",
+          "zh": "入口附近的售票机。您要单程票还是往返票？"
+        }
+      },
+      {
+        "q": {
+          "en": "Excuse me, does this train go to the airport?",
+          "zh": "请问，这班火车去机场吗？"
+        },
+        "a": {
+          "en": "Yes, but you need to transfer at Central Station. The express train is faster.",
+          "zh": "去，但需要在中央站换乘。快车更快。"
+        }
+      },
+      {
+        "q": {
+          "en": "Is this seat taken?",
+          "zh": "这个座位有人吗？"
+        },
+        "a": {
+          "en": "No, it's free. But be careful—it gets really crowded at the next stop.",
+          "zh": "没人。不过要小心——下一站会非常挤。"
+        }
+      },
+      {
+        "q": {
+          "en": "What time does the train arrive?",
+          "zh": "火车几点到？"
+        },
+        "a": {
+          "en": "Around 9:30. But there might be a delay because of the heavy rain.",
+          "zh": "大约9点半。但雨很大，可能会延误。"
+        }
+      }
+    ],
+    "readings": [
+      {
+        "title": "The Daily Commute",
+        "text": "David works in the city, but he lives in the suburbs. Every weekday, he takes the 7:15 train. The trip takes 40 minutes, but during rush hour, the train is always crowded. Last week, the train was delayed for 25 minutes because of a problem on the tracks. David was very late for an important meeting. Now he listens to podcasts on the way and enjoys the quiet time before work. He thinks the train is cheaper and less stressful than driving.",
+        "zh": "David在市区上班，但住在郊区。每个工作日，他都乘坐7点15分的火车。车程40分钟，但高峰期车厢总是很挤。上周，火车因为轨道故障延误了25分钟，David参加重要会议迟到了。现在他会在路上听播客，享受上班前难得的安静时光。他觉得坐火车比开车便宜，也没那么有压力。",
+        "questions": [
+          {
+            "q": "David平时怎么去上班？",
+            "options": [
+              "开车",
+              "坐公交车",
+              "坐7点15分的火车",
+              "骑自行车"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "上周David为什么开会迟到了？",
+            "options": [
+              "火车延误了25分钟",
+              "他睡过头了",
+              "路上遇到了大堵车",
+              "会议提前开始了"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "现在David在通勤路上会做什么？",
+            "options": [
+              "睡一会儿",
+              "听播客",
+              "回复工作邮件",
+              "给朋友打电话"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "title": "A Road Trip",
+        "text": "The Miller family is driving to the coast this weekend. Before they leave, Mom checks the route on her phone and fills up the car at a gas station. Dad is driving on the highway, and the kids are watching movies. They plan to stop for lunch at a small town near the beach. The trip usually takes four hours, but it's a holiday weekend, so there might be more traffic. Mom reminds everyone to fasten their seat belts. The kids are excited about the beach.",
+        "zh": "Miller一家这个周末要开车去海边。出发前，妈妈用手机查好路线，还在加油站把油加满。爸爸开高速，孩子们看电影打发时间。他们打算在海滩附近的小镇吃午饭。这趟路程通常要四个小时，但赶上假日周末，路上可能会更堵。妈妈提醒大家系好安全带。孩子们对这次海滩之旅充满期待。",
+        "questions": [
+          {
+            "q": "出发前，妈妈做了什么？",
+            "options": [
+              "订了海边的酒店",
+              "查好路线并把车加满油",
+              "买了电影票",
+              "把车洗干净"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "他们打算在哪里吃午饭？",
+            "options": [
+              "高速路的服务区",
+              "出发前先吃饱",
+              "海滩附近的小镇",
+              "加油站旁边的餐厅"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "为什么这趟车程可能会更堵？",
+            "options": [
+              "路上正在施工",
+              "当天在下大雨",
+              "有一辆车抛锚了",
+              "正好是假日周末"
+            ],
+            "answer": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u09",
+    "stage": 2,
+    "title": "自我介绍与职场社交",
+    "emoji": "🤝",
+    "desc": "自信介绍自己，描述经验爱好，职场社交更从容。",
+    "words": [
+      {
+        "id": "u09w01",
+        "en": "introduce",
+        "zh": "介绍",
+        "phonetic": "/ˌɪntrəˈduːs/",
+        "example": "Let me introduce myself—I'm Alex Chen.",
+        "exampleZh": "让我自我介绍一下——我是Alex Chen。",
+        "tags": [
+          "介绍"
+        ]
+      },
+      {
+        "id": "u09w02",
+        "en": "background",
+        "zh": "背景；经历",
+        "phonetic": "/ˈbækɡraʊnd/",
+        "example": "Can you tell me a little about your background?",
+        "exampleZh": "能说说你的个人背景吗？",
+        "tags": [
+          "面试"
+        ]
+      },
+      {
+        "id": "u09w03",
+        "en": "experience",
+        "zh": "经验",
+        "phonetic": "/ɪkˈspɪriəns/",
+        "example": "I have five years of experience in marketing.",
+        "exampleZh": "我有五年市场营销经验。",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09w04",
+        "en": "skill",
+        "zh": "技能",
+        "phonetic": "/skɪl/",
+        "example": "Communication is one of my key skills.",
+        "exampleZh": "沟通是我的关键技能之一。",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09w05",
+        "en": "hobby",
+        "zh": "爱好",
+        "phonetic": "/ˈhɑːbi/",
+        "example": "My hobbies are cooking and running.",
+        "exampleZh": "我的爱好是做饭和跑步。",
+        "tags": [
+          "社交"
+        ]
+      },
+      {
+        "id": "u09w06",
+        "en": "interest",
+        "zh": "兴趣",
+        "phonetic": "/ˈɪntrəst/",
+        "example": "We soon found a shared interest in photography.",
+        "exampleZh": "我们很快就发现彼此都爱好摄影。",
+        "tags": [
+          "社交"
+        ]
+      },
+      {
+        "id": "u09w07",
+        "en": "graduate",
+        "zh": "毕业",
+        "phonetic": "/ˈɡrædʒueɪt/",
+        "example": "She graduated from college last year.",
+        "exampleZh": "她去年大学毕业。",
+        "tags": [
+          "教育"
+        ]
+      },
+      {
+        "id": "u09w08",
+        "en": "major",
+        "zh": "专业",
+        "phonetic": "/ˈmeɪdʒər/",
+        "example": "What was your major in college?",
+        "exampleZh": "你大学学的是什么专业？",
+        "tags": [
+          "教育"
+        ]
+      },
+      {
+        "id": "u09w09",
+        "en": "personality",
+        "zh": "性格",
+        "phonetic": "/ˌpɜːrsəˈnæləti/",
+        "example": "He has a friendly and easygoing personality.",
+        "exampleZh": "他性格友好、随和。",
+        "tags": [
+          "性格"
+        ]
+      },
+      {
+        "id": "u09w10",
+        "en": "outgoing",
+        "zh": "外向的",
+        "phonetic": "/ˈaʊtɡoʊɪŋ/",
+        "example": "She's very outgoing and makes friends easily.",
+        "exampleZh": "她很外向，很容易交到朋友。",
+        "tags": [
+          "性格"
+        ]
+      },
+      {
+        "id": "u09w11",
+        "en": "reliable",
+        "zh": "可靠的",
+        "phonetic": "/rɪˈlaɪəbl/",
+        "example": "You can always count on him—he's reliable.",
+        "exampleZh": "你可以永远指望他，他很可靠。",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09w12",
+        "en": "ambitious",
+        "zh": "有雄心的",
+        "phonetic": "/æmˈbɪʃəs/",
+        "example": "She's ambitious and hopes to lead a team one day.",
+        "exampleZh": "她有雄心壮志，希望有一天能带领团队。",
+        "tags": [
+          "性格"
+        ]
+      },
+      {
+        "id": "u09w13",
+        "en": "friendly",
+        "zh": "友好的",
+        "phonetic": "/ˈfrendli/",
+        "example": "The new colleague is friendly to everyone.",
+        "exampleZh": "新同事对大家都很好。",
+        "tags": [
+          "社交"
+        ]
+      },
+      {
+        "id": "u09w14",
+        "en": "honest",
+        "zh": "诚实的",
+        "phonetic": "/ˈɑːnɪst/",
+        "example": "An honest person never tells lies.",
+        "exampleZh": "诚实的人从不说谎。",
+        "tags": [
+          "性格"
+        ]
+      },
+      {
+        "id": "u09w15",
+        "en": "hard-working",
+        "zh": "勤奋的",
+        "phonetic": "/ˌhɑːrd ˈwɜːrkɪŋ/",
+        "example": "She is very hard-working and never complains.",
+        "exampleZh": "她非常勤奋，从不抱怨。",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09w16",
+        "en": "creative",
+        "zh": "有创意的",
+        "phonetic": "/kriˈeɪtɪv/",
+        "example": "Our design team is very creative.",
+        "exampleZh": "我们设计团队很有创意。",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09w17",
+        "en": "responsible",
+        "zh": "有责任心的；负责的",
+        "phonetic": "/rɪˈspɑːnsəbl/",
+        "example": "Who is responsible for this report?",
+        "exampleZh": "谁负责这份报告？",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09w18",
+        "en": "flexible",
+        "zh": "灵活的",
+        "phonetic": "/ˈfleksəbl/",
+        "example": "My working hours are quite flexible.",
+        "exampleZh": "我的工作时间相当灵活。",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09w19",
+        "en": "teamwork",
+        "zh": "团队合作",
+        "phonetic": "/ˈtiːmwɜːrk/",
+        "example": "This project requires good teamwork.",
+        "exampleZh": "这个项目需要很好的团队合作。",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09w20",
+        "en": "communication",
+        "zh": "沟通；交流",
+        "phonetic": "/kəˌmjuːnɪˈkeɪʃn/",
+        "example": "Clear communication saves a lot of time.",
+        "exampleZh": "清晰的沟通能节省大量时间。",
+        "tags": [
+          "职场"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "id": "u09s01",
+        "en": "Nice to meet you. I'm Wang Lei.",
+        "zh": "很高兴认识你，我是王磊。",
+        "tags": [
+          "介绍"
+        ]
+      },
+      {
+        "id": "u09s02",
+        "en": "Could you tell me a little about yourself?",
+        "zh": "能简单介绍一下你自己吗？",
+        "tags": [
+          "介绍"
+        ]
+      },
+      {
+        "id": "u09s03",
+        "en": "What do you do?",
+        "zh": "你是做什么工作的？",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09s04",
+        "en": "I work as a project manager.",
+        "zh": "我担任项目经理。",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09s05",
+        "en": "I have three years of experience in sales.",
+        "zh": "我有三年销售经验。",
+        "tags": [
+          "经验"
+        ]
+      },
+      {
+        "id": "u09s06",
+        "en": "What was your major in college?",
+        "zh": "你大学学的是什么专业？",
+        "tags": [
+          "教育"
+        ]
+      },
+      {
+        "id": "u09s07",
+        "en": "I majored in English.",
+        "zh": "我主修英语。",
+        "tags": [
+          "教育"
+        ]
+      },
+      {
+        "id": "u09s08",
+        "en": "What do you like to do in your free time?",
+        "zh": "你空闲时间喜欢做什么？",
+        "tags": [
+          "社交"
+        ]
+      },
+      {
+        "id": "u09s09",
+        "en": "I'm looking forward to working with you.",
+        "zh": "我很期待与你共事。",
+        "tags": [
+          "职场"
+        ]
+      },
+      {
+        "id": "u09s10",
+        "en": "Let me introduce you to my colleague, Tom.",
+        "zh": "让我把你介绍给我的同事Tom。",
+        "tags": [
+          "介绍"
+        ]
+      }
+    ],
+    "dialogues": [
+      {
+        "q": {
+          "en": "Hi, I'm Sarah from the design team. What's your name?",
+          "zh": "你好，我是设计团队的Sarah。你叫什么名字？"
+        },
+        "a": {
+          "en": "Nice to meet you, Sarah. I'm Mike. I just joined the marketing team this week.",
+          "zh": "很高兴认识你，Sarah。我是Mike，这周刚加入市场团队。"
+        }
+      },
+      {
+        "q": {
+          "en": "So, what do you do?",
+          "zh": "那么，你是做什么工作的？"
+        },
+        "a": {
+          "en": "I'm a software engineer. I've worked in this field for about five years.",
+          "zh": "我是软件工程师。在这个领域做了大约五年。"
+        }
+      },
+      {
+        "q": {
+          "en": "What do you like to do outside of work?",
+          "zh": "工作之外你喜欢做什么？"
+        },
+        "a": {
+          "en": "I enjoy cooking and playing basketball. How about you?",
+          "zh": "我喜欢做饭和打篮球。你呢？"
+        }
+      },
+      {
+        "q": {
+          "en": "It was nice meeting you today.",
+          "zh": "今天很高兴认识你。"
+        },
+        "a": {
+          "en": "You too! Let's grab coffee sometime. I'd like to learn more about your team.",
+          "zh": "你也是！改天一起喝咖啡。我想多了解你们团队。"
+        }
+      }
+    ],
+    "readings": [
+      {
+        "title": "New Team Member",
+        "text": "Last Monday, Lisa joined a new company as a project manager. At the welcome meeting, she introduced herself: she graduated with a business degree and has four years of experience in IT projects. Her new colleagues are friendly and helpful. Lisa describes herself as hard-working and reliable. In her free time, she likes cooking and traveling. She hopes to build good teamwork with her new team and learn as much as she can.",
+        "zh": "上周一，Lisa加入一家新公司，担任项目经理。在欢迎会上，她做了自我介绍：她拥有商科学位，有四年IT项目经验。新同事们都很友好、热心。Lisa形容自己勤奋、可靠。业余时间，她喜欢做饭和旅行。她希望和新团队建立良好的合作，并学到更多东西。",
+        "questions": [
+          {
+            "q": "Lisa在新公司的职位是什么？",
+            "options": [
+              "软件工程师",
+              "项目经理",
+              "销售主管",
+              "平面设计师"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Lisa有多少年相关工作经验？",
+            "options": [
+              "两年",
+              "三年",
+              "四年",
+              "六年"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Lisa业余时间喜欢做什么？",
+            "options": [
+              "跑步和看电影",
+              "做饭和旅行",
+              "阅读和听音乐",
+              "购物和朋友聚会"
+            ],
+            "answer": 1
+          }
+        ]
+      },
+      {
+        "title": "At the Company Party",
+        "text": "Tom goes to his company's year-end party tonight. He's a little nervous because he doesn't know many people. His friend Anna introduces him to a new colleague, David. They talk about work: Tom is in marketing, and David just joined the design team. Tom describes himself as creative but shy at first. To his surprise, David is very outgoing and friendly. They discover a shared interest in basketball and talk for twenty minutes. Tom feels relieved. Now he thinks the party was a good idea.",
+        "zh": "Tom今晚要去参加公司的年终派对。他有点紧张，因为现场不认识多少人。朋友Anna把他介绍给新同事David。两人聊起工作：Tom做市场营销，David刚加入设计团队。Tom说自己比较有创意，但起初有点害羞。让他没想到的是，David非常外向、友好。他们发现彼此都喜欢篮球，聊了整整二十分钟。Tom这才放松下来，觉得来参加这个派对真是个正确的决定。",
+        "questions": [
+          {
+            "q": "Tom为什么对派对感到紧张？",
+            "options": [
+              "他本来就不想去",
+              "现场不认识多少人",
+              "他担心自己会迟到",
+              "他穿错了衣服"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "Tom在公司做什么工作？",
+            "options": [
+              "平面设计",
+              "财务",
+              "市场营销",
+              "人力资源"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Tom和David有什么共同兴趣？",
+            "options": [
+              "踢足球",
+              "打篮球",
+              "烹饪",
+              "旅行"
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    ]
+  }
+]

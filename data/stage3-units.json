@@ -1,0 +1,1036 @@
+[
+  {
+    "id": "u10",
+    "stage": 3,
+    "title": "旅行出行",
+    "emoji": "🧳",
+    "desc": "订房、过关、观光、退房——出门旅行最常用的表达一次学会。",
+    "words": [
+      {
+        "id": "u10w01",
+        "en": "passport",
+        "zh": "护照",
+        "phonetic": "/ˈpæspɔːrt/",
+        "emoji": "🛂",
+        "example": "Here's my passport and boarding pass.",
+        "exampleZh": "这是我的护照和登机牌。",
+        "tags": ["旅行", "机场"]
+      },
+      {
+        "id": "u10w02",
+        "en": "visa",
+        "zh": "签证",
+        "phonetic": "/ˈviːzə/",
+        "example": "You need a visa to stay longer than thirty days.",
+        "exampleZh": "停留超过三十天就需要签证。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w03",
+        "en": "immigration",
+        "zh": "入境检查；移民",
+        "phonetic": "/ˌɪməˈɡreɪʃn/",
+        "example": "Please have your passport ready before you go through immigration.",
+        "exampleZh": "过入境检查前请把护照准备好。",
+        "tags": ["旅行", "机场"]
+      },
+      {
+        "id": "u10w04",
+        "en": "customs",
+        "zh": "海关",
+        "phonetic": "/ˈkʌstəmz/",
+        "example": "Do you have anything to declare at customs?",
+        "exampleZh": "你在海关有需要申报的东西吗？",
+        "tags": ["旅行", "机场"]
+      },
+      {
+        "id": "u10w05",
+        "en": "luggage",
+        "zh": "行李",
+        "phonetic": "/ˈlʌɡɪdʒ/",
+        "emoji": "🧳",
+        "example": "Excuse me, where can I pick up my luggage?",
+        "exampleZh": "打扰一下，我在哪里提取行李？",
+        "tags": ["旅行", "机场"]
+      },
+      {
+        "id": "u10w06",
+        "en": "currency",
+        "zh": "货币",
+        "phonetic": "/ˈkɜːrənsi/",
+        "example": "What's the local currency here?",
+        "exampleZh": "这里的当地货币是什么？",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w07",
+        "en": "exchange",
+        "zh": "兑换；交换",
+        "phonetic": "/ɪksˈtʃeɪndʒ/",
+        "example": "I'd like to exchange some dollars for euros.",
+        "exampleZh": "我想把一些美元换成欧元。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w08",
+        "en": "reservation",
+        "zh": "预订；预约",
+        "phonetic": "/ˌrezərˈveɪʃn/",
+        "example": "I have a reservation under the name Smith.",
+        "exampleZh": "我用史密斯的名字预订了房间。",
+        "tags": ["旅行", "酒店"]
+      },
+      {
+        "id": "u10w09",
+        "en": "single room",
+        "zh": "单人间",
+        "phonetic": "/ˈsɪŋɡl ruːm/",
+        "emoji": "🛏️",
+        "example": "Do you have a single room available for tonight?",
+        "exampleZh": "今晚还有单人间吗？",
+        "tags": ["旅行", "酒店"]
+      },
+      {
+        "id": "u10w10",
+        "en": "double room",
+        "zh": "双人间",
+        "phonetic": "/ˈdʌbl ruːm/",
+        "emoji": "🛏️",
+        "example": "A double room with a city view, please.",
+        "exampleZh": "请给我一间能看城市风景的双人间。",
+        "tags": ["旅行", "酒店"]
+      },
+      {
+        "id": "u10w11",
+        "en": "sightseeing",
+        "zh": "观光；游览",
+        "phonetic": "/ˈsaɪtsiːɪŋ/",
+        "example": "We spent the whole afternoon sightseeing downtown.",
+        "exampleZh": "我们整个下午都在市区观光。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w12",
+        "en": "tour guide",
+        "zh": "导游",
+        "phonetic": "/ˈtʊr ɡaɪd/",
+        "example": "Our tour guide told us lots of interesting stories about the city.",
+        "exampleZh": "我们的导游讲了很多关于这座城市的有趣故事。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w13",
+        "en": "destination",
+        "zh": "目的地",
+        "phonetic": "/ˌdestɪˈneɪʃn/",
+        "emoji": "📍",
+        "example": "We finally arrived at our destination after eight hours on the train.",
+        "exampleZh": "坐了八个小时火车后，我们终于到达了目的地。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w14",
+        "en": "pack",
+        "zh": "打包；收拾行李",
+        "phonetic": "/pæk/",
+        "example": "Don't forget to pack an adapter for your phone.",
+        "exampleZh": "别忘了给手机装一个转换插头。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w15",
+        "en": "suitcase",
+        "zh": "行李箱",
+        "phonetic": "/ˈsuːtkeɪs/",
+        "emoji": "🧳",
+        "example": "I packed everything into one suitcase.",
+        "exampleZh": "我把所有东西都装进了一个行李箱。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w16",
+        "en": "travel agency",
+        "zh": "旅行社",
+        "phonetic": "/ˈtrævl ˈeɪdʒənsi/",
+        "example": "I booked the whole trip through a travel agency.",
+        "exampleZh": "我通过一家旅行社预订了整个行程。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w17",
+        "en": "itinerary",
+        "zh": "行程；日程表",
+        "phonetic": "/aɪˈtɪnəreri/",
+        "example": "Let me check the itinerary before we leave the hotel.",
+        "exampleZh": "我们离开酒店前让我看一下行程安排。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w18",
+        "en": "check out",
+        "zh": "退房；结账离开",
+        "phonetic": "/tʃek aʊt/",
+        "example": "We need to check out of the hotel by noon.",
+        "exampleZh": "我们必须在中午前从酒店退房。",
+        "tags": ["旅行", "酒店"]
+      },
+      {
+        "id": "u10w19",
+        "en": "souvenir",
+        "zh": "纪念品",
+        "phonetic": "/ˌsuːvəˈnɪr/",
+        "emoji": "🎁",
+        "example": "I bought a small souvenir for my coworker.",
+        "exampleZh": "我给同事买了一件小纪念品。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10w20",
+        "en": "departure",
+        "zh": "出发；启程",
+        "phonetic": "/dɪˈpɑːrtʃər/",
+        "emoji": "🛫",
+        "example": "The departure time was changed to six p.m.",
+        "exampleZh": "出发时间改到了下午六点。",
+        "tags": ["旅行", "机场"]
+      }
+    ],
+    "sentences": [
+      {
+        "id": "u10s01",
+        "en": "I'd like to book a single room for two nights.",
+        "zh": "我想订一间两晚的单人间。",
+        "tags": ["旅行", "酒店"]
+      },
+      {
+        "id": "u10s02",
+        "en": "Could you tell me where I can exchange money?",
+        "zh": "你能告诉我哪里可以换钱吗？",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10s03",
+        "en": "My flight leaves at nine tomorrow morning.",
+        "zh": "我的航班明天早上九点起飞。",
+        "tags": ["旅行", "机场"]
+      },
+      {
+        "id": "u10s04",
+        "en": "Have you packed everything for the trip?",
+        "zh": "旅行要用的东西你都收拾好了吗？",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10s05",
+        "en": "We're heading to the old town for sightseeing this afternoon.",
+        "zh": "我们今天下午要去老城区观光。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10s06",
+        "en": "Please have your passport and boarding pass ready.",
+        "zh": "请把护照和登机牌准备好。",
+        "tags": ["旅行", "机场"]
+      },
+      {
+        "id": "u10s07",
+        "en": "What time does check-out end?",
+        "zh": "退房时间是几点？",
+        "tags": ["旅行", "酒店"]
+      },
+      {
+        "id": "u10s08",
+        "en": "The tour includes lunch and hotel pickup.",
+        "zh": "这个旅行团包含午餐和酒店接送。",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10s09",
+        "en": "How long are you staying in the city?",
+        "zh": "你在这个城市待多久？",
+        "tags": ["旅行"]
+      },
+      {
+        "id": "u10s10",
+        "en": "I got a great souvenir at the night market.",
+        "zh": "我在夜市买了件很棒的纪念品。",
+        "tags": ["旅行"]
+      }
+    ],
+    "dialogues": [
+      {
+        "q": {
+          "en": "Hi, I have a reservation under the name Li.",
+          "zh": "你好，我用小李的名字预订了房间。"
+        },
+        "a": {
+          "en": "Welcome! Could you spell your last name for me? Great — a double room for three nights. Here's your key.",
+          "zh": "欢迎！能拼写一下您的姓吗？好的——三晚双人间。这是您的房卡。"
+        }
+      },
+      {
+        "q": {
+          "en": "Excuse me, where can I exchange currency?",
+          "zh": "打扰一下，请问哪里可以兑换货币？"
+        },
+        "a": {
+          "en": "There's an exchange office in the lobby. You'll need your passport.",
+          "zh": "大厅里有一家兑换处。您需要出示护照。"
+        }
+      },
+      {
+        "q": {
+          "en": "How do I get to the train station from here?",
+          "zh": "请问从这里怎么去火车站？"
+        },
+        "a": {
+          "en": "Take the subway and get off at the third stop. It's about fifteen minutes on foot.",
+          "zh": "坐地铁在第三站下车，走过去大约十五分钟。"
+        }
+      },
+      {
+        "q": {
+          "en": "What's the purpose of your visit?",
+          "zh": "（入境官员）您来访的目的是什么？"
+        },
+        "a": {
+          "en": "I'm here for a business conference. I'm staying at the Grand Hotel.",
+          "zh": "我来参加一场商务会议。我住在格兰德酒店。"
+        }
+      }
+    ],
+    "readings": [
+      {
+        "title": "A Smooth Trip Begins with Planning",
+        "text": "Last year, I planned a two-week trip to London. I booked the flight and hotel online two months in advance, which saved me a lot of money. Before leaving, I made a simple itinerary so I wouldn't waste time deciding what to see each day. At the airport, immigration took only a few minutes because I had all my documents ready. The hardest part was customs, but the officer was friendly. During my stay, I joined a walking tour with a local guide, and it showed me places guidebooks never mention. Next time, I'll pack lighter and buy souvenirs at the airport.",
+        "zh": "去年，我计划了一次为期两周的伦敦之行。我提前两个月在网上订好了机票和酒店，省了不少钱。出发前，我做了一份简单的行程单，这样每天就不用花时间考虑去哪里。在机场，因为我的文件都准备好了，入境检查只花了几分钟。最难的部分是海关，不过那位官员很友好。期间，我参加了一个当地导游带的徒步游览，它让我看到了旅行指南上从未提到的地方。下次我会少带些行李，在机场买纪念品。",
+        "questions": [
+          {
+            "q": "作者为什么提前两个月在网上订票订房？",
+            "options": ["为了省下更多钱", "因为旅行社关门了", "因为想提前确定行程", "为了获得免费升级"],
+            "answer": 0
+          },
+          {
+            "q": "作者在入境检查时为什么只花了几分钟？",
+            "options": ["因为他排错了队", "因为他的文件准备齐全", "因为官员没有检查", "因为机场很大"],
+            "answer": 1
+          },
+          {
+            "q": "下次旅行作者打算有什么不同的做法？",
+            "options": ["参加更多的旅行团", "提前更久订酒店", "少带行李并在机场买纪念品", "不再观光"],
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "title": "Checking In at the Hotel",
+        "text": "When Sarah arrived in Tokyo, she went straight to the hotel she had booked online. \"Hello, I have a reservation under the name Sarah Miller,\" she told the front desk. The clerk checked and smiled. \"Yes, a single room for five nights. Could I see your passport, please?\" After a few minutes, he handed her the key. \"Breakfast is from seven to ten, and free Wi-Fi is available everywhere.\" Sarah asked about check-out time, since her flight left at noon the next day. \"You can check out anytime, but please let us know the night before,\" he said. A good reservation makes a trip feel easy from the first hour.",
+        "zh": "萨拉到达东京后，直接去了她网上预订的酒店。\"你好，我用萨拉·米勒的名字预订了房间。\"她告诉前台。服务员查了一下，微笑着说：\"好的，五晚单人间。能看一下您的护照吗？\"几分钟后，他递给她房卡。\"早餐时间是七点到十点，全场提供免费Wi-Fi。\"萨拉问了退房时间，因为她的航班第二天中午起飞。\"您可以随时退房，但请提前一晚告诉我们。\"他说。一个好的预订让旅行从第一刻起就轻松。",
+        "questions": [
+          {
+            "q": "萨拉是怎么预订这家酒店的？",
+            "options": ["到了当地再找", "在网上预订的", "朋友介绍的", "请旅行社代订的"],
+            "answer": 1
+          },
+          {
+            "q": "入住时酒店要求看什么证件？",
+            "options": ["驾照", "信用卡", "护照", "机票"],
+            "answer": 2
+          },
+          {
+            "q": "关于退房，服务员说了什么？",
+            "options": ["只能在中午前退房", "必须在早上十点前退房", "随时可以退，但要提前一晚告知", "不能提前退房"],
+            "answer": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u11",
+    "stage": 3,
+    "title": "电话与线上沟通",
+    "emoji": "📞",
+    "desc": "接打电话、留言转接、邮件会议——职场沟通的高频场景全覆盖。",
+    "words": [
+      {
+        "id": "u11w01",
+        "en": "voicemail",
+        "zh": "语音留言；语音信箱",
+        "phonetic": "/ˈvɔɪsmeɪl/",
+        "emoji": "📮",
+        "example": "Sorry, you've reached my voicemail. Please leave a message.",
+        "exampleZh": "抱歉，您接通了我的语音信箱，请留言。",
+        "tags": ["电话", "办公"]
+      },
+      {
+        "id": "u11w02",
+        "en": "hold",
+        "zh": "稍等；不挂断",
+        "phonetic": "/hoʊld/",
+        "example": "Could you hold on a moment? I'll check the schedule.",
+        "exampleZh": "能请稍等吗？我查一下日程。",
+        "tags": ["电话", "办公"]
+      },
+      {
+        "id": "u11w03",
+        "en": "transfer",
+        "zh": "转接；转移",
+        "phonetic": "/ˈtrænsfɜːr/",
+        "example": "Let me transfer you to the sales department.",
+        "exampleZh": "我帮您转接到销售部。",
+        "tags": ["电话", "办公"]
+      },
+      {
+        "id": "u11w04",
+        "en": "dial",
+        "zh": "拨号；拨打",
+        "phonetic": "/ˈdaɪəl/",
+        "example": "Dial nine first, then the extension number.",
+        "exampleZh": "先拨九，再拨分机号。",
+        "tags": ["电话"]
+      },
+      {
+        "id": "u11w05",
+        "en": "busy",
+        "zh": "占线的；忙的",
+        "phonetic": "/ˈbɪzi/",
+        "example": "I'm sorry, the line is busy right now.",
+        "exampleZh": "抱歉，现在线路占线。",
+        "tags": ["电话"]
+      },
+      {
+        "id": "u11w06",
+        "en": "signal",
+        "zh": "信号",
+        "phonetic": "/ˈsɪɡnəl/",
+        "example": "I can't get any signal in the basement.",
+        "exampleZh": "我在地下室收不到任何信号。",
+        "tags": ["电话", "日常"]
+      },
+      {
+        "id": "u11w07",
+        "en": "message",
+        "zh": "信息；口信",
+        "phonetic": "/ˈmesɪdʒ/",
+        "example": "Could I take a message for him?",
+        "exampleZh": "需要我替他记个口信吗？",
+        "tags": ["电话", "办公"]
+      },
+      {
+        "id": "u11w08",
+        "en": "callback",
+        "zh": "回电；回电话",
+        "phonetic": "/ˈkɔːlbæk/",
+        "example": "Please leave your name and number for a callback.",
+        "exampleZh": "请留下您的姓名和电话，我们会给您回电。",
+        "tags": ["电话", "办公"]
+      },
+      {
+        "id": "u11w09",
+        "en": "extension",
+        "zh": "分机号",
+        "phonetic": "/ɪkˈstenʃn/",
+        "example": "What's the extension for the HR office?",
+        "exampleZh": "人事部的分机号是多少？",
+        "tags": ["电话", "办公"]
+      },
+      {
+        "id": "u11w10",
+        "en": "conference call",
+        "zh": "电话会议",
+        "phonetic": "/ˈkɑːnfərəns kɔːl/",
+        "example": "We have a conference call with the Shanghai office at three.",
+        "exampleZh": "我们三点和上海办公室开电话会议。",
+        "tags": ["办公"]
+      },
+      {
+        "id": "u11w11",
+        "en": "speaker",
+        "zh": "扬声器；免提",
+        "phonetic": "/ˈspiːkər/",
+        "example": "I'll put it on speaker so everyone can join.",
+        "exampleZh": "我开免提，这样大家都能听到。",
+        "tags": ["电话", "办公"]
+      },
+      {
+        "id": "u11w12",
+        "en": "mute",
+        "zh": "静音；使静音",
+        "phonetic": "/mjuːt/",
+        "emoji": "🔇",
+        "example": "You're on mute — I can't hear a thing.",
+        "exampleZh": "你静音了——我什么都听不见。",
+        "tags": ["办公"]
+      },
+      {
+        "id": "u11w13",
+        "en": "attach",
+        "zh": "添加附件；附上",
+        "phonetic": "/əˈtætʃ/",
+        "emoji": "📎",
+        "example": "I'll attach the report to the email.",
+        "exampleZh": "我会把报告作为附件发到邮件里。",
+        "tags": ["办公", "网络"]
+      },
+      {
+        "id": "u11w14",
+        "en": "download",
+        "zh": "下载",
+        "phonetic": "/ˈdaʊnloʊd/",
+        "emoji": "⬇️",
+        "example": "The file takes forever to download.",
+        "exampleZh": "这个文件下载要花好久。",
+        "tags": ["网络"]
+      },
+      {
+        "id": "u11w15",
+        "en": "upload",
+        "zh": "上传",
+        "phonetic": "/ˈʌploʊd/",
+        "emoji": "⬆️",
+        "example": "Please upload the photos to the shared folder.",
+        "exampleZh": "请把照片上传到共享文件夹。",
+        "tags": ["网络"]
+      },
+      {
+        "id": "u11w16",
+        "en": "reply",
+        "zh": "回复",
+        "phonetic": "/rɪˈplaɪ/",
+        "example": "I'll reply to your email tonight.",
+        "exampleZh": "我今晚会回复你的邮件。",
+        "tags": ["办公", "网络"]
+      },
+      {
+        "id": "u11w17",
+        "en": "forward",
+        "zh": "转发",
+        "phonetic": "/ˈfɔːrwərd/",
+        "example": "Could you forward this message to my manager?",
+        "exampleZh": "你能把这条信息转发给我的经理吗？",
+        "tags": ["办公", "网络"]
+      },
+      {
+        "id": "u11w18",
+        "en": "schedule",
+        "zh": "安排；日程",
+        "phonetic": "/ˈskedʒuːl/",
+        "emoji": "🗓️",
+        "example": "Let's schedule a call for Friday afternoon.",
+        "exampleZh": "我们约个周五下午的电话会议吧。",
+        "tags": ["办公"]
+      },
+      {
+        "id": "u11w19",
+        "en": "confirm",
+        "zh": "确认",
+        "phonetic": "/kənˈfɜːrm/",
+        "example": "Could you confirm the meeting time by email?",
+        "exampleZh": "你能用邮件确认一下会议时间吗？",
+        "tags": ["办公"]
+      },
+      {
+        "id": "u11w20",
+        "en": "available",
+        "zh": "有空的；可用的",
+        "phonetic": "/əˈveɪləbl/",
+        "example": "Are you available for a quick call?",
+        "exampleZh": "你有空快速通个话吗？",
+        "tags": ["办公"]
+      }
+    ],
+    "sentences": [
+      {
+        "id": "u11s01",
+        "en": "Hi, this is Anna from Green Tech. May I speak to Mr. Zhang?",
+        "zh": "你好，我是Green Tech的安娜。请问张先生在吗？",
+        "tags": ["电话", "办公"]
+      },
+      {
+        "id": "u11s02",
+        "en": "I'm sorry he's in a meeting right now. Can I take a message?",
+        "zh": "抱歉他正在开会。需要我记个口信吗？",
+        "tags": ["电话", "办公"]
+      },
+      {
+        "id": "u11s03",
+        "en": "Could you hold on a second while I transfer you?",
+        "zh": "请稍等一下，我帮您转接。",
+        "tags": ["电话"]
+      },
+      {
+        "id": "u11s04",
+        "en": "The signal is really bad here — can you hear me?",
+        "zh": "这里信号很差——你听得见我说话吗？",
+        "tags": ["电话"]
+      },
+      {
+        "id": "u11s05",
+        "en": "I'll call back later when the line isn't busy.",
+        "zh": "我等不占线的时候再打来。",
+        "tags": ["电话"]
+      },
+      {
+        "id": "u11s06",
+        "en": "Please mute your microphone during the conference call.",
+        "zh": "电话会议期间请把麦克风静音。",
+        "tags": ["办公"]
+      },
+      {
+        "id": "u11s07",
+        "en": "I've attached the contract — please check and confirm.",
+        "zh": "我已附上合同——请查收并确认。",
+        "tags": ["办公", "网络"]
+      },
+      {
+        "id": "u11s08",
+        "en": "Let me check my calendar and see if I'm available.",
+        "zh": "我查一下日历，看看我有没有空。",
+        "tags": ["办公"]
+      },
+      {
+        "id": "u11s09",
+        "en": "Could you forward the invitation to the whole team?",
+        "zh": "你能把邀请转发给整个团队吗？",
+        "tags": ["办公"]
+      },
+      {
+        "id": "u11s10",
+        "en": "I'll schedule a follow-up call for next Monday.",
+        "zh": "我会安排下周一的跟进电话。",
+        "tags": ["办公"]
+      }
+    ],
+    "dialogues": [
+      {
+        "q": {
+          "en": "Hello, this is David Chen from Apex Solutions. How can I help you?",
+          "zh": "您好，我是Apex Solutions的陈大卫。请问有什么可以帮您？"
+        },
+        "a": {
+          "en": "Hi David, this is Maria from City Bank. I'm calling about the invoice.",
+          "zh": "你好大卫，我是 City Bank 的玛丽亚。我打电话是想谈谈发票的事。"
+        }
+      },
+      {
+        "q": {
+          "en": "Hi, is Lisa there? It's John.",
+          "zh": "你好，丽莎在吗？我是约翰。"
+        },
+        "a": {
+          "en": "She's stepped out for lunch. Would you like to leave a message, or should she call you back?",
+          "zh": "她出去吃午饭了。您想留个口信，还是让她给您回电？"
+        }
+      },
+      {
+        "q": {
+          "en": "Are you free for a call tomorrow afternoon?",
+          "zh": "你明天下午有空通个话吗？"
+        },
+        "a": {
+          "en": "Two o'clock works for me. I'll send a calendar invite to confirm.",
+          "zh": "两点可以。我会发一个日历邀请来确认时间。"
+        }
+      },
+      {
+        "q": {
+          "en": "Can everyone hear me? Let me know if the audio is unclear.",
+          "zh": "大家能听见我说话吗？声音不清楚请告诉我。"
+        },
+        "a": {
+          "en": "Loud and clear. Oh, your screen is frozen — try sharing it again.",
+          "zh": "听得非常清楚。哦，你的屏幕卡住了——再共享一次试试。"
+        }
+      }
+    ],
+    "readings": [
+      {
+        "title": "The Office Phone Call",
+        "text": "Mark works at a small design studio, and half his day is spent on the phone. Every morning he checks voicemail first, because clients often leave messages overnight. When the line is busy, he sends a quick email instead. Last week, a big client called about a deadline, but Mark's supervisor was in a meeting. \"Can I take a message?\" Mark asked. He wrote down every detail and promised a callback within the hour. Later, they scheduled a conference call with the client's team for Thursday. Thanks to the clear notes and a confirmed time, the project stayed on track. Good phone habits, Mark says, save hours of confusion.",
+        "zh": "马克在一家小型设计工作室工作，他每天一半的时间都在打电话。每天早上他都先查语音留言，因为客户常常在夜间留言。线路占线时，他会改发一封简短的邮件。上周，一位大客户来电讨论截止日期，但马克的主管正在开会。\"需要我记个口信吗？\"马克问。他记下了每一个细节，并承诺在一小时内回电。后来，他们和客户团队约好了周四的电话会议。由于笔记清晰、时间确认无误，项目得以顺利推进。马克说，好的电话习惯能省下好几个小时的困惑。",
+        "questions": [
+          {
+            "q": "马克为什么每天早上先查语音留言？",
+            "options": ["因为他喜欢听音乐", "因为客户常在夜间留言", "因为老板的要求", "因为他的邮箱坏了"],
+            "answer": 1
+          },
+          {
+            "q": "主管在开会时，马克是怎么做的？",
+            "options": ["直接挂断电话", "让客户自己查邮件", "记口信并承诺一小时内回电", "把电话转到客户手机上"],
+            "answer": 2
+          },
+          {
+            "q": "从短文中我们可以知道什么？",
+            "options": ["好的电话习惯能减少混乱", "邮件比电话更重要", "周四不该安排会议", "大客户的电话不用着急"],
+            "answer": 0
+          }
+        ]
+      },
+      {
+        "title": "Sharing Files the Easy Way",
+        "text": "Our team uses email and chat every day, and small habits make a big difference. When I send a report, I attach the file instead of pasting the whole text into the message. If a file is too large, I upload it to our shared drive and share the link. When someone forwards me an old message, I reply at the top so people know what I'm talking about. Video meetings have their problems too — please mute when you're not speaking, and check your signal before joining. One rule has saved me the most time: confirm important details in writing. A two-line message can prevent a two-hour mistake.",
+        "zh": "我们团队每天都用邮件和聊天，小习惯能带来大不同。我发报告时会附上文件，而不是把全文粘贴到消息里。如果文件太大，我就上传到共享网盘并分享链接。当有人转发旧消息给我时，我在最上面回复，这样大家就知道我在说什么。视频会议也有它的问题——不说话时请静音，加入前先检查信号。有一条规则帮我省了最多时间：用书面形式确认重要细节。两行的消息能避免两小时的错误。",
+        "questions": [
+          {
+            "q": "遇到太大的文件，作者会怎么做？",
+            "options": ["分成几封邮件发送", "上传到共享网盘并分享链接", "打印出来送过去", "直接删除"],
+            "answer": 1
+          },
+          {
+            "q": "为什么要在转发消息的最上面回复？",
+            "options": ["为了显得更正式", "因为系统自动这样", "让别人知道在谈论什么", "因为格式要求如此"],
+            "answer": 2
+          },
+          {
+            "q": "哪条规则帮作者省的时间最多？",
+            "options": ["开会时开免提", "提前下载所有文件", "用书面形式确认重要细节", "每天检查三次邮件"],
+            "answer": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "u12",
+    "stage": 3,
+    "title": "社交与闲聊",
+    "emoji": "💬",
+    "desc": "邀约、赴宴、寒暄、赞美——和英语国家朋友自然相处的表达。",
+    "words": [
+      {
+        "id": "u12w01",
+        "en": "weekend",
+        "zh": "周末",
+        "phonetic": "/ˈwiːkend/",
+        "example": "Any plans for the weekend?",
+        "exampleZh": "周末有什么安排吗？",
+        "tags": ["社交", "日常"]
+      },
+      {
+        "id": "u12w02",
+        "en": "hobby",
+        "zh": "爱好",
+        "phonetic": "/ˈhɑːbi/",
+        "example": "Photography is my favorite hobby.",
+        "exampleZh": "摄影是我最喜欢的爱好。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w03",
+        "en": "fitness",
+        "zh": "健身；健康",
+        "phonetic": "/ˈfɪtnəs/",
+        "example": "I joined a fitness class to stay in shape.",
+        "exampleZh": "我报了健身课来保持身材。",
+        "tags": ["社交", "日常"]
+      },
+      {
+        "id": "u12w04",
+        "en": "concert",
+        "zh": "音乐会；演唱会",
+        "phonetic": "/ˈkɑːnsərt/",
+        "emoji": "🎵",
+        "example": "We got tickets to their concert last month.",
+        "exampleZh": "我们上个月买了他们演唱会的票。",
+        "tags": ["社交", "娱乐"]
+      },
+      {
+        "id": "u12w05",
+        "en": "exhibition",
+        "zh": "展览",
+        "phonetic": "/ˌeksɪˈbɪʃn/",
+        "emoji": "🖼️",
+        "example": "The new art exhibition opens on Friday.",
+        "exampleZh": "新艺术展周五开幕。",
+        "tags": ["社交", "娱乐"]
+      },
+      {
+        "id": "u12w06",
+        "en": "invitation",
+        "zh": "邀请；请柬",
+        "phonetic": "/ˌɪnvɪˈteɪʃn/",
+        "emoji": "💌",
+        "example": "Thank you for the invitation to your party.",
+        "exampleZh": "谢谢你邀请我参加你的派对。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w07",
+        "en": "catch up",
+        "zh": "叙旧；了解近况",
+        "phonetic": "/kætʃ ʌp/",
+        "example": "Let's grab coffee and catch up soon.",
+        "exampleZh": "我们找时间喝杯咖啡叙叙旧吧。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w08",
+        "en": "get together",
+        "zh": "聚会；碰面",
+        "phonetic": "/ɡet təˈɡeðər/",
+        "example": "Let's get together this Friday.",
+        "exampleZh": "我们这周五聚聚吧。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w09",
+        "en": "potluck",
+        "zh": "百家宴（每人自带一道菜的聚会）",
+        "phonetic": "/ˈpɑːtlʌk/",
+        "example": "For Thanksgiving, we're having a potluck dinner.",
+        "exampleZh": "感恩节我们要办一场百家宴晚餐。",
+        "tags": ["社交", "餐饮"]
+      },
+      {
+        "id": "u12w10",
+        "en": "compliment",
+        "zh": "赞美；恭维",
+        "phonetic": "/ˈkɑːmplɪmənt/",
+        "example": "He always gives honest compliments to his teammates.",
+        "exampleZh": "他总是真诚地赞美队友。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w11",
+        "en": "weather",
+        "zh": "天气",
+        "phonetic": "/ˈweðər/",
+        "example": "Beautiful weather, isn't it?",
+        "exampleZh": "天气真好，是吧？",
+        "tags": ["社交", "日常"]
+      },
+      {
+        "id": "u12w12",
+        "en": "sports",
+        "zh": "运动",
+        "phonetic": "/spɔːrts/",
+        "example": "Sports are a great way to meet people.",
+        "exampleZh": "运动是认识人的好方式。",
+        "tags": ["社交", "运动"]
+      },
+      {
+        "id": "u12w13",
+        "en": "favorite",
+        "zh": "最喜爱的",
+        "phonetic": "/ˈfeɪvərɪt/",
+        "example": "What's your favorite way to relax?",
+        "exampleZh": "你最喜欢的放松方式是什么？",
+        "tags": ["社交", "日常"]
+      },
+      {
+        "id": "u12w14",
+        "en": "invite",
+        "zh": "邀请",
+        "phonetic": "/ɪnˈvaɪt/",
+        "example": "We're inviting some friends over for dinner.",
+        "exampleZh": "我们要请几个朋友来吃晚饭。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w15",
+        "en": "RSVP",
+        "zh": "请回复（是否出席）",
+        "phonetic": "/ˌɑːr es viː ˈpiː/",
+        "example": "Please RSVP by Wednesday so we can plan the seating.",
+        "exampleZh": "请在周三前回复是否出席，方便我们安排座位。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w16",
+        "en": "host",
+        "zh": "主人；主办者",
+        "phonetic": "/hoʊst/",
+        "example": "Our hosts made everyone feel welcome.",
+        "exampleZh": "主人让每个人都感到受欢迎。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w17",
+        "en": "guest",
+        "zh": "客人；宾客",
+        "phonetic": "/ɡest/",
+        "example": "We had ten guests at dinner last night.",
+        "exampleZh": "昨晚晚餐我们有十位客人。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w18",
+        "en": "celebrate",
+        "zh": "庆祝",
+        "phonetic": "/ˈseləbreɪt/",
+        "example": "How do you usually celebrate your birthday?",
+        "exampleZh": "你通常怎么庆祝生日？",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12w19",
+        "en": "tradition",
+        "zh": "传统",
+        "phonetic": "/trəˈdɪʃn/",
+        "example": "It's a family tradition to have dumplings on New Year's Eve.",
+        "exampleZh": "除夕吃饺子是我们家的传统。",
+        "tags": ["社交", "文化"]
+      },
+      {
+        "id": "u12w20",
+        "en": "neighborhood",
+        "zh": "街区；社区",
+        "phonetic": "/ˈneɪhʊdhʊd/",
+        "example": "I've lived in this neighborhood for five years.",
+        "exampleZh": "我在这个社区住了五年了。",
+        "tags": ["社交", "日常"]
+      }
+    ],
+    "sentences": [
+      {
+        "id": "u12s01",
+        "en": "What do you usually do on weekends?",
+        "zh": "你周末通常做什么？",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12s02",
+        "en": "I've been taking up painting as a new hobby.",
+        "zh": "我最近开始学画画，当作新爱好。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12s03",
+        "en": "Let's catch up over coffee this weekend.",
+        "zh": "这周末一起喝咖啡叙叙旧吧。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12s04",
+        "en": "You're invited to my birthday dinner on Saturday.",
+        "zh": "邀请你参加我周六的生日晚餐。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12s05",
+        "en": "The concert was amazing — maybe we can go together next time.",
+        "zh": "那场音乐会太棒了——下次我们可以一起去。",
+        "tags": ["社交", "娱乐"]
+      },
+      {
+        "id": "u12s06",
+        "en": "Please RSVP by Friday so I know how much food to buy.",
+        "zh": "请在周五前回复，好让我知道要买多少食物。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12s07",
+        "en": "The weather has been unusually warm this week.",
+        "zh": "这周天气异常温暖。",
+        "tags": ["社交", "日常"]
+      },
+      {
+        "id": "u12s08",
+        "en": "I'd love to host the next get-together at my place.",
+        "zh": "我很乐意下次聚会在我家办。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12s09",
+        "en": "It was so nice to catch up with old friends.",
+        "zh": "和老朋友叙旧真开心。",
+        "tags": ["社交"]
+      },
+      {
+        "id": "u12s10",
+        "en": "Do you have any traditions for the holidays?",
+        "zh": "你们有什么节日传统吗？",
+        "tags": ["社交", "文化"]
+      }
+    ],
+    "dialogues": [
+      {
+        "q": {
+          "en": "Hi Tom! What did you do over the weekend?",
+          "zh": "嗨，汤姆！你周末做了什么？"
+        },
+        "a": {
+          "en": "I went hiking with some friends. The weather was perfect. How about you?",
+          "zh": "我和几个朋友去徒步了，天气特别好。你呢？"
+        }
+      },
+      {
+        "q": {
+          "en": "We're having a potluck dinner on Sunday — would you like to join?",
+          "zh": "我们周日要办百家宴晚餐——你想来吗？"
+        },
+        "a": {
+          "en": "I'd love to! Should I bring a dish?",
+          "zh": "我很想去！我需要带一道菜吗？"
+        }
+      },
+      {
+        "q": {
+          "en": "I got your invitation — count me in!",
+          "zh": "我收到你的邀请了——算我一个！"
+        },
+        "a": {
+          "en": "Great! Please RSVP by Friday so we can plan the food.",
+          "zh": "太好了！请在周五前回复，好让我们安排食物。"
+        }
+      },
+      {
+        "q": {
+          "en": "I love your jacket — where did you get it?",
+          "zh": "我喜欢你的外套——在哪儿买的？"
+        },
+        "a": {
+          "en": "Thanks! I picked it up at a vintage shop downtown. We should get together there sometime.",
+          "zh": "谢谢！我在市中心的一家古着店买的。我们找时间去那儿聚聚吧。"
+        }
+      }
+    ],
+    "readings": [
+      {
+        "title": "A Saturday Potluck",
+        "text": "Every October, our neighborhood group gets together for a potluck dinner. Each family brings one dish from their own tradition, and the tables slowly fill with food from a dozen countries. Last year, I brought dumplings, the way my grandmother taught me. A new guest, Daniel, had never tried them, and by dessert he was asking for the recipe. That's what I love about these nights: strangers become friends over good food, and everyone practices their English without feeling like they're in a classroom. The host, Maria, keeps the evening moving with music and quick games. If you're new in town, this is the easiest way to meet people.",
+        "zh": "每年十月，我们社区小组都会办一场百家宴晚餐。每个家庭带一道自己传统的菜，桌子慢慢摆满了来自十几个国家的食物。去年，我带了饺子，按我外婆教的方法做的。新客人丹尼尔从没尝过，到甜点时他已经在要食谱了。这就是我喜爱这些夜晚的原因：陌生人在美食中变成朋友，每个人都在练英语，却感觉不像在课堂。主人玛丽亚用音乐和小游戏让夜晚气氛热烈。如果你是新来的，这是认识人最简单的方式。",
+        "questions": [
+          {
+            "q": "百家宴（potluck）晚餐是什么样的聚会？",
+            "options": ["每人带一道菜的聚会", "主人做全部饭菜的聚会", "只吃甜点的聚会", "在餐厅AA制的聚餐"],
+            "answer": 0
+          },
+          {
+            "q": "关于丹尼尔，短文中说了什么？",
+            "options": ["他不喜欢饺子", "他向作者要了食谱", "他很早就离开了", "他是这次聚会的主人"],
+            "answer": 1
+          },
+          {
+            "q": "为什么百家宴是认识人的好方式？",
+            "options": ["因为它是免费的", "因为主人很富有", "因为大家在轻松的氛围中交流", "因为有游戏比赛"],
+            "answer": 2
+          }
+        ]
+      },
+      {
+        "title": "Small Talk That Works",
+        "text": "Making small talk is a skill, not a talent. In most English-speaking countries, the weather is the safest first topic, followed by weekends, hobbies, or plans. The trick is to ask open questions — ones that can't be answered with just \"yes\" or \"no.\" \"Did you do anything fun last weekend?\" works better than \"Did you have a good weekend?\" People also love giving and receiving simple compliments. If someone mentions a concert or an exhibition they enjoyed, suggest going together next time. And remember: in social settings, the host often introduces guests, so a smile and your name are all you need to start a conversation.",
+        "zh": "闲聊是一种技能，不是天赋。在大多数英语国家，天气是最安全的第一话题，其次是周末、爱好或计划。窍门是问开放式问题——不能只用\"是\"或\"不是\"回答的那种。\"上周末做了什么有趣的事吗？\"比\"周末过得好吗？\"更有效。人们也喜欢给予和接受简单的赞美。如果有人提到他们喜欢的音乐会或展览，就建议下次一起去。记住：社交场合中，主人常会介绍客人，所以一个微笑和报上名字就能开始对话。",
+        "questions": [
+          {
+            "q": "根据短文，最安全的第一话题是什么？",
+            "options": ["工作", "天气", "运动", "家庭"],
+            "answer": 1
+          },
+          {
+            "q": "下面哪个是\"开放式问题\"？",
+            "options": ["\"你玩得开心吗？\"", "\"你累不累？\"", "\"你上周末做了什么？\"", "\"天气好吗？\""],
+            "answer": 2
+          },
+          {
+            "q": "在社交场合，通常是谁介绍客人认识？",
+            "options": ["客人自己", "主人", "服务员", "在场的警察"],
+            "answer": 1
+          }
+        ]
+      }
+    ]
+  }
+]

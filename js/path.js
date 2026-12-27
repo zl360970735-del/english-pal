@@ -21,9 +21,9 @@ var NODE_KINDS = [{
   desc: "词 + 句 + 跟读混合"
 }];
 
-/** 由单元生成 3 个关卡节点 */
+/** 由单元生成关卡节点（数据驱动：有对话/短文数据时追加对应关卡） */
 function nodesForUnit(unit) {
-  return NODE_KINDS.map(function (nk, i) {
+  var nodes = NODE_KINDS.map(function (nk, i) {
     return {
       id: unit.id + "-n" + (i + 1),
       unitId: unit.id,
@@ -32,6 +32,25 @@ function nodesForUnit(unit) {
       desc: nk.desc
     };
   });
+  if (unit.dialogues && unit.dialogues.length >= 2) {
+    nodes.push({
+      id: unit.id + "-n4",
+      unitId: unit.id,
+      kind: "dialogue",
+      title: "对话实战",
+      desc: "选出最自然的回应"
+    });
+  }
+  if (unit.readings && unit.readings.length >= 1) {
+    nodes.push({
+      id: unit.id + "-n5",
+      unitId: unit.id,
+      kind: "reading",
+      title: "阅读理解",
+      desc: "读短文，答问题"
+    });
+  }
+  return nodes;
 }
 
 /** 全部节点（按解锁顺序） */

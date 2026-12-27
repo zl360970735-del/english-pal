@@ -101,6 +101,53 @@ var Session = {
         });
       });
       this._addDialogues(qs, unit, 2);
+    } else if (kind === "dialogue") {
+      // 每段对话：1 道选回应 + 1 道把回应连词成句；不足 8 题用填缺词补
+      var dlgs = shuffle(unit.dialogues || []);
+      dlgs.forEach(function (d) {
+        qs.push({
+          type: "dialogue",
+          dlg: d,
+          unit: unit
+        });
+        qs.push({
+          type: "order",
+          sent: {
+            id: "dlg-a-" + d.q.en,
+            en: d.a.en,
+            zh: d.a.zh
+          },
+          unit: unit
+        });
+      });
+      var spare = shuffle(unit.sentences);
+      var si = 0;
+      while (qs.length < 8 && si < spare.length) {
+        qs.push({
+          type: "blank",
+          sent: spare[si],
+          unit: unit
+        });
+        si++;
+      }
+    } else if (kind === "reading") {
+      // 每篇短文的理解题；不足用词题补
+      (unit.readings || []).forEach(function (r) {
+        (r.questions || []).forEach(function (qq) {
+          return qs.push({
+            type: "readq",
+            passage: r,
+            question: qq,
+            unit: unit
+          });
+        });
+      });
+      var _spare = shuffle(unit.words);
+      var wi = 0;
+      while (qs.length < 8 && wi < _spare.length) {
+        qs.push(this._wordQuestion(_spare[wi], unit));
+        wi++;
+      }
     } else {
       // mixed：4 词 + 2 填缺 + 1 连词 + 1 对话 + 1 输入 + 1 跟读
       for (var _i = 0; _i < 4 && _i < words.length; _i++) qs.push(this._wordQuestion(words[_i], unit));
@@ -194,7 +241,7 @@ var Session = {
     this._updateHeader();
     var card = $("#q-card");
     card.className = "q-card";
-    if (q.type === "pic") this._renderPic(card, q);else if (q.type === "listen") this._renderListen(card, q);else if (q.type === "zh2en") this._renderZh2en(card, q);else if (q.type === "order") this._renderOrder(card, q);else if (q.type === "blank") this._renderBlank(card, q);else if (q.type === "zh2en-s") this._renderZh2enS(card, q);else if (q.type === "read") this._renderRead(card, q);else if (q.type === "match") this._renderMatch(card, q);else if (q.type === "type") this._renderType(card, q, false);else if (q.type === "dictation") this._renderType(card, q, true);else if (q.type === "dialogue") this._renderDialogue(card, q);
+    if (q.type === "pic") this._renderPic(card, q);else if (q.type === "listen") this._renderListen(card, q);else if (q.type === "zh2en") this._renderZh2en(card, q);else if (q.type === "order") this._renderOrder(card, q);else if (q.type === "blank") this._renderBlank(card, q);else if (q.type === "zh2en-s") this._renderZh2enS(card, q);else if (q.type === "read") this._renderRead(card, q);else if (q.type === "match") this._renderMatch(card, q);else if (q.type === "type") this._renderType(card, q, false);else if (q.type === "dictation") this._renderType(card, q, true);else if (q.type === "dialogue") this._renderDialogue(card, q);else if (q.type === "readq") this._renderReadQ(card, q);
   },
   _updateHeader: function _updateHeader() {
     var total = this.questions.length;
@@ -556,6 +603,38 @@ var Session = {
         } else {
           btn.classList.add("wrongbtn");
           self._fail(null, "更自然的回应：" + d.a.en + " —— " + d.a.zh, null);
+        }
+      };
+    });
+  },
+  /* ---------- 新题型：阅读理解 ---------- */_renderReadQ: function _renderReadQ(card, q) {
+    var r = q.passage;
+    var question = q.question;
+    var answerIdx = question.answer;
+    var options = shuffle(question.options.map(function (o, i) {
+      return {
+        o: o,
+        i: i
+      };
+    }));
+    card.innerHTML = this._qTitle("阅读理解") + '<div class="passage-box">' + '<div class="passage-title">' + esc(r.title) + "</div>" + '<div class="passage-text">' + esc(r.text) + "</div>" + '<button class="btn-mini" id="btn-passage-zh">查看中文</button>' + '<div class="passage-zh" id="passage-zh" hidden>' + esc(r.zh) + "</div>" + "</div>" + '<div class="readq-q">' + esc(question.q) + "</div>" + '<div class="option-grid" id="readq-opts">' + options.map(function (x) {
+      return '<button class="option-btn" data-i="' + x.i + '">' + esc(x.o) + "</button>";
+    }).join("") + "</div>";
+    $("#btn-passage-zh").onclick = function () {
+      var z = $("#passage-zh");
+      z.hidden = !z.hidden;
+      $("#btn-passage-zh").textContent = z.hidden ? "查看中文" : "隐藏中文";
+    };
+    var self = this;
+    $("#readq-opts").querySelectorAll(".option-btn").forEach(function (btn) {
+      btn.onclick = function () {
+        if (self._answered) return;
+        if (Number(btn.dataset.i) === answerIdx) {
+          btn.classList.add("right");
+          self._succeed(null);
+        } else {
+          btn.classList.add("wrongbtn");
+          self._fail(null, "正确答案：" + question.options[answerIdx], null);
         }
       };
     });

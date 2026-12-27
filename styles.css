@@ -306,3 +306,12 @@ button { font-family: inherit; font-size: 16px; cursor: pointer; }
 .option-btn { transition: transform 0.12s, background 0.15s, border-color 0.15s; }
 .option-btn:active { transform: scale(0.97); }
 .option-btn.right { animation: pop 0.3s; }
+/* ---- v3: 阅读理解 ---- */
+.passage-box {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px;
+  padding: 14px 16px; margin-bottom: 14px; max-height: 230px; overflow-y: auto;
+}
+.passage-title { font-weight: 800; font-size: 16px; margin-bottom: 8px; color: var(--green-dark); }
+.passage-text { font-size: 15px; line-height: 1.7; margin-bottom: 10px; }
+.passage-zh { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.readq-q { font-size: 17px; font-weight: 700; margin-bottom: 12px; line-height: 1.5; }

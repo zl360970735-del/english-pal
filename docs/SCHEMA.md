@@ -34,6 +34,21 @@
 | a.en / a.zh | string | 最合适的回应（英/中） |
 
 用于「对话补全」题型：展示 q，从 4 个选项中选出 a。没有该字段时自动退化为填缺词题。
+单元对话数 ≥ 2 时，自动追加「对话实战」关卡节点（`{unitId}-n4`）。
+
+### 阅读短文（readings，可选）
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| title | string | 短文标题（英文） |
+| text | string | 英文短文（A2~B1，60~110 词） |
+| zh | string | 中文翻译（App 内可切换显示） |
+| questions | array | 理解题，每题 4 选项 |
+| questions[].q | string | 中文问题 |
+| questions[].options | array[4] | 选项 |
+| questions[].answer | number | 正确选项下标 0~3 |
+
+有 readings 数据时自动追加「阅读理解」关卡节点（`{unitId}-n5`）。
 
 ## 词条（Word）
 
