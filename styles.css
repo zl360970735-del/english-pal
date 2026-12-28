@@ -435,3 +435,13 @@ html[data-fs="sm"] body, html[data-fs="sm"] .option-btn, html[data-fs="sm"] .til
 html[data-fs="sm"] .type-input, html[data-fs="sm"] .q-word-zh, html[data-fs="sm"] .q-sentence, html[data-fs="sm"] .vocab-main b,
 html[data-fs="sm"] .vocab-zh, html[data-fs="sm"] .panel-title, html[data-fs="sm"] .setting-row, html[data-fs="sm"] .tab,
 html[data-fs="sm"] .btn-primary, html[data-fs="sm"] .btn-ghost, html[data-fs="sm"] .btn-mini, html[data-fs="sm"] .q-prompt { font-size: 14px; }
+
+/* ---- v6: 字母题型 ---- */
+.letter-glyph {
+  font-size: 88px; font-weight: 800; text-align: center; color: var(--green-dark);
+  margin: 10px 0 16px; letter-spacing: 4px; line-height: 1;
+}
+.letter-word { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 0 6px; }
+.lw-emoji { font-size: 52px; }
+.lw-text { font-size: 30px; font-weight: 800; color: var(--text); }
+.letter-opt { font-size: 24px; font-weight: 700; letter-spacing: 1px; }

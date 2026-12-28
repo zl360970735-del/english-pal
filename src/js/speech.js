@@ -26,14 +26,42 @@ const Speech = {
       u.rate = rate;
       if (!this._voice) {
         const pick = () => {
-          this._voice = this.synth.getVoices().find((v) => v.lang.startsWith("en")) || null;
+          this._voice = this._bestVoice();
+          if (this._voice) u.voice = this._voice;
         };
         pick();
-        if (!this._voice) this.synth.onvoiceschanged = pick;
+        if (!this._voice) this.synth.onvoiceschanged = () => { this._voice = this._bestVoice(); if (this._voice) u.voice = this._voice; };
+      } else {
+        u.voice = this._voice;
       }
-      if (this._voice) u.voice = this._voice;
       this.synth.speak(u);
     } catch (e) { /* 静默降级 */ }
+  },
+
+  /**
+   * 优选最「拟人」的英文语音：神经/增强语音 > Google/Siri 等优质声线 > 本地语音。
+   * 不同设备可用语音不同，这里按质量打分排序。
+   */
+  _bestVoice() {
+    if (!this.synth) return null;
+    let voices = [];
+    try { voices = this.synth.getVoices() || []; } catch (e) { return null; }
+    if (!voices.length) return null;
+    const score = (v) => {
+      const n = String(v.name || "").toLowerCase();
+      const l = String(v.lang || "").toLowerCase();
+      let s = 0;
+      if (l.indexOf("en") === 0) s += 10;                 // 英文语音
+      if (l === "en-us" || l === "en_us") s += 3;
+      if (/natural|neural|enhanced|premium|wavenet|studio|online/.test(n)) s += 8;  // 神经/增强
+      if (/google/.test(n)) s += 5;
+      if (/siri|troi|nathan|serena|aria|jenny/.test(n)) s += 4;  // 苹果/微软优质声线
+      if (v.localService) s += 1;                          // 本地语音更稳
+      if (/zh|chinese|中文/.test(n)) s -= 3;              // 避免中文声线读英文
+      return s;
+    };
+    const sorted = voices.slice().sort((a, b) => score(b) - score(a));
+    return sorted[0] || null;
   },
 
   stop() {

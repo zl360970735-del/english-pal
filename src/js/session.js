@@ -69,7 +69,10 @@ const Session = {
     const words = shuffle(unit.words);
     const sents = shuffle(unit.sentences);
 
-    if (kind === "words") {
+    if (kind === "words" && unit.type === "letters") {
+      // 字母单元：字形/读音/首字母 三种逻辑题，图文强关联
+      qs.push(...this._buildLetters(unit));
+    } else if (kind === "words") {
       // 8 道选择 + 1 配对 + 1 键盘输入
       for (let i = 0; i < 8 && i < words.length; i++) qs.push(this._wordQuestion(words[i], unit));
       qs.push(this._matchQuestion(unit, words.slice(8, 12).length >= 4 ? words.slice(8, 12) : words.slice(0, 4)));
@@ -143,6 +146,24 @@ const Session = {
     return { type: "type", word: w, unit };
   },
 
+  /* 字母单元出题：字形→读音、听音→字形、例词→首字母（图文强逻辑关联） */
+  _buildLetters(unit) {
+    const qs = [];
+    const ws = shuffle(unit.words);
+    // 3 道看字形选读音 + 3 道听音选字形 + 3 道例词选首字母 + 1 道字形配对
+    const shapes = ws.slice(0, 3), sounds = ws.slice(3, 6), initials = ws.slice(6, 9);
+    shapes.forEach((w) => qs.push({ type: "letterShape", word: w, unit }));
+    sounds.forEach((w) => qs.push({ type: "letterSound", word: w, unit }));
+    initials.forEach((w) => qs.push({ type: "initialLetter", word: w, unit }));
+    qs.push(this._letterMatchQuestion(unit, ws.slice(9, 13).length >= 4 ? ws.slice(9, 13) : ws.slice(0, 4)));
+    return shuffle(qs);
+  },
+
+  _letterMatchQuestion(unit, candidates) {
+    const picked = (candidates && candidates.length >= 4 ? candidates : shuffle(unit.words)).slice(0, 4);
+    return { type: "letterMatch", words: picked, unit };
+  },
+
   /* 自适应难度干扰项：
    * 正确率高 → 同场景标签的相近词（更难分辨）
    * 正确率中等 → 本单元词
@@ -197,6 +218,10 @@ const Session = {
     else if (q.type === "dictation") this._renderType(card, q, true);
     else if (q.type === "dialogue") this._renderDialogue(card, q);
     else if (q.type === "readq") this._renderReadQ(card, q);
+    else if (q.type === "letterShape") this._renderLetterShape(card, q);
+    else if (q.type === "letterSound") this._renderLetterSound(card, q);
+    else if (q.type === "initialLetter") this._renderInitialLetter(card, q);
+    else if (q.type === "letterMatch") this._renderLetterMatch(card, q);
   },
 
   _updateHeader() {
@@ -557,6 +582,100 @@ const Session = {
         }
       };
     });
+  },
+
+  /* ---------- 字母题型（图文强逻辑关联） ---------- */
+  _letterDistractors(unit, w, field, n) {
+    const pool = unit.words.filter((x) => x.id !== w.id);
+    const seen = {};
+    const out = [];
+    shuffle(pool).forEach((x) => {
+      const v = x[field];
+      if (v && !seen[v] && out.length < n) { seen[v] = 1; out.push(v); }
+    });
+    return out;
+  },
+
+  // 看字形选读音：大字展示字母，选它的读音
+  _renderLetterShape(card, q) {
+    const w = q.word;
+    const opts = shuffle([w.sound, ...this._letterDistractors(q.unit, w, "sound", 3)]);
+    card.innerHTML = this._qTitle("认一认：这个字母读什么？") +
+      '<div class="letter-glyph">' + esc(w.en) + "</div>" +
+      '<div class="q-prompt muted">选出它的读音</div>' +
+      '<div class="option-grid" id="ls-opts">' +
+        opts.map((o) => '<button class="option-btn" data-v="' + escAttr(o) + '">' + esc(o) + "</button>").join("") +
+      "</div>";
+    const self = this;
+    $("#ls-opts").querySelectorAll(".option-btn").forEach((btn) => {
+      btn.onclick = () => {
+        if (self._answered) return;
+        if (btn.dataset.v === w.sound) { btn.classList.add("right"); Speech.speak(w.en[0]); self._succeed(w); }
+        else { btn.classList.add("wrongbtn"); self._fail(w, "正确答案：" + w.sound + "（" + w.en + " 读 " + w.sound + "）", null); }
+      };
+    });
+  },
+
+  // 听音选字形：播读音，选对应字母
+  _renderLetterSound(card, q) {
+    const w = q.word;
+    const opts = shuffle([w.en, ...this._letterDistractors(q.unit, w, "en", 3)]);
+    card.innerHTML = this._qTitle("听一听：这是哪个字母？") +
+      '<button class="btn-audio" id="btn-ls-replay">🔊 再听一遍</button>' +
+      '<div class="option-grid" id="ls2-opts">' +
+        opts.map((o) => '<button class="option-btn letter-opt" data-v="' + escAttr(o) + '">' + esc(o) + "</button>").join("") +
+      "</div>";
+    $("#btn-ls-replay").onclick = () => Speech.speak(w.en[0]);
+    setTimeout(() => Speech.speak(w.en[0]), 250);
+    const self = this;
+    $("#ls2-opts").querySelectorAll(".option-btn").forEach((btn) => {
+      btn.onclick = () => {
+        if (self._answered) return;
+        if (btn.dataset.v === w.en) { btn.classList.add("right"); self._succeed(w); }
+        else { btn.classList.add("wrongbtn"); self._fail(w, "正确答案：" + w.en + "（读 " + w.sound + "）", null); }
+      };
+    });
+  },
+
+  // 例词选首字母：emoji + 单词文字（明确展示），选首字母
+  _renderInitialLetter(card, q) {
+    const w = q.word;
+    const first = w.en[0];
+    const opts = shuffle([first, ...this._letterDistractors(q.unit, w, "en", 3).map((g) => g[0])]);
+    card.innerHTML = this._qTitle("想一想：它的首字母是？") +
+      '<div class="letter-word"><span class="lw-emoji">' + esc(w.wordEmoji || "❓") + "</span>" +
+      '<span class="lw-text">' + esc(w.word) + "</span></div>" +
+      '<div class="q-prompt muted">' + esc(w.word) + "（" + esc(w.wordZh) + "）以哪个字母开头？</div>" +
+      '<div class="option-grid" id="il-opts">' +
+        opts.map((o) => '<button class="option-btn letter-opt" data-v="' + escAttr(o) + '">' + esc(o) + "</button>").join("") +
+      "</div>";
+    const self = this;
+    $("#il-opts").querySelectorAll(".option-btn").forEach((btn) => {
+      btn.onclick = () => {
+        if (self._answered) return;
+        if (btn.dataset.v === first) { btn.classList.add("right"); Speech.speak(w.word); self._succeed(w); }
+        else { btn.classList.add("wrongbtn"); self._fail(w, w.word + " 的首字母是 " + first + "（" + w.en + "）", null); }
+      };
+    });
+  },
+
+  // 大小写配对：左列大写右列小写
+  _renderLetterMatch(card, q) {
+    const pairs = q.words;
+    this._matchState = { selL: -1, matched: 0, mismatches: 0, total: pairs.length };
+    const left = shuffle(pairs.map((w, i) => ({ w, i })));
+    const right = shuffle(pairs.map((w, i) => ({ w, i })));
+    card.innerHTML = this._qTitle("连一连：大写 ↔ 小写") +
+      '<div class="match-grid">' +
+        '<div class="match-col">' +
+          left.map((x) => '<button class="match-card letter-opt" data-side="l" data-i="' + x.i + '">' + esc(x.w.en[0]) + "</button>").join("") +
+        "</div>" +
+        '<div class="match-col">' +
+          right.map((x) => '<button class="match-card" data-side="r" data-i="' + x.i + '">' + esc(x.w.en[1]) + "</button>").join("") +
+        "</div>" +
+      "</div>";
+    const self = this;
+    card.querySelectorAll(".match-card").forEach((btn) => { btn.onclick = () => self._onMatchTap(btn); });
   },
 
   _optionRow(options, correctEn, word, sent) {

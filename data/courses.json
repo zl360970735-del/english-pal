@@ -5,18 +5,22 @@
     {
       "id": "u01",
       "stage": 0,
+      "type": "letters",
       "title": "字母与发音",
       "emoji": "🔤",
-      "desc": "26 个字母的读音与常见例词，打开口第一步",
+      "desc": "认识 26 个字母的字形、读音，并建立字母与单词的联系",
       "words": [
         {
           "id": "u01w01",
           "en": "Aa",
           "zh": "字母 A",
           "phonetic": "/eɪ/",
-          "emoji": "🍎",
+          "sound": "/eɪ/",
+          "word": "apple",
+          "wordZh": "苹果",
+          "wordEmoji": "🍎",
           "example": "A is for apple.",
-          "exampleZh": "A 代表 apple（苹果）。",
+          "exampleZh": "A 代表 apple（苹果），apple 以 A 开头。",
           "tags": [
             "字母"
           ]
@@ -26,9 +30,12 @@
           "en": "Bb",
           "zh": "字母 B",
           "phonetic": "/biː/",
-          "emoji": "📖",
+          "sound": "/biː/",
+          "word": "book",
+          "wordZh": "书",
+          "wordEmoji": "📖",
           "example": "B is for book.",
-          "exampleZh": "B 代表 book（书）。",
+          "exampleZh": "B 代表 book（书），book 以 B 开头。",
           "tags": [
             "字母"
           ]
@@ -38,9 +45,12 @@
           "en": "Cc",
           "zh": "字母 C",
           "phonetic": "/siː/",
-          "emoji": "🐱",
+          "sound": "/siː/",
+          "word": "cat",
+          "wordZh": "猫",
+          "wordEmoji": "🐱",
           "example": "C is for cat.",
-          "exampleZh": "C 代表 cat（猫）。",
+          "exampleZh": "C 代表 cat（猫），cat 以 C 开头。",
           "tags": [
             "字母"
           ]
@@ -50,9 +60,12 @@
           "en": "Dd",
           "zh": "字母 D",
           "phonetic": "/diː/",
-          "emoji": "🐶",
+          "sound": "/diː/",
+          "word": "dog",
+          "wordZh": "狗",
+          "wordEmoji": "🐶",
           "example": "D is for dog.",
-          "exampleZh": "D 代表 dog（狗）。",
+          "exampleZh": "D 代表 dog（狗），dog 以 D 开头。",
           "tags": [
             "字母"
           ]
@@ -62,9 +75,12 @@
           "en": "Ee",
           "zh": "字母 E",
           "phonetic": "/iː/",
-          "emoji": "🥚",
+          "sound": "/iː/",
+          "word": "egg",
+          "wordZh": "鸡蛋",
+          "wordEmoji": "🥚",
           "example": "E is for egg.",
-          "exampleZh": "E 代表 egg（鸡蛋）。",
+          "exampleZh": "E 代表 egg（鸡蛋），egg 以 E 开头。",
           "tags": [
             "字母"
           ]
@@ -74,9 +90,12 @@
           "en": "Ff",
           "zh": "字母 F",
           "phonetic": "/ef/",
-          "emoji": "🐟",
+          "sound": "/ef/",
+          "word": "fish",
+          "wordZh": "鱼",
+          "wordEmoji": "🐟",
           "example": "F is for fish.",
-          "exampleZh": "F 代表 fish（鱼）。",
+          "exampleZh": "F 代表 fish（鱼），fish 以 F 开头。",
           "tags": [
             "字母"
           ]
@@ -86,9 +105,12 @@
           "en": "Gg",
           "zh": "字母 G",
           "phonetic": "/dʒiː/",
-          "emoji": "🎁",
+          "sound": "/dʒiː/",
+          "word": "gift",
+          "wordZh": "礼物",
+          "wordEmoji": "🎁",
           "example": "G is for gift.",
-          "exampleZh": "G 代表 gift（礼物）。",
+          "exampleZh": "G 代表 gift（礼物），gift 以 G 开头。",
           "tags": [
             "字母"
           ]
@@ -98,9 +120,12 @@
           "en": "Hh",
           "zh": "字母 H",
           "phonetic": "/eɪtʃ/",
-          "emoji": "🏠",
+          "sound": "/eɪtʃ/",
+          "word": "house",
+          "wordZh": "房子",
+          "wordEmoji": "🏠",
           "example": "H is for house.",
-          "exampleZh": "H 代表 house（房子）。",
+          "exampleZh": "H 代表 house（房子），house 以 H 开头。",
           "tags": [
             "字母"
           ]
@@ -110,9 +135,12 @@
           "en": "Ii",
           "zh": "字母 I",
           "phonetic": "/aɪ/",
-          "emoji": "🧊",
+          "sound": "/aɪ/",
+          "word": "ice",
+          "wordZh": "冰",
+          "wordEmoji": "🧊",
           "example": "I is for ice.",
-          "exampleZh": "I 代表 ice（冰）。",
+          "exampleZh": "I 代表 ice（冰），ice 以 I 开头。",
           "tags": [
             "字母"
           ]
@@ -122,9 +150,12 @@
           "en": "Jj",
           "zh": "字母 J",
           "phonetic": "/dʒeɪ/",
-          "emoji": "🧃",
+          "sound": "/dʒeɪ/",
+          "word": "juice",
+          "wordZh": "果汁",
+          "wordEmoji": "🧃",
           "example": "J is for juice.",
-          "exampleZh": "J 代表 juice（果汁）。",
+          "exampleZh": "J 代表 juice（果汁），juice 以 J 开头。",
           "tags": [
             "字母"
           ]
@@ -134,9 +165,12 @@
           "en": "Kk",
           "zh": "字母 K",
           "phonetic": "/keɪ/",
-          "emoji": "🔑",
+          "sound": "/keɪ/",
+          "word": "key",
+          "wordZh": "钥匙",
+          "wordEmoji": "🔑",
           "example": "K is for key.",
-          "exampleZh": "K 代表 key（钥匙）。",
+          "exampleZh": "K 代表 key（钥匙），key 以 K 开头。",
           "tags": [
             "字母"
           ]
@@ -146,9 +180,12 @@
           "en": "Ll",
           "zh": "字母 L",
           "phonetic": "/el/",
-          "emoji": "💡",
+          "sound": "/el/",
+          "word": "lamp",
+          "wordZh": "台灯",
+          "wordEmoji": "💡",
           "example": "L is for lamp.",
-          "exampleZh": "L 代表 lamp（台灯）。",
+          "exampleZh": "L 代表 lamp（台灯），lamp 以 L 开头。",
           "tags": [
             "字母"
           ]
@@ -158,9 +195,12 @@
           "en": "Mm",
           "zh": "字母 M",
           "phonetic": "/em/",
-          "emoji": "🗺️",
+          "sound": "/em/",
+          "word": "map",
+          "wordZh": "地图",
+          "wordEmoji": "🗺️",
           "example": "M is for map.",
-          "exampleZh": "M 代表 map（地图）。",
+          "exampleZh": "M 代表 map（地图），map 以 M 开头。",
           "tags": [
             "字母"
           ]
@@ -170,9 +210,12 @@
           "en": "Nn",
           "zh": "字母 N",
           "phonetic": "/en/",
-          "emoji": "📓",
+          "sound": "/en/",
+          "word": "notebook",
+          "wordZh": "笔记本",
+          "wordEmoji": "📓",
           "example": "N is for notebook.",
-          "exampleZh": "N 代表 notebook（笔记本）。",
+          "exampleZh": "N 代表 notebook（笔记本），notebook 以 N 开头。",
           "tags": [
             "字母"
           ]
@@ -182,9 +225,12 @@
           "en": "Oo",
           "zh": "字母 O",
           "phonetic": "/oʊ/",
-          "emoji": "🍊",
+          "sound": "/oʊ/",
+          "word": "orange",
+          "wordZh": "橙子",
+          "wordEmoji": "🍊",
           "example": "O is for orange.",
-          "exampleZh": "O 代表 orange（橙子）。",
+          "exampleZh": "O 代表 orange（橙子），orange 以 O 开头。",
           "tags": [
             "字母"
           ]
@@ -194,106 +240,94 @@
           "en": "Pp",
           "zh": "字母 P",
           "phonetic": "/piː/",
-          "emoji": "🖊️",
+          "sound": "/piː/",
+          "word": "pen",
+          "wordZh": "钢笔",
+          "wordEmoji": "🖊️",
           "example": "P is for pen.",
-          "exampleZh": "P 代表 pen（钢笔）。",
+          "exampleZh": "P 代表 pen（钢笔），pen 以 P 开头。",
           "tags": [
             "字母"
-          ]
-        },
-        {
-          "id": "u01w17",
-          "en": "capital",
-          "zh": "大写字母",
-          "phonetic": "/ˈkæpɪtl/",
-          "example": "Write your name with a capital letter.",
-          "exampleZh": "用大写字母写你的名字。",
-          "tags": [
-            "字母",
-            "课堂"
-          ]
-        },
-        {
-          "id": "u01w18",
-          "en": "spell",
-          "zh": "拼写",
-          "phonetic": "/spel/",
-          "example": "Can you spell your name?",
-          "exampleZh": "你能拼一下你的名字吗？",
-          "tags": [
-            "字母",
-            "课堂"
           ]
         }
       ],
       "sentences": [
         {
           "id": "u01s01",
-          "en": "How do you spell your name?",
-          "zh": "你的名字怎么拼？",
+          "en": "A is for apple.",
+          "zh": "A 代表 apple（苹果）。",
           "tags": [
-            "拼写"
+            "字母"
           ]
         },
         {
           "id": "u01s02",
-          "en": "It's spelled L-I.",
-          "zh": "拼法是 L-I。",
+          "en": "B is for book.",
+          "zh": "B 代表 book（书）。",
           "tags": [
-            "拼写"
+            "字母"
           ]
         },
         {
           "id": "u01s03",
-          "en": "A, as in apple.",
-          "zh": "A，像 apple 里的那个 A。",
+          "en": "Can you say the alphabet?",
+          "zh": "你能背一下字母表吗？",
           "tags": [
-            "拼写"
+            "字母"
           ]
         },
         {
           "id": "u01s04",
-          "en": "Can you spell that, please?",
-          "zh": "能请你拼写一下吗？",
+          "en": "What letter is this?",
+          "zh": "这是哪个字母？",
           "tags": [
-            "拼写",
-            "礼貌"
+            "字母"
           ]
         },
         {
           "id": "u01s05",
-          "en": "Is that a capital letter?",
-          "zh": "那是大写吗？",
+          "en": "It starts with A.",
+          "zh": "它以 A 开头。",
           "tags": [
-            "拼写"
+            "字母"
           ]
         },
         {
           "id": "u01s06",
-          "en": "I spell it with a capital A.",
-          "zh": "我用大写 A 来拼它。",
+          "en": "Capital A, small a.",
+          "zh": "大写 A，小写 a。",
           "tags": [
-            "拼写"
+            "字母"
           ]
         },
         {
           "id": "u01s07",
-          "en": "Sorry, could you say it again?",
-          "zh": "抱歉，能再说一遍吗？",
+          "en": "How do you spell it?",
+          "zh": "它怎么拼？",
           "tags": [
-            "礼貌"
+            "拼写"
           ]
         },
         {
           "id": "u01s08",
-          "en": "Now I remember how to spell it.",
-          "zh": "我现在想起怎么拼了。",
+          "en": "A-B-C, I like you.",
+          "zh": "A-B-C（字母歌开头）。",
           "tags": [
-            "拼写"
+            "字母"
           ]
         }
       ],
       "dialogues": [
+        {
+          "q": {
+            "en": "What letter is this? (指着 A)",
+            "zh": "（指着 A）这是哪个字母？"
+          },
+          "a": {
+            "en": "It's A. A is for apple.",
+            "zh": "是 A。A 代表 apple。"
+          }
+        },
         {
           "q": {
             "en": "How do you spell your name?",
@@ -306,22 +340,12 @@
         },
         {
           "q": {
-            "en": "Can you spell that, please?",
-            "zh": "能请你拼写一下吗？"
+            "en": "Can you sing the alphabet?",
+            "zh": "你能唱字母歌吗？"
           },
           "a": {
-            "en": "Sure — K-E-Y.",
-            "zh": "当然——K-E-Y。"
-          }
-        },
-        {
-          "q": {
-            "en": "Is that a capital letter?",
-            "zh": "那是大写吗？"
-          },
-          "a": {
-            "en": "Yes, capital A.",
-            "zh": "是的，大写 A。"
+            "en": "Yes! A-B-C-D-E-F-G...",
+            "zh": "当然！A-B-C-D-E-F-G…"
           }
         }
       ]
